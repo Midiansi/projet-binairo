@@ -83,8 +83,7 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 ## 0.4 Documents
 
-- Brouillon de documentation mis à jour (fichiers, algorithmes C et MATLAB, tableau des erreurs C).
-- Rédaction de cette recette : 22 codes d'erreur, 20 descriptions de VIs, commentaires, icônes et 15 tests finaux, prêts à recopier.
+- Brouillon de documentation mis à jour, et rédaction de cette recette (codes d'erreur, descriptions de VIs, commentaires, icônes, tests finaux).
 
 # Mots et touches à connaître
 
