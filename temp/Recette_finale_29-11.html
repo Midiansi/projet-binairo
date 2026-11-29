@@ -63,6 +63,7 @@
   .R .band { background: #1d8a4e; } .R .id { background: #1d8a4e; }
   .R .task { padding: 7px 12px 2px; margin: 0 0 8px; } .R .task h2 { font-size: 13.5pt; margin-bottom: 2px; }
   .R .done li { font-size: 10pt; line-height: 1.35; padding: 2px 0 2px 26px; } .R .done li::before { font-size: 13pt; }
+  .c9 td:nth-child(2) code, .c9 td:nth-child(4) code { white-space: nowrap; } .c9 td { padding: 3px 5px; }
   .fill { display: inline-block; min-width: 190px; border-bottom: 1px solid #555; }
 </style>
 </head>
@@ -127,7 +128,7 @@
     <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T15</td></tr>
   </table>
 
-  <div class="box voir"><b>✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB</b>Tout le code C et MATLAB est terminé et testé. Le détail est à la partie 0, juste après cette page.</div>
+  <div class="box voir"><b>✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB</b>Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.</div>
 
   <div class="box att"><b>⚠️ LES DEUX FICHES LES PLUS IMPORTANTES</b>
     <ul>
@@ -154,33 +155,32 @@
   <div class="task">
     <h2><span class="id">0.2</span> Programme C (dossier <code>c</code>) — personne C</h2>
     <ul class="done">
+      <li>Code réécrit simplement, avec ce qui a été vu au cours : <code>fread</code> de la hauteur et de la largeur, <code>malloc</code>, <code>atoi</code> pour les seuils, codes d'erreur <code>kErr_…</code>, <code>goto</code> uniquement pour la gestion des erreurs.</li>
+      <li>Fonctions de l'exercice OCR : <code>GetDigitBitmapBit</code>, <code>GetCellBit</code>, et <code>PrintDigit</code> / <code>PrintCell</code> pour le débogage (activées avec <code>AFFICHER_DEBUG</code>).</li>
       <li>Les deux <b>warnings</b> de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message <code>OCR avertissement : …</code> sur stderr, code de retour 0.</li>
-      <li>Quand un fichier ne s'ouvre pas, le message donne la <b>cause exacte</b> (fichier absent, droits d'accès) grâce à <code>perror</code>.</li>
-      <li><b>En-têtes de fichiers complets</b> selon le cours (C4, slide 31) : nom, description, algorithme, dépendances, auteurs, version, historique.</li>
-      <li><b>Seuils entiers</b> (Ed #19) et chemin limité à <b>260 caractères</b> (Ed #26).</li>
-      <li>Code plus lisible : fonction du chemin de sortie réécrite (80 lignes → 25) ; balayage du modèle 32×32 dans sa propre fonction.</li>
-      <li><code>CellValue.txt</code> est vidé après <b>toute</b> erreur, même un mauvais nombre d'arguments : un ancien résultat n'est jamais relu.</li>
-      <li>Compilé <b>sans aucun warning</b> avec les options les plus strictes ; testé sur les <b>9 fichiers Moodle</b> et <b>41 cas limites</b> (tailles limites, fichiers abîmés, mauvais arguments, droits d'accès).</li>
+      <li>Quand un fichier ne s'ouvre pas, <code>perror</code> donne la <b>cause exacte</b> (fichier absent, droits d'accès).</li>
+      <li><code>CellValue.txt</code> est écrit dans le dossier courant et vidé après <b>toute</b> erreur : un ancien résultat n'est jamais relu.</li>
+      <li>3 fichiers au lieu de 4 (<code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>), en-têtes complets selon le cours.</li>
+      <li>Compilé sans aucun warning ; testé sur les 9 fichiers Moodle et sur les cas d'erreur de l'addendum.</li>
     </ul>
   </div>
 
   <div class="task">
     <h2><span class="id">0.3</span> MATLAB (dossier <code>matlab</code>) — personne MATLAB</h2>
     <ul class="done">
-      <li><code>SolveBinairo.m</code> : en-tête complété (auteurs, historique des versions) et commentaires nettoyés.</li>
-      <li>Solveur re-vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée, et <b>700 grilles aléatoires</b> comparées à une recherche exhaustive, sans aucune différence.</li>
+      <li>Code réécrit simplement : <b>4 fichiers</b> au lieu de 7 (<code>SolveBinairo.m</code>, <code>GrilleBinairoValide.m</code>, <code>DisplayBinairo.m</code>, <code>CheminPdfBinairo.m</code>), avec la structure de l'en-tête du professeur.</li>
+      <li>Seulement des fonctions du cours (<code>find</code>, <code>ind2sub</code>, <code>isnan</code>, <code>sum</code>, <code>any</code>, <code>isequal</code>, <code>meshgrid</code>, <code>text</code>, <code>print</code>…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.</li>
+      <li>Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
     </ul>
   </div>
 
   <div class="task">
-    <h2><span class="id">0.4</span> Tests et documents</h2>
+    <h2><span class="id">0.4</span> Documents</h2>
     <ul class="done">
-      <li>Kit de test du C mis à jour : <code>TestOCR.bat</code> (50 cas, dont <code>Cell_01_rect.bin</code>), résultats attendus et mode d'emploi.</li>
-      <li>Tableau des erreurs C du brouillon de documentation mis à jour.</li>
+      <li>Brouillon de documentation mis à jour (fichiers, algorithmes C et MATLAB, tableau des erreurs C).</li>
       <li>Rédaction de cette recette : 22 codes d'erreur, 20 descriptions de VIs, commentaires, icônes et 15 tests finaux, prêts à recopier.</li>
     </ul>
   </div>
-
 </section>
 
 <!-- ===================================================== MOTS A CONNAITRE -->
@@ -275,12 +275,12 @@
     <p class="why"><b>Pourquoi :</b> le professeur veut l'exécutable Windows <b>et</b> les fichiers du projet Visual Studio.</p>
     <ol class="steps">
       <li>Crée un dossier <code>OCR</code> (par exemple dans Documents).</li>
-      <li>Copie dedans les <b>5 fichiers</b> du dossier <code>c</code> : <code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>, <code>parametres_ocr.h</code>, <code>FontRasterized_0_1.h</code>.</li>
+      <li>Copie dedans les <b>4 fichiers</b> du dossier <code>c</code> : <code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>, <code>FontRasterized_0_1.h</code>.</li>
       <li>Ouvre Visual Studio → <span class="ui">Create a new project</span>.</li>
       <li>Choisis <span class="ui">Empty Project</span> (celui avec le logo C++) → <span class="ui">Next</span>.</li>
       <li>Project name : <span class="copy" style="display:inline-block">OCR</span>. Location : le dossier <b>qui contient</b> ton dossier <code>OCR</code>. Coche <span class="ui">Place solution and project in the same directory</span> → <span class="ui">Create</span>.</li>
       <li>À droite, dans <span class="ui">Solution Explorer</span> : clic droit sur <span class="ui">Source Files</span> → <span class="ui">Add › Existing Item…</span> → choisis <code>main.c</code> et <code>reconnaissance.c</code> → <span class="ui">Add</span>.</li>
-      <li>Clic droit sur <span class="ui">Header Files</span> → <span class="ui">Add › Existing Item…</span> → choisis les <b>3 fichiers</b> <code>.h</code> → <span class="ui">Add</span>.</li>
+      <li>Clic droit sur <span class="ui">Header Files</span> → <span class="ui">Add › Existing Item…</span> → choisis les <b>2 fichiers</b> <code>.h</code> → <span class="ui">Add</span>.</li>
       <li>En haut, dans les deux listes déroulantes : choisis <span class="ui">Release</span> et <span class="ui">x64</span>.</li>
       <li>Menu <span class="ui">Project › Properties</span>. En haut de la fenêtre : Configuration = <span class="ui">Release</span>, Platform = <span class="ui">x64</span>.</li>
       <li><span class="ui">C/C++ › General › Warning Level</span> = <span class="ui">Level4 (/W4)</span>.</li>
@@ -296,19 +296,31 @@
       <li>Tape <span class="copy" style="display:inline-block">OCR.exe Cell0.bin 88 90 90</span> puis <kbd>Entrée</kbd>, puis <span class="copy" style="display:inline-block">type CellValue.txt</span> puis <kbd>Entrée</kbd>.</li>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b><code>d:'0', 97.167969%</code></div>
-    <div class="box att"><b>⚠️ À GARDER POUR LE RENDU</b><code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code>, les 5 sources et <code>OCR.exe</code>.<br><b>Ne pas</b> garder les dossiers <code>x64</code> et <code>.vs</code>.</div>
+    <div class="box att"><b>⚠️ À GARDER POUR LE RENDU</b><code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code>, les 4 fichiers C et <code>OCR.exe</code>.<br><b>Ne pas</b> garder les dossiers <code>x64</code> et <code>.vs</code>.</div>
   </div>
 
   <div class="task">
-    <h2><span class="id">C9</span> Lancer le test automatique du C (50 cas)</h2>
-    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span><span><b>Fichiers :</b> dossier <code>temp\Tests</code></span></div>
+    <h2><span class="id">C9</span> Tester OCR.exe avec les fichiers Moodle</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span><span><b>Fichiers :</b> les fichiers <code>.bin</code> de Moodle</span></div>
     <ol class="steps">
-      <li>Copie dans <code>temp\Tests\cellules</code> les <b>9 fichiers</b> de Moodle : <code>Cell0.bin</code>, <code>Cell1.bin</code>, <code>CellEmpty.bin</code>, <code>Cell0_rect.bin</code>, <code>Cell1_rect.bin</code>, <code>CellEmpty_rect.bin</code>, <code>Cell_01_rect.bin</code>, <code>BadCell_1.bin</code>, <code>Bad_Cell0_morepx.bin</code>.</li>
-      <li>Copie <code>OCR.exe</code> (celui de la fiche C8) dans <code>temp\Tests</code>.</li>
-      <li>Double-clique sur <code>TestOCR.bat</code>. Attends (un cas dure quelques secondes).</li>
+      <li>Mets dans un même dossier <code>OCR.exe</code> et les 9 fichiers Moodle du tableau ci-dessous.</li>
+      <li>Ouvre <code>cmd</code> dans ce dossier (barre d'adresse de l'Explorateur → <code>cmd</code> → <kbd>Entrée</kbd>).</li>
+      <li>Pour chaque ligne (et note toute différence) : tape <span class="copy" style="display:inline-block">OCR.exe NomDuFichier.bin 88 90 90</span>, puis <span class="copy" style="display:inline-block">echo %errorlevel%</span> (code de retour), puis <span class="copy" style="display:inline-block">type CellValue.txt</span>.</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>RESULTAT : tous les cas sont identiques a attendu_ocr.txt</code></div>
-    <div class="box stop"><b>🛑 SI TU VOIS « DIFFERENCES »</b>Ouvre <code>temp\Tests\resultats_vm.txt</code> : la ligne qui diffère de <code>attendu_ocr.txt</code> indique le cas en cause.</div>
+    <table class="c9" style="font-size:8.8pt">
+      <tr><th class="ck">✓</th><th>Fichier</th><th>Code</th><th>CellValue.txt</th><th>Message dans la console</th></tr>
+      <tr><td class="ck">☐</td><td><code>Cell0.bin</code></td><td>0</td><td><code>d:'0', 97.167969%</code></td><td>—</td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell1.bin</code></td><td>0</td><td><code>d:'1', 97.753906%</code></td><td>—</td></tr>
+      <tr><td class="ck">☐</td><td><code>CellEmpty.bin</code></td><td>0</td><td><code>d:'-1', 88.166545%</code></td><td>(Moodle : 88.166542 %, écart admis)</td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell0_rect.bin</code></td><td>0</td><td><code>d:'0', 97.167969%</code></td><td>—</td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell1_rect.bin</code></td><td>0</td><td><code>d:'1', 97.753906%</code></td><td>—</td></tr>
+      <tr><td class="ck">☐</td><td><code>CellEmpty_rect.bin</code></td><td>0</td><td><code>d:'-1', 100.000000%</code></td><td>—</td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell_01_rect.bin</code></td><td>0</td><td><code>d:'1', 97.753906%</code></td><td><code>OCR avertissement : 0 (…) et 1 (…) …</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>Bad_Cell0_morepx.bin</code></td><td>0</td><td><code>d:'0', 97.167969%</code></td><td><code>OCR avertissement : trop de pixels…</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>BadCell_1.bin</code></td><td>3</td><td>(vide)</td><td><code>OCR : pas assez de pixels dans Cell.bin</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>Absent.bin</code> (n'existe pas)</td><td>4</td><td>(vide)</td><td><code>OCR : ouverture de Cell.bin: No such file…</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell0.bin 0 90 90</code> (seuil 0)</td><td>2</td><td>(vide)</td><td><code>OCR : les seuils doivent etre…</code></td></tr>
+    </table>
   </div>
 </section>
 
@@ -317,30 +329,30 @@
   <div class="band"><h1>C. MATLAB</h1><p>Personne MATLAB · sur la VM Windows · 15 minutes</p></div>
 
   <div class="task">
-    <h2><span class="id">M5</span> Lancer les tests MATLAB</h2>
+    <h2><span class="id">M5</span> Tester les fonctions MATLAB</h2>
     <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span></div>
     <ol class="steps">
-      <li>Crée un dossier <code>TestMatlab</code>.</li>
-      <li>Copie dedans les <b>7 fichiers</b> du dossier <code>matlab</code> et le fichier <code>temp\Tests\TestBinairo.m</code>.</li>
+      <li>Crée un dossier <code>TestMatlab</code> et copie dedans les <b>4 fichiers</b> du dossier <code>matlab</code>.</li>
       <li>Ouvre MATLAB. Dans le panneau <span class="ui">Current Folder</span> (à gauche), va dans le dossier <code>TestMatlab</code>.</li>
-      <li>Dans la Command Window, tape <span class="copy" style="display:inline-block">TestBinairo</span> puis <kbd>Entrée</kbd>.</li>
+      <li>Dans la Command Window, colle ces trois lignes puis <kbd>Entrée</kbd> :</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>Uniquement des lignes qui commencent par <code>PASS</code>, puis à la fin <code>Nombre d'echecs : 0</code>.</div>
+<pre>B = [NaN 0 NaN NaN NaN NaN; NaN NaN 0 NaN 0 NaN; NaN NaN NaN NaN 1 0; 1 1 NaN NaN NaN NaN; NaN 0 NaN 0 NaN NaN; NaN NaN NaN NaN 0 NaN];
+[S, ok] = SolveBinairo(B)
+DisplayBinairo(B, S, 'Binairo_6x6.png', ok)</pre>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>ok = 1</code>, la matrice <code>S</code> résolue (même solution que <code>Binairo_6x6.pdf</code> de Moodle) et un fichier <code>Binairo_6x6.pdf</code> dans le dossier : chiffres de départ en <b>noir gras</b>, chiffres trouvés en <b style="color:#1f4fd8">bleu gras</b>, nom du fichier en haut à gauche, date et heure en haut à droite.</div>
+    <ol class="steps" start="4" style="counter-reset: s 3">
+      <li>Colle ces trois lignes puis <kbd>Entrée</kbd> :</li>
+    </ol>
+<pre>B = [NaN 0 0 NaN; NaN NaN NaN NaN; NaN 0 0 NaN; NaN NaN NaN NaN];
+[S, ok] = SolveBinairo(B)
+DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>ok = 0</code> et un fichier <code>Binairo_4x4_Bad.pdf</code> avec les quatre <code>0</code> et <b style="color:#c62828">== Error ==</b> en rouge au centre.</div>
     <ol class="steps" start="5" style="counter-reset: s 4">
-      <li>Ouvre <code>Test_6x6.pdf</code> (créé par le test) à côté de <code>Binairo_6x6.pdf</code> de Moodle.</li>
-      <li>Ouvre <code>Test_4x4_Bad.pdf</code>.</li>
-      <li>Supprime les PDF de test.</li>
+      <li>Supprime les deux PDF de test.</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>
-      <ul>
-        <li><code>Test_6x6.pdf</code> : les mêmes chiffres que Moodle ; chiffres de départ en <b>noir gras</b>, chiffres trouvés en <b style="color:#1f4fd8">bleu gras</b> ; nom du fichier en haut à gauche ; date et heure en haut à droite.</li>
-        <li><code>Test_4x4_Bad.pdf</code> : quatre <code>0</code> et <b style="color:#c62828">== Error ==</b> en rouge au centre.</li>
-      </ul>
-    </div>
   </div>
 
-  <div class="task">
-    <h2><span class="id">M6</span> Décider : « Solve with Matlab » décoché</h2>
+ Décider : « Solve with Matlab » décoché</h2>
     <div class="meta"><span><b>Qui :</b> toute l'équipe</span><span><b>Durée :</b> 2 min</span></div>
     <p class="why">Aujourd'hui, si on décoche « Solve with Matlab », MATLAB est quand même lancé et fabrique un PDF de la grille <b>non résolue</b> (seulement les chiffres de départ).</p>
     <div class="box info"><b>💡 RECOMMANDATION</b>Garder ce comportement (la donnée, slide 26, dit que le script dépend de cette option) et l'écrire tel quel dans la documentation.<br><br>Décision de l'équipe : <span class="fill" style="min-width:330px"></span></div>
@@ -750,16 +762,15 @@ end</pre>
       <li>Crée un dossier <span class="copy" style="display:inline-block">Pedelaborde_MugnierDeAlmeida_Pical</span></li>
       <li>Mets dedans <b>tous</b> les VIs (20), les 4 fichiers <code>.ctl</code> et <code>Binairo.lvproj</code> (version convertie si fiche L13).</li>
       <li>Mets dedans <code>OCR.exe</code> (fiche C8).</li>
-      <li>Mets dedans les <b>7 fichiers</b> <code>.m</code> du dossier <code>matlab</code>.</li>
-      <li>Crée un sous-dossier <code>OCR</code> avec <code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code> et les 5 sources C.</li>
+      <li>Mets dedans les <b>4 fichiers</b> <code>.m</code> du dossier <code>matlab</code>.</li>
+      <li>Crée un sous-dossier <code>OCR</code> avec <code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code> et les 4 fichiers C.</li>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b>
 <pre style="margin:4px 0 0">Pedelaborde_MugnierDeAlmeida_Pical\
    BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj
    OCR.exe
-   CheminPdfBinairo.m   CreerFigureBinairo.m   DispBinairo.m   DisplayBinairo.m
-   FormatGrilleValide.m   GrilleBinairoValide.m   SolveBinairo.m
-   OCR\   (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 5 fichiers C)</pre></div>
+   SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m
+   OCR\   (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)</pre></div>
     <div class="box att"><b>⚠️ NE PAS METTRE</b>Les images PNG du cours, le dossier <code>temp</code>, les dossiers <code>.git</code>, <code>.vs</code>, <code>x64</code>.</div>
   </div>
 </section>
@@ -829,7 +840,7 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td><b>LabVIEW demande « Where is … .vi ? »</b></td><td>Un VI n'est pas dans le même dossier. Remets tous les VIs et <code>.ctl</code> dans le même dossier (partie E), puis rouvre.</td></tr>
     <tr><td><b>Un message affiche « Ã© » ou « Ã¨ »</b></td><td>Il contient un accent tapé sur Mac. Retape-le sans accent.</td></tr>
     <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
-    <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 7 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
+    <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 4 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
     <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
     <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
     <tr><td><b>Le PDF ne s'ouvre pas tout seul</b></td><td>Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : <code>cmd /c start "" "&lt;chemin du pdf&gt;"</code>.</td></tr>
