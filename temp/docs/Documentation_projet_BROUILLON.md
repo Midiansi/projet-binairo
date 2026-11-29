@@ -38,7 +38,7 @@ L’archive soumise contient un jeu de fichiers pdf résultats : **À COMPLÉTER
 
 ## Algorithme C
 
-1. Vérifier les cinq arguments ; retirer d’éventuelles apostrophes autour du chemin ; convertir les trois seuils avec `atoi` (entiers de 1 à 99).
+1. Vérifier les cinq arguments ; retirer d’éventuelles apostrophes autour du chemin ; vérifier que chaque seuil ne contient que des chiffres et vaut de 1 à 99, puis le convertir avec `atoi`.
 2. Lire la hauteur et la largeur (`fread` d’un `unsigned int` chacune), vérifier les bornes, allouer le tableau (`malloc`) et lire tous les pixels en une fois.
 3. Pour chaque chiffre 0 et 1 : déplacer le modèle 32×32 sur toutes les positions de la case, compter les pixels identiques (noirs et blancs), garder le maximum, le convertir en pourcentage de 1024.
 4. Retenir les chiffres dont le pourcentage est ≥ leur seuil. S’il y en a deux, choisir la plus grande marge `pourcentage − seuil` (donnée, p. 18). Le pourcentage écrit est le pourcentage brut.
@@ -52,7 +52,7 @@ Le code de retour vaut 0 en cas de succès. Sinon un message `OCR : …` est éc
 | Situation | Comportement |
 | --- | --- |
 | Nombre d’arguments différent de 4 | code 2, arrêt |
-| Seuil hors de [1..99] (après conversion par `atoi`) | code 2, arrêt |
+| Seuil qui n’est pas un entier de 1 à 99 écrit en chiffres (ex. `0`, `100`, `88.5`, `-5`, `abc`) | code 2, arrêt |
 | `Cell.bin` impossible à ouvrir (absent, mauvais nom, droits) | code 4, arrêt, cause donnée par `perror` |
 | En-tête incomplet, largeur ou hauteur hors de [50..1000] | code 3, arrêt |
 | Pas assez de pixels (1 à N manquants) | code 3, arrêt |

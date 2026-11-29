@@ -47,6 +47,27 @@ char *EnleverApostrophes(char *texte)
     return texte;
 }
 
+/*
+ * SeuilValide
+ * Retourne 1 si le texte est un entier de 1 a 99 ecrit uniquement avec des
+ * chiffres, sinon 0. Refuse par exemple "88.5", "-5", "90abc" ou "100".
+ */
+int SeuilValide(const char *texte)
+{
+    int i;
+    int longueur = (int)strlen(texte);
+
+    if (longueur < 1 || longueur > 2) {
+        return 0;               /* de 1 a 99 : un ou deux chiffres */
+    }
+    for (i = 0; i < longueur; i++) {
+        if (texte[i] < '0' || texte[i] > '9') {
+            return 0;
+        }
+    }
+    return atoi(texte) >= 1;    /* refuse "0" et "00" */
+}
+
 int main(int argc, char *argv[])
 {
     unsigned char *cell = NULL;
@@ -63,15 +84,14 @@ int main(int argc, char *argv[])
         err = kErr_Arguments;
         goto fin;
     }
-    seuilVide = atoi(argv[2]);
-    seuilZero = atoi(argv[3]);
-    seuilUn = atoi(argv[4]);
-    if (seuilVide < 1 || seuilVide > 99 || seuilZero < 1 || seuilZero > 99 ||
-        seuilUn < 1 || seuilUn > 99) {
+    if (!SeuilValide(argv[2]) || !SeuilValide(argv[3]) || !SeuilValide(argv[4])) {
         fprintf(stderr, "OCR : les seuils doivent etre des entiers de 1 a 99\n");
         err = kErr_Arguments;
         goto fin;
     }
+    seuilVide = atoi(argv[2]);
+    seuilZero = atoi(argv[3]);
+    seuilUn = atoi(argv[4]);
 
     /* 2. Lecture de la case */
     err = LireCellule(EnleverApostrophes(argv[1]), &cell, &largeur, &hauteur);

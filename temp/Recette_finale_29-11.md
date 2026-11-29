@@ -67,7 +67,7 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 ## 0.2 Programme C (dossier `c`) — personne C
 
-- Code réécrit simplement, avec ce qui a été vu au cours : `fread` de la hauteur et de la largeur, `malloc`, `atoi` pour les seuils, codes d'erreur `kErr_…`, `goto` uniquement pour la gestion des erreurs.
+- Code réécrit simplement, avec ce qui a été vu au cours : `fread` de la hauteur et de la largeur, `malloc`, seuils vérifiés (chiffres seulement, de 1 à 99) puis convertis avec `atoi`, codes d'erreur `kErr_…`, `goto` uniquement pour la gestion des erreurs.
 - Fonctions de l'exercice OCR : `GetDigitBitmapBit`, `GetCellBit`, et `PrintDigit` / `PrintCell` pour le débogage (activées avec `AFFICHER_DEBUG`).
 - Les deux **warnings** de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message `OCR avertissement : …` sur stderr, code de retour 0.
 - Quand un fichier ne s'ouvre pas, `perror` donne la **cause exacte** (fichier absent, droits d'accès).

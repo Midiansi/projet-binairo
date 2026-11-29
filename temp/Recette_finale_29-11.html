@@ -155,7 +155,7 @@
   <div class="task">
     <h2><span class="id">0.2</span> Programme C (dossier <code>c</code>) — personne C</h2>
     <ul class="done">
-      <li>Code réécrit simplement, avec ce qui a été vu au cours : <code>fread</code> de la hauteur et de la largeur, <code>malloc</code>, <code>atoi</code> pour les seuils, codes d'erreur <code>kErr_…</code>, <code>goto</code> uniquement pour la gestion des erreurs.</li>
+      <li>Code réécrit simplement, avec ce qui a été vu au cours : <code>fread</code> de la hauteur et de la largeur, <code>malloc</code>, seuils vérifiés (chiffres seulement, de 1 à 99) puis convertis avec <code>atoi</code>, codes d'erreur <code>kErr_…</code>, <code>goto</code> uniquement pour la gestion des erreurs.</li>
       <li>Fonctions de l'exercice OCR : <code>GetDigitBitmapBit</code>, <code>GetCellBit</code>, et <code>PrintDigit</code> / <code>PrintCell</code> pour le débogage (activées avec <code>AFFICHER_DEBUG</code>).</li>
       <li>Les deux <b>warnings</b> de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message <code>OCR avertissement : …</code> sur stderr, code de retour 0.</li>
       <li>Quand un fichier ne s'ouvre pas, <code>perror</code> donne la <b>cause exacte</b> (fichier absent, droits d'accès).</li>
