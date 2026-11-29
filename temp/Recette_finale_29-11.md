@@ -47,7 +47,7 @@ Qui fait quoi, où, dans quel ordre
 | **F. Tests finaux** | tout le monde | VM | T1 à T15 |
 
 **✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB**\
-Tout le code C et MATLAB est terminé et testé. Le détail est à la partie 0, juste après cette page.
+Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.
 
 **⚠️ LES DEUX FICHES LES PLUS IMPORTANTES**
 
@@ -67,23 +67,23 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 ## 0.2 Programme C (dossier `c`) — personne C
 
+- Code réécrit simplement, avec ce qui a été vu au cours : `fread` de la hauteur et de la largeur, `malloc`, `atoi` pour les seuils, codes d'erreur `kErr_…`, `goto` uniquement pour la gestion des erreurs.
+- Fonctions de l'exercice OCR : `GetDigitBitmapBit`, `GetCellBit`, et `PrintDigit` / `PrintCell` pour le débogage (activées avec `AFFICHER_DEBUG`).
 - Les deux **warnings** de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message `OCR avertissement : …` sur stderr, code de retour 0.
-- Quand un fichier ne s'ouvre pas, le message donne la **cause exacte** (fichier absent, droits d'accès) grâce à `perror`.
-- **En-têtes de fichiers complets** selon le cours (C4, slide 31) : nom, description, algorithme, dépendances, auteurs, version, historique.
-- **Seuils entiers** (Ed \#19) et chemin limité à **260 caractères** (Ed \#26).
-- Code plus lisible : fonction du chemin de sortie réécrite (80 lignes → 25) ; balayage du modèle 32×32 dans sa propre fonction.
-- `CellValue.txt` est vidé après **toute** erreur, même un mauvais nombre d'arguments : un ancien résultat n'est jamais relu.
-- Compilé **sans aucun warning** avec les options les plus strictes ; testé sur les **9 fichiers Moodle** et **41 cas limites** (tailles limites, fichiers abîmés, mauvais arguments, droits d'accès).
+- Quand un fichier ne s'ouvre pas, `perror` donne la **cause exacte** (fichier absent, droits d'accès).
+- `CellValue.txt` est écrit dans le dossier courant et vidé après **toute** erreur : un ancien résultat n'est jamais relu.
+- 3 fichiers au lieu de 4 (`main.c`, `reconnaissance.c`, `reconnaissance.h`), en-têtes complets selon le cours.
+- Compilé sans aucun warning ; testé sur les 9 fichiers Moodle et sur les cas d'erreur de l'addendum.
 
 ## 0.3 MATLAB (dossier `matlab`) — personne MATLAB
 
-- `SolveBinairo.m` : en-tête complété (auteurs, historique des versions) et commentaires nettoyés.
-- Solveur re-vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée, et **700 grilles aléatoires** comparées à une recherche exhaustive, sans aucune différence.
+- Code réécrit simplement : **4 fichiers** au lieu de 7 (`SolveBinairo.m`, `GrilleBinairoValide.m`, `DisplayBinairo.m`, `CheminPdfBinairo.m`), avec la structure de l'en-tête du professeur.
+- Seulement des fonctions du cours (`find`, `ind2sub`, `isnan`, `sum`, `any`, `isequal`, `meshgrid`, `text`, `print`…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.
+- Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
 
-## 0.4 Tests et documents
+## 0.4 Documents
 
-- Kit de test du C mis à jour : `TestOCR.bat` (50 cas, dont `Cell_01_rect.bin`), résultats attendus et mode d'emploi.
-- Tableau des erreurs C du brouillon de documentation mis à jour.
+- Brouillon de documentation mis à jour (fichiers, algorithmes C et MATLAB, tableau des erreurs C).
 - Rédaction de cette recette : 22 codes d'erreur, 20 descriptions de VIs, commentaires, icônes et 15 tests finaux, prêts à recopier.
 
 # Mots et touches à connaître
@@ -179,12 +179,12 @@ Personne C · sur la VM Windows · 30 minutes
 **Pourquoi :** le professeur veut l'exécutable Windows **et** les fichiers du projet Visual Studio.
 
 1.  Crée un dossier `OCR` (par exemple dans Documents).
-2.  Copie dedans les **5 fichiers** du dossier `c` : `main.c`, `reconnaissance.c`, `reconnaissance.h`, `parametres_ocr.h`, `FontRasterized_0_1.h`.
+2.  Copie dedans les **4 fichiers** du dossier `c` : `main.c`, `reconnaissance.c`, `reconnaissance.h`, `FontRasterized_0_1.h`.
 3.  Ouvre Visual Studio → **Create a new project**.
 4.  Choisis **Empty Project** (celui avec le logo C++) → **Next**.
 5.  Project name : `OCR`. Location : le dossier **qui contient** ton dossier `OCR`. Coche **Place solution and project in the same directory** → **Create**.
 6.  À droite, dans **Solution Explorer** : clic droit sur **Source Files** → **Add › Existing Item…** → choisis `main.c` et `reconnaissance.c` → **Add**.
-7.  Clic droit sur **Header Files** → **Add › Existing Item…** → choisis les **3 fichiers** `.h` → **Add**.
+7.  Clic droit sur **Header Files** → **Add › Existing Item…** → choisis les **2 fichiers** `.h` → **Add**.
 8.  En haut, dans les deux listes déroulantes : choisis **Release** et **x64**.
 9.  Menu **Project › Properties**. En haut de la fenêtre : Configuration = **Release**, Platform = **x64**.
 10. **C/C++ › General › Warning Level** = **Level4 (/W4)**.
@@ -206,49 +206,62 @@ Note la ligne exacte (fichier et numéro de ligne) avant de corriger quoi que ce
 `d:'0', 97.167969%`
 
 **⚠️ À GARDER POUR LE RENDU**\
-`OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters`, les 5 sources et `OCR.exe`.\
+`OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters`, les 4 fichiers C et `OCR.exe`.\
 **Ne pas** garder les dossiers `x64` et `.vs`.
 
-## C9 Lancer le test automatique du C (50 cas)
+## C9 Tester OCR.exe avec les fichiers Moodle
 
-**Où :** VM Windows · **Durée :** 10 min · **Fichiers :** dossier `temp\Tests`
+**Où :** VM Windows · **Durée :** 10 min · **Fichiers :** les fichiers `.bin` de Moodle
 
-1.  Copie dans `temp\Tests\cellules` les **9 fichiers** de Moodle : `Cell0.bin`, `Cell1.bin`, `CellEmpty.bin`, `Cell0_rect.bin`, `Cell1_rect.bin`, `CellEmpty_rect.bin`, `Cell_01_rect.bin`, `BadCell_1.bin`, `Bad_Cell0_morepx.bin`.
-2.  Copie `OCR.exe` (celui de la fiche C8) dans `temp\Tests`.
-3.  Double-clique sur `TestOCR.bat`. Attends (un cas dure quelques secondes).
+1.  Mets dans un même dossier `OCR.exe` et les 9 fichiers Moodle du tableau ci-dessous.
+2.  Ouvre `cmd` dans ce dossier (barre d'adresse de l'Explorateur → `cmd` → Entrée).
+3.  Pour chaque ligne (et note toute différence) : tape `OCR.exe NomDuFichier.bin 88 90 90`, puis `echo %errorlevel%` (code de retour), puis `type CellValue.txt`.
 
-**✅ TU DOIS VOIR**\
-`RESULTAT : tous les cas sont identiques a attendu_ocr.txt`
-
-**🛑 SI TU VOIS « DIFFERENCES »**\
-Ouvre `temp\Tests\resultats_vm.txt` : la ligne qui diffère de `attendu_ocr.txt` indique le cas en cause.
+| ✓ | Fichier | Code | CellValue.txt | Message dans la console |
+|----|----|----|----|----|
+| ☐ | `Cell0.bin` | 0 | `d:'0', 97.167969%` | — |
+| ☐ | `Cell1.bin` | 0 | `d:'1', 97.753906%` | — |
+| ☐ | `CellEmpty.bin` | 0 | `d:'-1', 88.166545%` | (Moodle : 88.166542 %, écart admis) |
+| ☐ | `Cell0_rect.bin` | 0 | `d:'0', 97.167969%` | — |
+| ☐ | `Cell1_rect.bin` | 0 | `d:'1', 97.753906%` | — |
+| ☐ | `CellEmpty_rect.bin` | 0 | `d:'-1', 100.000000%` | — |
+| ☐ | `Cell_01_rect.bin` | 0 | `d:'1', 97.753906%` | `OCR avertissement : 0 (…) et 1 (…) …` |
+| ☐ | `Bad_Cell0_morepx.bin` | 0 | `d:'0', 97.167969%` | `OCR avertissement : trop de pixels…` |
+| ☐ | `BadCell_1.bin` | 3 | (vide) | `OCR : pas assez de pixels dans Cell.bin` |
+| ☐ | `Absent.bin` (n'existe pas) | 4 | (vide) | `OCR : ouverture de Cell.bin: No such file…` |
+| ☐ | `Cell0.bin 0 90 90` (seuil 0) | 2 | (vide) | `OCR : les seuils doivent etre…` |
 
 # C. MATLAB
 
 Personne MATLAB · sur la VM Windows · 15 minutes
 
-## M5 Lancer les tests MATLAB
+## M5 Tester les fonctions MATLAB
 
 **Où :** VM Windows · **Durée :** 10 min
 
-1.  Crée un dossier `TestMatlab`.
-2.  Copie dedans les **7 fichiers** du dossier `matlab` et le fichier `temp\Tests\TestBinairo.m`.
-3.  Ouvre MATLAB. Dans le panneau **Current Folder** (à gauche), va dans le dossier `TestMatlab`.
-4.  Dans la Command Window, tape `TestBinairo` puis Entrée.
+1.  Crée un dossier `TestMatlab` et copie dedans les **4 fichiers** du dossier `matlab`.
+2.  Ouvre MATLAB. Dans le panneau **Current Folder** (à gauche), va dans le dossier `TestMatlab`.
+3.  Dans la Command Window, colle ces trois lignes puis Entrée :
+
+B = \[NaN 0 NaN NaN NaN NaN; NaN NaN 0 NaN 0 NaN; NaN NaN NaN NaN 1 0; 1 1 NaN NaN NaN NaN; NaN 0 NaN 0 NaN NaN; NaN NaN NaN NaN 0 NaN\];\
+\[S, ok\] = SolveBinairo(B)\
+DisplayBinairo(B, S, 'Binairo_6x6.png', ok)
 
 **✅ TU DOIS VOIR**\
-Uniquement des lignes qui commencent par `PASS`, puis à la fin `Nombre d'echecs : 0`.
+`ok = 1`, la matrice `S` résolue (même solution que `Binairo_6x6.pdf` de Moodle) et un fichier `Binairo_6x6.pdf` dans le dossier : chiffres de départ en **noir gras**, chiffres trouvés en **bleu gras**, nom du fichier en haut à gauche, date et heure en haut à droite.
 
-5.  Ouvre `Test_6x6.pdf` (créé par le test) à côté de `Binairo_6x6.pdf` de Moodle.
-6.  Ouvre `Test_4x4_Bad.pdf`.
-7.  Supprime les PDF de test.
+4.  Colle ces trois lignes puis Entrée :
 
-**✅ TU DOIS VOIR**
+B = \[NaN 0 0 NaN; NaN NaN NaN NaN; NaN 0 0 NaN; NaN NaN NaN NaN\];\
+\[S, ok\] = SolveBinairo(B)\
+DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)
 
-- `Test_6x6.pdf` : les mêmes chiffres que Moodle ; chiffres de départ en **noir gras**, chiffres trouvés en **bleu gras** ; nom du fichier en haut à gauche ; date et heure en haut à droite.
-- `Test_4x4_Bad.pdf` : quatre `0` et **== Error ==** en rouge au centre.
+**✅ TU DOIS VOIR**\
+`ok = 0` et un fichier `Binairo_4x4_Bad.pdf` avec les quatre `0` et **== Error ==** en rouge au centre.
 
-## M6 Décider : « Solve with Matlab » décoché
+5.  Supprime les deux PDF de test.
+
+Décider : « Solve with Matlab » décoché
 
 **Qui :** toute l'équipe · **Durée :** 2 min
 
@@ -681,17 +694,16 @@ Tout le monde · sur la VM · 10 minutes
 1.  Crée un dossier `Pedelaborde_MugnierDeAlmeida_Pical`
 2.  Mets dedans **tous** les VIs (20), les 4 fichiers `.ctl` et `Binairo.lvproj` (version convertie si fiche L13).
 3.  Mets dedans `OCR.exe` (fiche C8).
-4.  Mets dedans les **7 fichiers** `.m` du dossier `matlab`.
-5.  Crée un sous-dossier `OCR` avec `OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters` et les 5 sources C.
+4.  Mets dedans les **4 fichiers** `.m` du dossier `matlab`.
+5.  Crée un sous-dossier `OCR` avec `OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters` et les 4 fichiers C.
 
 **✅ TU DOIS VOIR**\
 
 Pedelaborde_MugnierDeAlmeida_Pical\\\
    BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj\
    OCR.exe\
-   CheminPdfBinairo.m   CreerFigureBinairo.m   DispBinairo.m   DisplayBinairo.m\
-   FormatGrilleValide.m   GrilleBinairoValide.m   SolveBinairo.m\
-   OCR\\  (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 5 fichiers C)
+   SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m\
+   OCR\\  (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)
 
 **⚠️ NE PAS METTRE**\
 Les images PNG du cours, le dossier `temp`, les dossiers `.git`, `.vs`, `x64`.
@@ -759,7 +771,7 @@ Les problèmes les plus probables et quoi faire
 | **LabVIEW demande « Where is … .vi ? »** | Un VI n'est pas dans le même dossier. Remets tous les VIs et `.ctl` dans le même dossier (partie E), puis rouvre. |
 | **Un message affiche « Ã© » ou « Ã¨ »** | Il contient un accent tapé sur Mac. Retape-le sans accent. |
 | **« Le fichier est d'une version plus récente »** | La VM a une version plus ancienne de LabVIEW : fais la fiche L13. |
-| **error out = -7008 (MATLAB)** | Lis l'indicateur **Diagnostic** : il contient le message de MATLAB. Vérifie que les 7 fichiers `.m` sont dans le dossier du VI et que `where matlab` trouve MATLAB (fiche A2). |
+| **error out = -7008 (MATLAB)** | Lis l'indicateur **Diagnostic** : il contient le message de MATLAB. Vérifie que les 4 fichiers `.m` sont dans le dossier du VI et que `where matlab` trouve MATLAB (fiche A2). |
 | **error out = -7006 (OCR)** | Lis **Diagnostic** : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB. |
 | **Taille grille ≠ 6 avec `Binairo_6x6_rect.v2.png`** | Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (`temp/Recette_LabVIEW_Binairo_audit-16-11`). |
 | **Le PDF ne s'ouvre pas tout seul** | Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : `cmd /c start "" "<chemin du pdf>"`. |
