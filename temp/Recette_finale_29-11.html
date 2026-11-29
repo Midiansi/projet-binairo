@@ -57,6 +57,12 @@
   .flow .arrow { color: #999; background: none; padding: 0 0 0 30px; font-size: 14pt; line-height: 1; }
   .small { font-size: 9.5pt; color: #555; }
   .avoid { break-inside: avoid; }
+  .done { list-style: none; padding: 0; margin: 4px 0 8px; }
+  .done li { position: relative; padding: 3px 0 3px 30px; break-inside: avoid; }
+  .done li::before { content: "☑"; position: absolute; left: 0; top: 0; font-size: 16pt; line-height: 1.2; color: #1d8a4e; }
+  .R .band { background: #1d8a4e; } .R .id { background: #1d8a4e; }
+  .R .task { padding: 7px 12px 2px; margin: 0 0 8px; } .R .task h2 { font-size: 13.5pt; margin-bottom: 2px; }
+  .R .done li { font-size: 10pt; line-height: 1.35; padding: 2px 0 2px 26px; } .R .done li::before { font-size: 13pt; }
   .fill { display: inline-block; min-width: 190px; border-bottom: 1px solid #555; }
 </style>
 </head>
@@ -69,10 +75,10 @@
 
   <div class="box info big"><b>💡 COMMENT UTILISER CE DOCUMENT</b>
     <ol>
-      <li>Fais les parties <b>dans l'ordre</b> (A, puis B, C, D, E, F).</li>
+      <li>La partie <b>0</b> est <b>déjà faite</b> (par la personne C / MATLAB) : lis-la pour savoir ce qui a changé. Puis fais les parties <b>dans l'ordre</b> (A, puis B, C, D, E, F).</li>
       <li>Une case ☐ = <b>une seule action</b>. Fais-la, puis coche-la au crayon.</li>
       <li>Après les étapes, regarde le cadre vert <b>« TU DOIS VOIR »</b>. Si ce que tu vois est pareil : continue.</li>
-      <li>Si ce n'est <b>pas</b> pareil : <b>arrête-toi</b>. Fais une capture d'écran et envoie-la (voir partie G, page des problèmes).</li>
+      <li>Si ce n'est <b>pas</b> pareil : <b>arrête-toi</b>. Fais une capture d'écran et envoie-la à la personne C / MATLAB (voir partie G, page des problèmes).</li>
       <li>Ne saute aucune étape, même si elle paraît évidente.</li>
     </ol>
   </div>
@@ -97,19 +103,22 @@
   <div class="band"><h1>Vue d'ensemble</h1><p>Qui fait quoi, où, dans quel ordre</p></div>
 
   <div class="flow">
+    <div style="background:#1d8a4e"><b>0. Déjà fait par la personne C / MATLAB</b> — audit complet, code C et MATLAB, tests, cette recette ✔</div>
+    <div class="arrow">↓</div>
     <div style="background:var(--a)"><b>A. Préparer</b> — récupérer les fichiers, noter les versions de la VM (15 min)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--c)"><b>B. C</b> — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)</div>
+    <div style="background:var(--c)"><b>B. C</b> — personne C — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--m)"><b>C. MATLAB</b> — lancer les tests, sur la VM (15 min)</div>
+    <div style="background:var(--m)"><b>C. MATLAB</b> — personne MATLAB — lancer les tests, sur la VM (15 min)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--l)"><b>D. LabVIEW</b> — 14 corrections dans les VIs (3 à 4 h)</div>
+    <div style="background:var(--l)"><b>D. LabVIEW</b> — équipe LabVIEW — 14 corrections dans les VIs (3 à 4 h)</div>
     <div class="arrow">↓</div>
     <div style="background:var(--t)"><b>E. Assembler</b> le dossier, puis <b>F. Tests finaux</b> sur la VM (1 h)</div>
   </div>
 
   <table>
     <tr><th>Partie</th><th>Qui</th><th>Où</th><th>Fiches</th></tr>
+    <tr><td><b>0. Déjà fait</b></td><td>personne C / MATLAB</td><td>—</td><td>✔ terminé</td></tr>
     <tr><td><b>A. Préparer</b></td><td>tout le monde</td><td>VM + ordinateur perso</td><td>A1, A2, A3</td></tr>
     <tr><td><b>B. C</b></td><td>personne C</td><td>VM Windows</td><td>C8, C9</td></tr>
     <tr><td><b>C. MATLAB</b></td><td>personne MATLAB</td><td>VM Windows</td><td>M5, M6</td></tr>
@@ -118,13 +127,7 @@
     <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T15</td></tr>
   </table>
 
-  <div class="box voir"><b>✅ DÉJÀ FAIT (rien à faire)</b>
-    <ul>
-      <li><b>Code C</b> : les deux « warnings » de l'addendum ne bloquent plus le programme ; messages d'erreur plus précis ; en-têtes complets ; testé sur 50 cas.</li>
-      <li><b>Code MATLAB</b> : en-tête de <code>SolveBinairo.m</code> complété (seulement des commentaires).</li>
-      <li><b>Kit de test</b> (<code>temp/Tests</code>) et tableau des erreurs C du brouillon de documentation mis à jour.</li>
-    </ul>
-  </div>
+  <div class="box voir"><b>✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB</b>Tout le code C et MATLAB est terminé et testé. Le détail est à la partie 0, juste après cette page.</div>
 
   <div class="box att"><b>⚠️ LES DEUX FICHES LES PLUS IMPORTANTES</b>
     <ul>
@@ -132,6 +135,52 @@
       <li><b>L13</b> (conversion de version) se fait <b>tout à la fin</b> de la partie D, jamais avant.</li>
     </ul>
   </div>
+</section>
+
+<!-- ===================================================== PARTIE 0 -->
+<section class="part R">
+  <div class="band"><h1>0. Déjà fait par la personne C / MATLAB</h1><p>C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour elle : fiches C8, C9, M5, M6 et la vérification finale (partie H)</p></div>
+
+  <div class="task">
+    <h2><span class="id">0.1</span> Audit de tout le projet</h2>
+    <ul class="done">
+      <li>Relecture complète de la donnée (rev. 4), de l'addendum (rev. 3), des exercices C, MATLAB et LabVIEW, des slides du cours et des <b>59 fils du forum Ed</b> ; comparaison point par point avec notre code.</li>
+      <li>Contrôle des <b>20 VIs</b> : quelles corrections des recettes précédentes sont bien appliquées (en-tête de Cell.bin, case vide -1, découpe à l'intérieur des traits, lancement de MATLAB, ordre des seuils) et lesquelles manquent. Ce qui manque est devenu la partie D de cette recette.</li>
+      <li>Simulation de toute la chaîne (image → cases → OCR → matrice) sur les <b>6 images du cours</b>, y compris la nouvelle <code>Binairo_8x8b.png</code> du 25.11 : toutes les cases sont reconnues.</li>
+      <li>Repérage des risques pour la VM : version de LabVIEW (2026 contre 2025), chaîne jamais lancée sous Windows, dossier unique obligatoire.</li>
+    </ul>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">0.2</span> Programme C (dossier <code>c</code>) — personne C</h2>
+    <ul class="done">
+      <li>Les deux <b>warnings</b> de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message <code>OCR avertissement : …</code> sur stderr, code de retour 0.</li>
+      <li>Quand un fichier ne s'ouvre pas, le message donne la <b>cause exacte</b> (fichier absent, droits d'accès) grâce à <code>perror</code>.</li>
+      <li><b>En-têtes de fichiers complets</b> selon le cours (C4, slide 31) : nom, description, algorithme, dépendances, auteurs, version, historique.</li>
+      <li><b>Seuils entiers</b> (Ed #19) et chemin limité à <b>260 caractères</b> (Ed #26).</li>
+      <li>Code plus lisible : fonction du chemin de sortie réécrite (80 lignes → 25) ; balayage du modèle 32×32 dans sa propre fonction.</li>
+      <li><code>CellValue.txt</code> est vidé après <b>toute</b> erreur, même un mauvais nombre d'arguments : un ancien résultat n'est jamais relu.</li>
+      <li>Compilé <b>sans aucun warning</b> avec les options les plus strictes ; testé sur les <b>9 fichiers Moodle</b> et <b>41 cas limites</b> (tailles limites, fichiers abîmés, mauvais arguments, droits d'accès).</li>
+    </ul>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">0.3</span> MATLAB (dossier <code>matlab</code>) — personne MATLAB</h2>
+    <ul class="done">
+      <li><code>SolveBinairo.m</code> : en-tête complété (auteurs, historique des versions) et commentaires nettoyés.</li>
+      <li>Solveur re-vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée, et <b>700 grilles aléatoires</b> comparées à une recherche exhaustive, sans aucune différence.</li>
+    </ul>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">0.4</span> Tests et documents</h2>
+    <ul class="done">
+      <li>Kit de test du C mis à jour : <code>TestOCR.bat</code> (50 cas, dont <code>Cell_01_rect.bin</code>), résultats attendus et mode d'emploi.</li>
+      <li>Tableau des erreurs C du brouillon de documentation mis à jour.</li>
+      <li>Rédaction de cette recette : 22 codes d'erreur, 20 descriptions de VIs, commentaires, icônes et 15 tests finaux, prêts à recopier.</li>
+    </ul>
+  </div>
+
 </section>
 
 <!-- ===================================================== MOTS A CONNAITRE -->
@@ -240,7 +289,7 @@
       <li>Menu <span class="ui">Build › Build Solution</span>.</li>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b>En bas, dans la fenêtre Output : <code>1 succeeded, 0 failed</code> et <b>aucun warning</b>. Le fichier <code>OCR.exe</code> est dans <code>OCR\x64\Release\</code>.</div>
-    <div class="box stop"><b>🛑 SI UN WARNING OU UNE ERREUR APPARAÎT</b>Copie la ligne exacte (avec le numéro de ligne) et envoie-la. Ne modifie pas le code toi-même.</div>
+    <div class="box stop"><b>🛑 SI UN WARNING OU UNE ERREUR APPARAÎT</b>Note la ligne exacte (fichier et numéro de ligne) avant de corriger quoi que ce soit.</div>
     <ol class="steps" start="14" style="counter-reset: s 13">
       <li>Petit test : copie <code>OCR.exe</code> et le fichier Moodle <code>Cell0.bin</code> dans un même dossier.</li>
       <li>Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape <code>cmd</code>, <kbd>Entrée</kbd>.</li>
@@ -259,7 +308,7 @@
       <li>Double-clique sur <code>TestOCR.bat</code>. Attends (un cas dure quelques secondes).</li>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b><code>RESULTAT : tous les cas sont identiques a attendu_ocr.txt</code></div>
-    <div class="box stop"><b>🛑 SI TU VOIS « DIFFERENCES »</b>Envoie le fichier <code>temp\Tests\resultats_vm.txt</code>.</div>
+    <div class="box stop"><b>🛑 SI TU VOIS « DIFFERENCES »</b>Ouvre <code>temp\Tests\resultats_vm.txt</code> : la ligne qui diffère de <code>attendu_ocr.txt</code> indique le cas en cause.</div>
   </div>
 </section>
 
@@ -781,17 +830,17 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td><b>Un message affiche « Ã© » ou « Ã¨ »</b></td><td>Il contient un accent tapé sur Mac. Retape-le sans accent.</td></tr>
     <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
     <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 7 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
-    <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture.</td></tr>
-    <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
+    <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
+    <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
     <tr><td><b>Le PDF ne s'ouvre pas tout seul</b></td><td>Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : <code>cmd /c start "" "&lt;chemin du pdf&gt;"</code>.</td></tr>
   </table>
-  <div class="box stop big"><b>🛑 DANS TOUS LES CAS</b>Fais une capture d'écran de la face avant <b>avec error out et Diagnostic visibles</b>, note le numéro de la fiche ou du test, et envoie-les. Ne modifie pas le code C ou MATLAB toi-même.</div>
+  <div class="box stop big"><b>🛑 DANS TOUS LES CAS</b>Fais une capture d'écran de la face avant <b>avec error out et Diagnostic visibles</b>, note le numéro de la fiche ou du test, et envoie-les à la personne C / MATLAB. Ne modifie pas le code C ou MATLAB : c'est elle qui s'en occupe.</div>
 </section>
 
 <!-- ===================================================== PARTIE H -->
 <section class="A avoid" style="margin-top:14px">
-  <div class="band" style="padding:9px 16px"><h1 style="font-size:18pt">H. Après vos modifications</h1><p>Vérification automatique par Claude</p></div>
-  <p>Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13), puis demandez la vérification. Les fichiers VI seront contrôlés sans LabVIEW :</p>
+  <div class="band" style="padding:9px 16px"><h1 style="font-size:18pt">H. Après vos modifications</h1><p>Vérification des VIs par la personne C / MATLAB</p></div>
+  <p>Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13) et prévenez la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :</p>
   <table style="font-size:9.6pt">
     <tr><td class="ck">☐</td><td>version d'enregistrement (L13)</td><td class="ck">☐</td><td>condition d'erreur de LireCase (L5)</td></tr>
     <tr><td class="ck">☐</td><td>« Lanceur fourni » supprimé (L1)</td><td class="ck">☐</td><td>les 22 codes et messages (L6)</td></tr>
