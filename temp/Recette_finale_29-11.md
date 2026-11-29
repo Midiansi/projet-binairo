@@ -79,7 +79,7 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 - Code réécrit simplement : **4 fichiers** au lieu de 7 (`SolveBinairo.m`, `GrilleBinairoValide.m`, `DisplayBinairo.m`, `CheminPdfBinairo.m`), avec la structure de l'en-tête du professeur.
 - Seulement des fonctions du cours (`find`, `ind2sub`, `isnan`, `sum`, `any`, `isequal`, `meshgrid`, `text`, `print`…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.
-- Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
+- Grille d'entrée contrôlée (carrée, au moins 2×2, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
 
 ## 0.4 Documents
 
