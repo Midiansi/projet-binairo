@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Binairo 2026 - Ce qu'il reste a faire</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 17mm 15mm;
+    @bottom-center { content: "Binairo 2026 — ce qu'il reste à faire  ·  page " counter(page) " / " counter(pages); font: 8.5pt Helvetica, Arial, sans-serif; color: #777; } }
+  :root { --a:#555; --c:#1f6fb2; --m:#c4620a; --l:#6b3fa0; --t:#1d8a4e; }
+  * { box-sizing: border-box; }
+  body { font: 11pt/1.42 Helvetica, Arial, sans-serif; color: #1b1b1b; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  .part { break-before: page; }
+  .band { color: #fff; padding: 14px 18px; border-radius: 10px; margin: 0 0 14px; }
+  .band h1 { margin: 0; font-size: 24pt; }
+  .band p { margin: 4px 0 0; font-size: 12pt; opacity: .95; }
+  .A .band { background: var(--a); } .C .band { background: var(--c); } .M .band { background: var(--m); }
+  .L .band { background: var(--l); } .T .band { background: var(--t); }
+  .task { border: 2px solid #ddd; border-radius: 10px; padding: 10px 14px 4px; margin: 0 0 12px; }
+  .task h2 { margin: 0 0 6px; font-size: 16pt; display: flex; align-items: center; gap: 10px; }
+  .id { display: inline-block; color: #fff; font-size: 12pt; padding: 3px 10px; border-radius: 6px; }
+  .C .id { background: var(--c); } .M .id { background: var(--m); } .L .id { background: var(--l); }
+  .A .id { background: var(--a); } .T .id { background: var(--t); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 10.5pt; color: #333; background: #f5f5f5; border-radius: 6px; padding: 6px 10px; margin: 0 0 8px; }
+  .meta b { color: #000; }
+  .why { margin: 4px 0 8px; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 6px 0 8px; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 4px 62px; min-height: 30px; break-inside: avoid; border-bottom: 1px dashed #e3e3e3; }
+  ol.steps > li:last-child { border-bottom: 0; }
+  ol.steps > li::before { content: "☐"; position: absolute; left: 0; top: 2px; font-size: 18pt; line-height: 1; color: #888; }
+  ol.steps > li::after { content: counter(s); position: absolute; left: 26px; top: 4px; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: bold; text-align: center; line-height: 26px; font-size: 11pt; }
+  .C ol.steps > li::after { background: var(--c); } .M ol.steps > li::after { background: var(--m); }
+  .L ol.steps > li::after { background: var(--l); } .A ol.steps > li::after { background: var(--a); } .T ol.steps > li::after { background: var(--t); }
+  ul { margin: 4px 0 6px; padding-left: 22px; } li > ul { margin-top: 2px; }
+  .box { border-radius: 8px; padding: 6px 11px; margin: 6px 0; break-inside: avoid; border-left: 7px solid; }
+  .box > b:first-child { display: block; font-size: 10pt; letter-spacing: .04em; margin-bottom: 2px; }
+  .voir { background: #eaf7ef; border-color: #1d8a4e; } .voir > b:first-child { color: #1d8a4e; }
+  .att { background: #fff4e5; border-color: #e08600; } .att > b:first-child { color: #b56a00; }
+  .stop { background: #fdecec; border-color: #c62828; } .stop > b:first-child { color: #c62828; }
+  .info { background: #eaf2fb; border-color: #1f6fb2; } .info > b:first-child { color: #1f6fb2; }
+  kbd { font: bold 9.5pt Menlo, Consolas, monospace; background: #f4f4f4; border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .ui { font-weight: bold; background: #f1ecf8; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+  code, .code { font: 9.8pt Menlo, Consolas, monospace; background: #f4f4f4; border-radius: 4px; padding: 0 4px; }
+  pre { font: 9.5pt/1.4 Menlo, Consolas, monospace; background: #f4f4f4; border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; break-inside: avoid; margin: 6px 0; }
+  .copy { background: #fffbe6; border: 2px dashed #d4b200; border-radius: 6px; padding: 6px 10px; font: 10pt/1.4 Menlo, Consolas, monospace; display: block; margin: 4px 0; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; }
+  th { background: #333; color: #fff; text-align: left; padding: 5px 7px; }
+  td { border-bottom: 1px solid #ddd; padding: 4px 7px; vertical-align: top; }
+  tr { break-inside: avoid; } tbody tr:nth-child(even) td { background: #fafafa; }
+  .ck { width: 26px; font-size: 15pt; color: #888; text-align: center; }
+  .big { font-size: 13pt; }
+  .cover h1 { font-size: 30pt; margin: 6px 0 4px; }
+  .cover .sub { font-size: 13pt; color: #555; margin: 0 0 14px; }
+  .legend td { font-size: 10.5pt; padding: 4px 6px; }
+  .flow { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 14px; }
+  .flow div { border-radius: 8px; padding: 7px 14px; color: #fff; font-size: 12.5pt; }
+  .flow .arrow { color: #999; background: none; padding: 0 0 0 30px; font-size: 14pt; line-height: 1; }
+  .small { font-size: 9.5pt; color: #555; }
+  .avoid { break-inside: avoid; }
+  .fill { display: inline-block; min-width: 190px; border-bottom: 1px solid #555; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================== COUVERTURE -->
+<section class="cover A">
+  <h1>Binairo 2026</h1>
+  <p class="sub">Ce qu'il reste à faire sur le code — recette pas à pas<br>Version du 29 novembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Raphaël Pical</p>
+
+  <div class="box info big"><b>💡 COMMENT UTILISER CE DOCUMENT</b>
+    <ol>
+      <li>Fais les parties <b>dans l'ordre</b> (A, puis B, C, D, E, F).</li>
+      <li>Une case ☐ = <b>une seule action</b>. Fais-la, puis coche-la au crayon.</li>
+      <li>Après les étapes, regarde le cadre vert <b>« TU DOIS VOIR »</b>. Si ce que tu vois est pareil : continue.</li>
+      <li>Si ce n'est <b>pas</b> pareil : <b>arrête-toi</b>. Fais une capture d'écran et envoie-la (voir partie G, page des problèmes).</li>
+      <li>Ne saute aucune étape, même si elle paraît évidente.</li>
+    </ol>
+  </div>
+
+  <table class="legend">
+    <tr><td style="width:34%"><div class="box voir" style="margin:0"><b>✅ TU DOIS VOIR</b>Le résultat attendu.</div></td><td>Compare avec ton écran. Pareil → continue.</td></tr>
+    <tr><td><div class="box att" style="margin:0"><b>⚠️ ATTENTION</b>Piège fréquent.</div></td><td>Lis-le <b>avant</b> de faire l'étape.</td></tr>
+    <tr><td><div class="box stop" style="margin:0"><b>🛑 SI ÇA NE MARCHE PAS</b>Que faire.</div></td><td>Suis exactement ce qui est écrit.</td></tr>
+    <tr><td><div class="box info" style="margin:0"><b>💡 ASTUCE</b>Aide facultative.</div></td><td>Pour aller plus vite.</td></tr>
+    <tr><td><span class="copy" style="margin:0">Texte à copier</span></td><td>À recopier <b>exactement</b>, lettre par lettre (espaces, points, majuscules).</td></tr>
+  </table>
+
+  <div class="box att"><b>⚠️ RÈGLE D'OR POUR LABVIEW</b>
+    Dans LabVIEW, n'écris <b>jamais d'accents</b> (é, è, à, ç…) dans les messages, étiquettes et descriptions.
+    Un « é » tapé sur Mac devient « Ã© » sur la VM Windows. Écris « examinee », pas « examinée ».
+  </div>
+
+</section>
+
+<!-- ===================================================== VUE D'ENSEMBLE -->
+<section class="part A">
+  <div class="band"><h1>Vue d'ensemble</h1><p>Qui fait quoi, où, dans quel ordre</p></div>
+
+  <div class="flow">
+    <div style="background:var(--a)"><b>A. Préparer</b> — récupérer les fichiers, noter les versions de la VM (15 min)</div>
+    <div class="arrow">↓</div>
+    <div style="background:var(--c)"><b>B. C</b> — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)</div>
+    <div class="arrow">↓</div>
+    <div style="background:var(--m)"><b>C. MATLAB</b> — lancer les tests, sur la VM (15 min)</div>
+    <div class="arrow">↓</div>
+    <div style="background:var(--l)"><b>D. LabVIEW</b> — 14 corrections dans les VIs (3 à 4 h)</div>
+    <div class="arrow">↓</div>
+    <div style="background:var(--t)"><b>E. Assembler</b> le dossier, puis <b>F. Tests finaux</b> sur la VM (1 h)</div>
+  </div>
+
+  <table>
+    <tr><th>Partie</th><th>Qui</th><th>Où</th><th>Fiches</th></tr>
+    <tr><td><b>A. Préparer</b></td><td>tout le monde</td><td>VM + ordinateur perso</td><td>A1, A2, A3</td></tr>
+    <tr><td><b>B. C</b></td><td>personne C</td><td>VM Windows</td><td>C8, C9</td></tr>
+    <tr><td><b>C. MATLAB</b></td><td>personne MATLAB</td><td>VM Windows</td><td>M5, M6</td></tr>
+    <tr><td><b>D. LabVIEW</b></td><td>équipe LabVIEW</td><td>Mac (LabVIEW 2026), puis VM</td><td>L1 à L14</td></tr>
+    <tr><td><b>E. Assembler</b></td><td>tout le monde</td><td>VM</td><td>E1</td></tr>
+    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T15</td></tr>
+  </table>
+
+  <div class="box voir"><b>✅ DÉJÀ FAIT (rien à faire)</b>
+    <ul>
+      <li><b>Code C</b> : les deux « warnings » de l'addendum ne bloquent plus le programme ; messages d'erreur plus précis ; en-têtes complets ; testé sur 50 cas.</li>
+      <li><b>Code MATLAB</b> : en-tête de <code>SolveBinairo.m</code> complété (seulement des commentaires).</li>
+      <li><b>Kit de test</b> (<code>temp/Tests</code>) et tableau des erreurs C du brouillon de documentation mis à jour.</li>
+    </ul>
+  </div>
+
+  <div class="box att"><b>⚠️ LES DEUX FICHES LES PLUS IMPORTANTES</b>
+    <ul>
+      <li><b>L5</b> est <b>obligatoire</b> : sans elle, le nouveau programme C fait s'arrêter LabVIEW au moindre avertissement.</li>
+      <li><b>L13</b> (conversion de version) se fait <b>tout à la fin</b> de la partie D, jamais avant.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================== MOTS A CONNAITRE -->
+<section class="part A">
+  <div class="band"><h1>Mots et touches à connaître</h1><p>Garde cette page sous les yeux pendant la partie D</p></div>
+
+  <table style="font-size:9.6pt">
+    <tr><th style="width:27%">Mot</th><th>Ce que c'est</th></tr>
+    <tr><td><b>Face avant</b> (Front Panel)</td><td>La fenêtre <b>grise</b> avec les boutons, les champs et l'image. C'est ce que voit le professeur.</td></tr>
+    <tr><td><b>Diagramme</b> (Block Diagram)</td><td>La fenêtre <b>blanche</b> avec les icônes et les fils de couleur. C'est le code.</td></tr>
+    <tr><td><b>Flèche Run</b></td><td>La flèche blanche en haut à gauche de la fenêtre. Elle lance le VI.</td></tr>
+    <tr><td><b>Flèche cassée</b></td><td>La flèche Run devient grise et cassée en deux : le VI contient une erreur et ne peut pas tourner.</td></tr>
+    <tr><td><b>Terminal</b></td><td>Sur le diagramme, le petit rectangle qui représente un bouton ou un champ de la face avant. <b>TF</b> vert = un booléen (vrai/faux).</td></tr>
+    <tr><td><b>Constante</b></td><td>Une petite boîte sur le diagramme qui contient une valeur fixe : un nombre (bleu) ou un texte (rose).</td></tr>
+    <tr><td><b>Case Structure</b></td><td>Un grand cadre avec un petit sélecteur en haut (ex. « True ▼ » ou « No Error ▼ »). Il ne montre qu'un cas à la fois.</td></tr>
+    <tr><td><b>Étiquette</b> (Label)</td><td>Le nom écrit au-dessus d'un objet.</td></tr>
+    <tr><td><b>Caption</b></td><td>Un deuxième nom, affiché à la place de l'étiquette sur la face avant.</td></tr>
+    <tr><td><b>Fil</b> (wire)</td><td>Le trait de couleur entre deux icônes. Fil en pointillés noirs avec une croix rouge = fil cassé.</td></tr>
+    <tr><td><b>ErreurSi.vi</b></td><td>Notre sous-VI qui crée une erreur. Il a 3 entrées : <b>Condition</b>, <b>Code</b>, <b>Message</b>.</td></tr>
+    <tr><td><b>error out</b></td><td>Le cadre « status / code / source » qui affiche l'erreur à la fin.</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Action</th><th>Windows (VM)</th><th>Mac</th></tr>
+    <tr><td>Passer de la face avant au diagramme (et retour)</td><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td><kbd>⌘</kbd>+<kbd>E</kbd></td></tr>
+    <tr><td>Enregistrer</td><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td><kbd>⌘</kbd>+<kbd>S</kbd></td></tr>
+    <tr><td>Supprimer tous les fils cassés</td><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td><kbd>⌘</kbd>+<kbd>B</kbd></td></tr>
+    <tr><td>Aide contextuelle (affiche le nom des entrées)</td><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td><kbd>⌘</kbd>+<kbd>H</kbd></td></tr>
+    <tr><td>Chercher un texte dans les VIs</td><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td><kbd>⌘</kbd>+<kbd>F</kbd></td></tr>
+    <tr><td>Tout sélectionner dans un texte</td><td><kbd>Ctrl</kbd>+<kbd>A</kbd></td><td><kbd>⌘</kbd>+<kbd>A</kbd></td></tr>
+  </table>
+
+  <div class="box info"><b>💡 TROIS GESTES QUI REVIENNENT TOUT LE TEMPS</b>
+    <ul>
+      <li><b>Poser une fonction</b> : clic droit dans le blanc du diagramme → la palette <span class="ui">Functions</span> s'ouvre → clique sur la loupe <span class="ui">Search</span> → tape le nom (ex. <code>Build Path</code>) → double-clic sur le résultat → clique dans le diagramme pour le poser.</li>
+      <li><b>Tirer un fil</b> : approche la souris d'une sortie jusqu'à voir une petite bobine → clique → va sur l'entrée voulue → clique.</li>
+      <li><b>Créer une constante du bon type</b> : clic droit sur l'entrée d'une icône → <span class="ui">Create › Constant</span>. Puis tape la valeur dedans.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE A -->
+<section class="part A">
+  <div class="band"><h1>A. Préparer</h1><p>Tout le monde · 15 minutes</p></div>
+
+  <div class="task">
+    <h2><span class="id">A1</span> Récupérer la dernière version des fichiers</h2>
+    <div class="meta"><span><b>Où :</b> n'importe quel ordinateur</span><span><b>Durée :</b> 3 min</span></div>
+    <ol class="steps">
+      <li>Ouvre <code>https://github.com/Midiansi/projet-binairo</code> dans un navigateur.</li>
+      <li>Clique sur le bouton vert <span class="ui">Code</span>, puis sur <span class="ui">Download ZIP</span>.</li>
+      <li>Dézippe le fichier téléchargé.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Quatre dossiers : <code>c</code>, <code>labview</code>, <code>matlab</code>, <code>temp</code>. Dans <code>temp</code>, le fichier <code>Recette_finale_29-11.pdf</code> (ce document).</div>
+    <div class="box info"><b>💡 SI TU UTILISES GIT</b>Tape simplement <code>git pull</code> sur la branche <code>main</code>.</div>
+    <div class="box info"><b>💡 POUR COPIER-COLLER LES TEXTES DE CE DOCUMENT</b>Copier depuis un PDF ajoute parfois des retours à la ligne. Pour les textes longs (fiches L6 à L9), ouvre plutôt la version web : sur GitHub, dossier <code>temp</code> → fichier <code>Recette_finale_29-11.md</code>, et copie depuis là.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">A2</span> Noter les versions de la VM</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 5 min</span><span><b>Pour :</b> la documentation et la fiche A3</span></div>
+    <ol class="steps">
+      <li>Ouvre LabVIEW → menu <span class="ui">Help › About LabVIEW</span>. Version : <span class="fill"></span></li>
+      <li>Touches <kbd>Win</kbd>+<kbd>R</kbd> → tape <code>winver</code> → <kbd>Entrée</kbd>. Version Windows : <span class="fill"></span></li>
+      <li>Ouvre Visual Studio → <span class="ui">Help › About Microsoft Visual Studio</span>. Version : <span class="fill"></span></li>
+      <li>Ouvre MATLAB → dans la Command Window tape <code>version</code> → <kbd>Entrée</kbd>. Version : <span class="fill"></span></li>
+      <li>Ouvre l'invite de commandes (<kbd>Win</kbd>+<kbd>R</kbd> → <code>cmd</code> → <kbd>Entrée</kbd>) → tape <code>where matlab</code> → <kbd>Entrée</kbd>.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>À l'étape 5, un chemin qui finit par <code>matlab.exe</code>. Alors le champ « Executable MATLAB » du VI pourra rester <b>vide</b>.</div>
+    <div class="box stop"><b>🛑 SI « where matlab » NE TROUVE RIEN</b>Note-le. Au moment des tests, il faudra choisir le fichier <code>matlab.exe</code> dans le champ « Executable MATLAB » de BinairoSolver.vi.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">A3</span> Choisir où modifier les VIs</h2>
+    <div class="meta"><span><b>Qui :</b> équipe LabVIEW</span><span><b>Durée :</b> 1 min</span></div>
+    <p class="why">Nos VIs sont enregistrés avec <b>LabVIEW 2026</b>. Une version plus ancienne de LabVIEW <b>refuse de les ouvrir</b>.</p>
+    <table>
+      <tr><th style="width:42%">Si la VM a (fiche A2, étape 1)…</th><th>…alors</th></tr>
+      <tr><td><b>LabVIEW 2025</b> (le plus probable)</td><td>Fais toute la partie D <b>sur le Mac</b>, puis la fiche <b>L13</b> pour convertir. Ensuite, ne modifie plus que la copie convertie, sur la VM.</td></tr>
+      <tr><td><b>LabVIEW 2026</b></td><td>Fais toute la partie D <b>directement sur la VM</b>. Saute la fiche L13.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE B : C -->
+<section class="part C">
+  <div class="band"><h1>B. Le programme C</h1><p>Personne C · sur la VM Windows · 30 minutes</p></div>
+
+  <div class="task">
+    <h2><span class="id">C8</span> Fabriquer OCR.exe avec Visual Studio</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 20 min</span><span><b>Fichiers :</b> dossier <code>c</code></span></div>
+    <p class="why"><b>Pourquoi :</b> le professeur veut l'exécutable Windows <b>et</b> les fichiers du projet Visual Studio.</p>
+    <ol class="steps">
+      <li>Crée un dossier <code>OCR</code> (par exemple dans Documents).</li>
+      <li>Copie dedans les <b>5 fichiers</b> du dossier <code>c</code> : <code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>, <code>parametres_ocr.h</code>, <code>FontRasterized_0_1.h</code>.</li>
+      <li>Ouvre Visual Studio → <span class="ui">Create a new project</span>.</li>
+      <li>Choisis <span class="ui">Empty Project</span> (celui avec le logo C++) → <span class="ui">Next</span>.</li>
+      <li>Project name : <span class="copy" style="display:inline-block">OCR</span>. Location : le dossier <b>qui contient</b> ton dossier <code>OCR</code>. Coche <span class="ui">Place solution and project in the same directory</span> → <span class="ui">Create</span>.</li>
+      <li>À droite, dans <span class="ui">Solution Explorer</span> : clic droit sur <span class="ui">Source Files</span> → <span class="ui">Add › Existing Item…</span> → choisis <code>main.c</code> et <code>reconnaissance.c</code> → <span class="ui">Add</span>.</li>
+      <li>Clic droit sur <span class="ui">Header Files</span> → <span class="ui">Add › Existing Item…</span> → choisis les <b>3 fichiers</b> <code>.h</code> → <span class="ui">Add</span>.</li>
+      <li>En haut, dans les deux listes déroulantes : choisis <span class="ui">Release</span> et <span class="ui">x64</span>.</li>
+      <li>Menu <span class="ui">Project › Properties</span>. En haut de la fenêtre : Configuration = <span class="ui">Release</span>, Platform = <span class="ui">x64</span>.</li>
+      <li><span class="ui">C/C++ › General › Warning Level</span> = <span class="ui">Level4 (/W4)</span>.</li>
+      <li><span class="ui">C/C++ › Advanced › Compile As</span> = <span class="ui">Compile as C Code (/TC)</span>.</li>
+      <li><span class="ui">Linker › System › SubSystem</span> = <span class="ui">Console</span> → <span class="ui">OK</span>.</li>
+      <li>Menu <span class="ui">Build › Build Solution</span>.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>En bas, dans la fenêtre Output : <code>1 succeeded, 0 failed</code> et <b>aucun warning</b>. Le fichier <code>OCR.exe</code> est dans <code>OCR\x64\Release\</code>.</div>
+    <div class="box stop"><b>🛑 SI UN WARNING OU UNE ERREUR APPARAÎT</b>Copie la ligne exacte (avec le numéro de ligne) et envoie-la. Ne modifie pas le code toi-même.</div>
+    <ol class="steps" start="14" style="counter-reset: s 13">
+      <li>Petit test : copie <code>OCR.exe</code> et le fichier Moodle <code>Cell0.bin</code> dans un même dossier.</li>
+      <li>Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape <code>cmd</code>, <kbd>Entrée</kbd>.</li>
+      <li>Tape <span class="copy" style="display:inline-block">OCR.exe Cell0.bin 88 90 90</span> puis <kbd>Entrée</kbd>, puis <span class="copy" style="display:inline-block">type CellValue.txt</span> puis <kbd>Entrée</kbd>.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>d:'0', 97.167969%</code></div>
+    <div class="box att"><b>⚠️ À GARDER POUR LE RENDU</b><code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code>, les 5 sources et <code>OCR.exe</code>.<br><b>Ne pas</b> garder les dossiers <code>x64</code> et <code>.vs</code>.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">C9</span> Lancer le test automatique du C (50 cas)</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span><span><b>Fichiers :</b> dossier <code>temp\Tests</code></span></div>
+    <ol class="steps">
+      <li>Copie dans <code>temp\Tests\cellules</code> les <b>9 fichiers</b> de Moodle : <code>Cell0.bin</code>, <code>Cell1.bin</code>, <code>CellEmpty.bin</code>, <code>Cell0_rect.bin</code>, <code>Cell1_rect.bin</code>, <code>CellEmpty_rect.bin</code>, <code>Cell_01_rect.bin</code>, <code>BadCell_1.bin</code>, <code>Bad_Cell0_morepx.bin</code>.</li>
+      <li>Copie <code>OCR.exe</code> (celui de la fiche C8) dans <code>temp\Tests</code>.</li>
+      <li>Double-clique sur <code>TestOCR.bat</code>. Attends (un cas dure quelques secondes).</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>RESULTAT : tous les cas sont identiques a attendu_ocr.txt</code></div>
+    <div class="box stop"><b>🛑 SI TU VOIS « DIFFERENCES »</b>Envoie le fichier <code>temp\Tests\resultats_vm.txt</code>.</div>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE C : MATLAB -->
+<section class="part M">
+  <div class="band"><h1>C. MATLAB</h1><p>Personne MATLAB · sur la VM Windows · 15 minutes</p></div>
+
+  <div class="task">
+    <h2><span class="id">M5</span> Lancer les tests MATLAB</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span></div>
+    <ol class="steps">
+      <li>Crée un dossier <code>TestMatlab</code>.</li>
+      <li>Copie dedans les <b>7 fichiers</b> du dossier <code>matlab</code> et le fichier <code>temp\Tests\TestBinairo.m</code>.</li>
+      <li>Ouvre MATLAB. Dans le panneau <span class="ui">Current Folder</span> (à gauche), va dans le dossier <code>TestMatlab</code>.</li>
+      <li>Dans la Command Window, tape <span class="copy" style="display:inline-block">TestBinairo</span> puis <kbd>Entrée</kbd>.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Uniquement des lignes qui commencent par <code>PASS</code>, puis à la fin <code>Nombre d'echecs : 0</code>.</div>
+    <ol class="steps" start="5" style="counter-reset: s 4">
+      <li>Ouvre <code>Test_6x6.pdf</code> (créé par le test) à côté de <code>Binairo_6x6.pdf</code> de Moodle.</li>
+      <li>Ouvre <code>Test_4x4_Bad.pdf</code>.</li>
+      <li>Supprime les PDF de test.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>
+      <ul>
+        <li><code>Test_6x6.pdf</code> : les mêmes chiffres que Moodle ; chiffres de départ en <b>noir gras</b>, chiffres trouvés en <b style="color:#1f4fd8">bleu gras</b> ; nom du fichier en haut à gauche ; date et heure en haut à droite.</li>
+        <li><code>Test_4x4_Bad.pdf</code> : quatre <code>0</code> et <b style="color:#c62828">== Error ==</b> en rouge au centre.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">M6</span> Décider : « Solve with Matlab » décoché</h2>
+    <div class="meta"><span><b>Qui :</b> toute l'équipe</span><span><b>Durée :</b> 2 min</span></div>
+    <p class="why">Aujourd'hui, si on décoche « Solve with Matlab », MATLAB est quand même lancé et fabrique un PDF de la grille <b>non résolue</b> (seulement les chiffres de départ).</p>
+    <div class="box info"><b>💡 RECOMMANDATION</b>Garder ce comportement (la donnée, slide 26, dit que le script dépend de cette option) et l'écrire tel quel dans la documentation.<br><br>Décision de l'équipe : <span class="fill" style="min-width:330px"></span></div>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE D : LABVIEW -->
+<section class="part L">
+  <div class="band"><h1>D. LabVIEW</h1><p>Équipe LabVIEW · Mac (LabVIEW 2026) ou VM selon la fiche A3 · 3 à 4 heures</p></div>
+
+  <div class="box att big"><b>⚠️ APRÈS CHAQUE FICHE</b>
+    <ol>
+      <li>Regarde la <b>flèche Run</b> du VI modifié : elle doit être <b>entière</b> (pas cassée).</li>
+      <li>Enregistre (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>S</kbd>).</li>
+      <li>Ouvre <b>BinairoSolver.vi</b> : sa flèche doit aussi être entière.</li>
+    </ol>
+    Si une flèche est cassée : voir la partie G (problèmes).
+  </div>
+
+  <table>
+    <tr><th>Fiche</th><th>Quoi</th><th>Durée</th><th class="ck">✓</th></tr>
+    <tr><td><b>L1</b></td><td>Supprimer le bouton « Lanceur fourni »</td><td>10 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L2</b></td><td>Corriger les noms des seuils et des options</td><td>10 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L3</b></td><td>Enlever l'accent d'un message</td><td>2 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L4</b></td><td>Vérifier qu'OCR.exe existe avant de commencer</td><td>15 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L5</b></td><td><b>Obligatoire</b> : LireCase ne s'arrête plus sur un avertissement</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L6</b></td><td>Codes d'erreur négatifs et messages corrigés (22 erreurs)</td><td>40 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L7</b></td><td>Fautes de frappe dans les étiquettes</td><td>10 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L8</b></td><td>Description + auteurs dans les 20 VIs</td><td>30 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L9</b></td><td>Commentaires sur les diagrammes</td><td>30 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L10</b></td><td>Une icône différente pour chaque VI</td><td>30 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L11</b></td><td>Agrandir l'image de la face avant</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L12</b></td><td>Valeurs par défaut</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L13</b></td><td><b>En dernier</b> : convertir pour LabVIEW 2025 (si fiche A3)</td><td>10 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L14</b></td><td>Facultatif : un <code>solve.m</code> plus propre</td><td>15 min</td><td class="ck">☐</td></tr>
+  </table>
+
+  <div class="task">
+    <h2><span class="id">L1</span> Supprimer le bouton « Lanceur fourni »</h2>
+    <div class="meta"><span><b>Fichiers :</b> LancerMatlab.vi, puis BinairoSolver.vi</span><span><b>Durée :</b> 10 min</span></div>
+    <p class="why"><b>Pourquoi :</b> ce bouton est sur la face avant principale, mais il ne fait qu'afficher une erreur (7009). Le professeur va l'essayer.</p>
+    <p><b>Partie 1 — dans LancerMatlab.vi</b></p>
+    <ol class="steps">
+      <li>Ouvre <b>LancerMatlab.vi</b>. Passe au diagramme (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>E</kbd>).</li>
+      <li>Cherche le terminal vert <b>TF</b> étiqueté <code>LanceurFourni</code>. Suis son fil : il arrive sur le petit sélecteur <b>?</b> d'un grand cadre (une Case Structure).</li>
+      <li>Clique sur les petites flèches du sélecteur de ce cadre jusqu'à lire <b>False</b>.</li>
+      <li>Clic droit sur le <b>bord</b> de ce cadre → <span class="ui">Remove Case Structure</span>.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Le cadre a disparu, mais son contenu « False » (le lancement de MATLAB avec System Exec) est toujours là.</div>
+    <ol class="steps" start="5" style="counter-reset: s 4">
+      <li>Clique une fois sur le terminal <code>LanceurFourni</code> → touche <kbd>Suppr</kbd> (Mac : <kbd>⌫</kbd>).</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd> pour enlever les fils cassés.</li>
+      <li>Si les sorties <code>Diagnostic</code> ou <code>error out</code> ne sont plus reliées, relie-les depuis le code qui reste.</li>
+      <li>Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <p><b>Partie 2 — dans BinairoSolver.vi</b></p>
+    <ol class="steps" start="9" style="counter-reset: s 8">
+      <li>Ouvre <b>BinairoSolver.vi</b>, diagramme. Le terminal <code>Lanceur Fourni</code> a maintenant un fil cassé.</li>
+      <li>Clique sur ce terminal → <kbd>Suppr</kbd>. Puis <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>.</li>
+      <li>Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Sur la face avant de BinairoSolver.vi, il n'y a plus de bouton « Lanceur Fourni ».</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L2</span> Corriger les noms des seuils et des options</h2>
+    <div class="meta"><span><b>Fichiers :</b> SeuilsOCR.ctl, CommandeOCR.vi, BinairoSolver.vi</span><span><b>Durée :</b> 10 min</span></div>
+    <p class="why"><b>Pourquoi :</b> le seuil « vide » s'appelle aujourd'hui <code>vide⏎⏎vide⏎vide⏎</code> (avec des retours à la ligne) et « zero » s'appelle <code>zero⏎</code>. Sur la face avant, ça s'affiche sur plusieurs lignes.</p>
+    <p><b>Partie 1 — les seuils</b></p>
+    <ol class="steps">
+      <li>Ouvre <b>SeuilsOCR.ctl</b> (double-clic dans la fenêtre du projet).</li>
+      <li>Double-clique sur le nom du <b>premier</b> champ → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape <span class="copy" style="display:inline-block">vide</span> → clique dans le vide à côté.</li>
+      <li>Même chose pour le <b>deuxième</b> champ : <span class="copy" style="display:inline-block">zero</span>. Le troisième (<code>un</code>) est déjà bon.</li>
+      <li>Vérifie les valeurs : <b>88</b>, <b>90</b>, <b>90</b>.</li>
+      <li>Menu <span class="ui">File › Apply Changes</span>, puis enregistre.</li>
+      <li>Ouvre <b>CommandeOCR.vi</b>, diagramme. Regarde le nœud <b>Unbundle By Name</b> (celui qui sort vide, zero, un).</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Le nœud affiche <code>vide</code>, <code>zero</code>, <code>un</code> sur une ligne chacun, et la flèche Run est entière.</div>
+    <div class="box stop"><b>🛑 SI LE NŒUD EST NOIR OU LA FLÈCHE CASSÉE</b>Clique sur chaque ligne du nœud et choisis le bon nom : 1re ligne <code>vide</code>, 2e <code>zero</code>, 3e <code>un</code>.</div>
+    <p><b>Partie 2 — les options, sur la face avant de BinairoSolver.vi</b></p>
+    <ol class="steps" start="7" style="counter-reset: s 6">
+      <li>Ouvre <b>BinairoSolver.vi</b>, face avant. Trouve le cadre <code>Options</code> avec <code>resoudre</code> et <code>afficherPDF</code>.</li>
+      <li>Clic droit sur le bouton <code>resoudre</code> → <span class="ui">Visible Items › Caption</span>. Tape <span class="copy" style="display:inline-block">Solve with Matlab</span>.</li>
+      <li>Clic droit sur le même bouton → <span class="ui">Visible Items › Label</span> (pour cacher l'ancien nom).</li>
+      <li>Même chose pour <code>afficherPDF</code> avec la caption <span class="copy" style="display:inline-block">Open pdf</span>.</li>
+      <li>Enregistre.</li>
+    </ol>
+    <div class="box att"><b>⚠️ NE PAS</b>renommer <code>resoudre</code> et <code>afficherPDF</code> dans <code>OptionsBinairo.ctl</code> : GenererScript.vi a besoin de ces noms.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L3</span> Enlever l'accent d'un message</h2>
+    <div class="meta"><span><b>Fichier :</b> EtendueNoire.vi</span><span><b>Durée :</b> 2 min</span></div>
+    <ol class="steps">
+      <li>Ouvre <b>EtendueNoire.vi</b>, diagramme.</li>
+      <li>Trouve la constante rose <code>Aucun pixel noir sur ce qui est examiné</code>.</li>
+      <li>Double-clique dedans → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape <span class="copy" style="display:inline-block">Aucun pixel noir sur la ligne examinee.</span> → clique à côté.</li>
+      <li>Enregistre.</li>
+    </ol>
+    <div class="box info"><b>💡</b>L'autre message accentué (dans LancerMatlab.vi) a déjà disparu avec la fiche L1.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L4</span> Vérifier qu'OCR.exe existe avant de commencer</h2>
+    <div class="meta"><span><b>Fichiers :</b> CommandeOCR.vi, BinairoSolver.vi</span><span><b>Durée :</b> 15 min</span></div>
+    <p class="why"><b>Pourquoi :</b> le professeur renomme l'exécutable pour voir notre message. Il faut un message clair dès le début.</p>
+    <p><b>Partie 1 — le nom du fichier</b></p>
+    <ol class="steps">
+      <li>Ouvre <b>CommandeOCR.vi</b>, diagramme. Trouve la constante <code>Ocr.exe</code>.</li>
+      <li>Remplace-la par <span class="copy" style="display:inline-block">OCR.exe</span> (en majuscules). Enregistre.</li>
+    </ol>
+    <p><b>Partie 2 — la vérification, dans BinairoSolver.vi</b></p>
+    <ol class="steps" start="3" style="counter-reset: s 2">
+      <li>Ouvre <b>BinairoSolver.vi</b>, diagramme. Dans la Case Structure qui contient les deux boucles <b>For</b> (cas <b>No Error</b>), repère les deux icônes <b>SupprimerResultat</b>. La 1re supprime <code>solve.m</code>, la 2e supprime le PDF.</li>
+      <li>Le fil d'erreur qui sort de la <b>2e</b> SupprimerResultat va vers la boucle For (côté gauche). Clique sur ce fil → <kbd>Suppr</kbd>.</li>
+      <li>Pose un <b>Build Path</b> (loupe de la palette, tape <code>Build Path</code>).</li>
+      <li>Relie le fil <b>Dossier</b> (celui qui sert déjà pour <code>solve.m</code>) à l'entrée <b>base path</b> du Build Path.</li>
+      <li>Clic droit sur l'entrée <b>name or relative path</b> → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">OCR.exe</span>.</li>
+      <li>Pose un <b>Check if File or Folder Exists</b> (loupe, tape son nom ; c'est le même nœud que dans SupprimerResultat.vi).</li>
+      <li>Relie : sortie du Build Path → entrée <b>path</b> ; sortie <b>error out</b> de la 2e SupprimerResultat → entrée <b>error in</b>.</li>
+      <li>Pose un <b>Not</b> (loupe, tape <code>Not</code>). Relie la sortie <b>file or folder exists?</b> à l'entrée du Not.</li>
+      <li>Fais glisser <b>ErreurSi.vi</b> depuis la fenêtre du projet jusque dans le diagramme.</li>
+      <li>Relie la sortie du Not → entrée <b>Condition</b> d'ErreurSi.</li>
+      <li>Clic droit sur l'entrée <b>Code</b> d'ErreurSi → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">-7011</span></li>
+      <li>Clic droit sur l'entrée <b>Message</b> → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">OCR.exe introuvable dans le dossier de BinairoSolver.vi.</span></li>
+      <li>Relie <b>error out</b> du Check if File or Folder Exists → <b>error in</b> d'ErreurSi.</li>
+      <li>Relie <b>error out</b> d'ErreurSi → le bord gauche de la boucle For, là où arrivait le fil supprimé à l'étape 4.</li>
+      <li>Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box voir"><b>✅ TEST</b>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>.<br>Tu dois voir dans error out : code <b>-7011</b> et le message ci-dessus. MATLAB ne se lance pas. <b>Remets ensuite le nom <code>OCR.exe</code>.</b></div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L5</span> LireCase ne s'arrête plus sur un avertissement <span style="color:#c62828;font-size:12pt">(OBLIGATOIRE)</span></h2>
+    <div class="meta"><span><b>Fichier :</b> LireCase.vi</span><span><b>Durée :</b> 5 min</span></div>
+    <p class="why"><b>Pourquoi :</b> aujourd'hui, LireCase déclare une erreur si OCR.exe écrit <b>n'importe quoi</b> sur stderr. Le nouveau C y écrit aussi des avertissements (avec le code 0, donc « tout va bien »). Sans cette fiche, un simple avertissement arrêterait tout.</p>
+    <ol class="steps">
+      <li>Ouvre <b>LireCase.vi</b>, diagramme.</li>
+      <li>Trouve l'<b>ErreurSi</b> dont la constante Code vaut <b>7006</b>.</li>
+      <li>Suis le fil de son entrée <b>Condition</b> vers la gauche : il vient d'un nœud <b>Or</b>.</li>
+      <li>Ce Or reçoit deux choses : un <b>Not Equal?</b> (≠, relié à <code>return code</code> et à 0) et un <b>comparateur</b> relié à <b>String Length</b> (relié à <code>standard error</code>) et à 0.</li>
+      <li>Supprime le <b>Or</b>, le <b>comparateur</b> et le <b>String Length</b> (clic sur chacun → <kbd>Suppr</kbd>).</li>
+      <li>Relie la sortie du <b>Not Equal?</b> directement à l'entrée <b>Condition</b> de l'ErreurSi.</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>. Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box att"><b>⚠️ NE PAS SUPPRIMER</b>le fil <code>standard error</code> qui va dans le <b>Format Into String</b> : il garde le texte des avertissements pour l'indicateur Diagnostic.</div>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>La Condition de l'ErreurSi 7006 ne dépend plus que de « return code ≠ 0 ».</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L6</span> Codes d'erreur négatifs et messages corrigés</h2>
+    <div class="meta"><span><b>Fichiers :</b> 12 VIs (voir le tableau)</span><span><b>Durée :</b> 40 min</span></div>
+    <p class="why"><b>Pourquoi :</b> le cours dit « code &lt; 0 = erreur, code &gt; 0 = warning » (LV2, slide 29). Et aujourd'hui plusieurs erreurs différentes ont le même code.</p>
+    <p><b>Pour chaque ligne du tableau :</b></p>
+    <ol class="steps">
+      <li>Ouvre le VI de la ligne. Appuie sur <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> → choisis <span class="ui">Text</span> → tape un morceau de l'ancien message → <span class="ui">Find</span>. LabVIEW te montre la constante.</li>
+      <li>Double-clique dans la constante <b>Message</b> → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape le nouveau message (colonne de droite).</li>
+      <li>Double-clique dans la constante <b>Code</b> du même ErreurSi → tape le nouveau code (avec le signe <b>moins</b>).</li>
+      <li>Coche la ligne dans le tableau.</li>
+    </ol>
+  </div>
+
+  <table>
+    <tr><th class="ck">✓</th><th style="width:15%">VI</th><th style="width:24%">Ancien message</th><th style="width:7%">Ancien</th><th style="width:8%">Nouveau</th><th>Nouveau message (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>LireImage</td><td>Dimensions PNG invalides.</td><td>6101</td><td><b>-6101</b></td><td><code>Dimensions du PNG invalides (32 a 4096 pixels).</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>Dimensions d'image hors de 32 a 4096 pixels.</td><td>6101</td><td><b>-6102</b></td><td><code>Dimensions d'image hors de 32 a 4096 pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>Les lignes d'analyse a bord+10…</td><td>6102</td><td><b>-6103</b></td><td><code>Lignes d'analyse (bord + 10 pixels) hors de l'image.</code></td></tr>
+    <tr><td class="ck">☐</td><td>EtendueNoire</td><td>Aucun pixel noir sur la ligne examinee. (fiche L3)</td><td>6102</td><td><b>-6104</b></td><td><code>Aucun pixel noir sur la ligne examinee.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>La grille doit avoir au moins deux lignes…</td><td>6103</td><td><b>-6105</b></td><td><code>Pas un Binairo : il faut autant de lignes que de colonnes, en nombre pair.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>trait ou rectangle invalide ; dim de 50 a 1000</td><td>6104</td><td><b>-6106</b></td><td><code>Grille irreguliere : une case mesure moins de 50 ou plus de 1000 pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td>trait ou rectangle invalide ; dim de 50 a 1000</td><td>6104</td><td><b>-6107</b></td><td><code>Rectangle de case invalide : trait de moins de 1 pixel ou case hors de 50 a 1000 pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td>indice case ou taille de tableau invalide</td><td>6104</td><td><b>-6108</b></td><td><code>Indice de case hors de la grille.</code></td></tr>
+    <tr><td class="ck">☐</td><td>SupprimerResultat</td><td>Le chemin du resultat est un dossier.</td><td>7002</td><td><b>-7002</b></td><td>(message inchangé)</td></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule</td><td>cellule hors 50-1000</td><td>7003</td><td><b>-7003</b></td><td><code>Case hors de 50 a 1000 pixels : Cell.bin non ecrit.</code></td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td>trois seuils entierde 1 a 99</td><td>7004</td><td><b>-7004</b></td><td><code>Les trois seuils doivent etre des entiers de 1 a 99.</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>symbole OCR invalide</td><td>7005</td><td><b>-7005</b></td><td><code>CellValue.txt : symbole autre que 0, 1 ou -1.</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td>(message fabriqué : « Cellule ligne … »)</td><td>7006</td><td><b>-7006</b></td><td>(ne change <b>que le code</b>)</td></tr>
+    <tr><td class="ck">☐</td><td>VerifierPDF</td><td>PDF absent, vide ou remplace par un dossier.</td><td>7007</td><td><b>-7007</b></td><td>(message inchangé)</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>(message fabriqué : « MATLAB code … »)</td><td>7008</td><td><b>-7008</b></td><td>(ne change <b>que le code</b>)</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>Choisir le fichier matlab.exe sans guillemet…</td><td>7008</td><td><b>-7009</b></td><td><code>Executable MATLAB : choisir le fichier matlab.exe (sans guillemet ni caractere de controle).</code></td></tr>
+    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>Choisir un fichier PNG sans caractere de controle.</td><td>7010</td><td><b>-7010</b></td><td><code>Choisir un fichier .png (chemin vide ou avec un caractere interdit).</code></td></tr>
+    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>(nouvelle erreur, fiche L4)</td><td>—</td><td><b>-7011</b></td><td><code>OCR.exe introuvable dans le dossier de BinairoSolver.vi.</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>ligne OCR trop courte ( &lt; 2 )</td><td>7005</td><td><b>-7012</b></td><td><code>CellValue.txt : ligne trop courte.</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>manque \n</td><td>7005</td><td><b>-7013</b></td><td><code>CellValue.txt : fin de ligne manquante.</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>string format ou le scor OCR pas bon</td><td>7005</td><td><b>-7014</b></td><td><code>CellValue.txt : format ou pourcentage invalide.</code></td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>dossier exec vide OU contenant un guillemet…</td><td>7008</td><td><b>-7015</b></td><td><code>Dossier d'execution vide ou contenant un guillemet ou un caractere de controle.</code></td></tr>
+  </table>
+  <div class="box info"><b>💡 POUR LA DOCUMENTATION</b>Ce tableau (codes et nouveaux messages) va tel quel dans la section « Gestion des erreurs en LabVIEW ».</div>
+
+  <div class="task">
+    <h2><span class="id">L7</span> Fautes de frappe dans les étiquettes</h2>
+    <div class="meta"><span><b>Fichiers :</b> 7 VIs</span><span><b>Durée :</b> 10 min</span></div>
+    <ol class="steps">
+      <li>Pour chaque ligne : ouvre le VI, double-clique sur l'étiquette, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd>, tape la nouvelle étiquette, clique à côté.</li>
+      <li>Enregistre chaque VI.</li>
+    </ol>
+    <div class="box att"><b>⚠️ NE TOUCHE À AUCUNE AUTRE ÉTIQUETTE</b>En particulier pas aux noms à l'intérieur des clusters (ex. <code> Colonne</code>, <code> bas</code>) : ça pourrait casser des fils.</div>
+  </div>
+  <table>
+    <tr><th class="ck">✓</th><th>VI</th><th>Étiquette actuelle</th><th>Nouvelle étiquette (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>COmmande</code> (indicateur)</td><td><code>Commande</code></td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>verif si dnas interval</code> (3 fois)</td><td><code>verif. dans [1..99]</code></td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>verif si entier</code> (3 fois)</td><td><code>verif. entier</code></td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>erreur si not= true</code></td><td><code>erreur si un seuil est invalide</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td><code>seuils oCR</code> (commande)</td><td><code>Seuils</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td><code>Diagnostic </code> et <code>Dossier </code> (espace en trop à la fin)</td><td><code>Diagnostic</code> et <code>Dossier</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>epeseur des traits</code></td><td><code>epaisseur des traits</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>trait doit mesurer au moins 1p</code></td><td><code>un trait doit mesurer au moins 1 pixel</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>Error in </code> et <code>Error out</code></td><td><code>error in</code> et <code>error out</code></td></tr>
+    <tr><td class="ck">☐</td><td>EtendueNoire</td><td><code>erreurSI</code></td><td><code>erreur si aucun pixel noir</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireImage</td><td><code>Hauteur </code> et <code>hauteur </code> (espace en trop)</td><td><code>Hauteur</code> et <code>hauteur</code></td></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule</td><td><code>hauteur </code> (espace en trop)</td><td><code>hauteur</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>longueur -⏎</code></td><td><code>longueur - 1</code></td></tr>
+  </table>
+
+  <div class="task">
+    <h2><span class="id">L8</span> Description + auteurs dans chacun des 20 VIs</h2>
+    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> cours LV1 « Ajouter la documentation du VI »</span></div>
+    <p><b>Pour chaque VI du tableau :</b></p>
+    <ol class="steps">
+      <li>Ouvre le VI. Menu <span class="ui">File › VI Properties</span>.</li>
+      <li>En haut, dans <span class="ui">Category</span>, choisis <span class="ui">Documentation</span>.</li>
+      <li>Dans la grande zone <span class="ui">VI description</span>, colle le texte du tableau.</li>
+      <li>À la fin, ajoute cette ligne : <span class="copy">Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical (ME-213, 2026).</span></li>
+      <li><span class="ui">OK</span>, enregistre, coche la ligne.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Appuie sur <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>H</kbd> et passe la souris sur l'icône du VI dans BinairoSolver : la description s'affiche dans la fenêtre d'aide.</div>
+  </div>
+  <table>
+    <tr><th class="ck">✓</th><th style="width:19%">VI</th><th>VI description (à copier, sans accents)</th></tr>
+    <tr><td class="ck">☐</td><td><b>BinairoSolver</b></td><td><code>Programme principal du projet Binairo 2026. Lit le PNG choisi, detecte la grille, decoupe chaque case et l'envoie a OCR.exe (Cell.bin -> CellValue.txt), construit la matrice 0/1/NaN, ecrit solve.m, lance MATLAB et verifie le PDF Binairo_XXX.pdf. Tous les fichiers (VIs, OCR.exe, fonctions .m, fichiers generes) sont dans le dossier de ce VI : aucun chemin absolu. Options : Solve with Matlab, Open pdf. Seuils par defaut 88/90/90. Toute erreur s'affiche dans error out et dans Diagnostic.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireImage</b></td><td><code>Lit le fichier PNG (Read PNG File), verifie ses dimensions (32 a 4096 pixels) et le convertit en image noir et blanc 1 bit. Sorties : Bitmap (TRUE = noir), Image pour l'affichage, Largeur, Hauteur. Un fichier qui n'est pas un vrai PNG (ex. BadBinairo.png) renvoie l'erreur de Read PNG File. Erreur -6101 : dimensions invalides.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ComputeRowsCols</b></td><td><code>Compte les traits noirs sur une ligne et une colonne d'analyse placees 10 pixels apres le bord noir, en deduit le nombre de lignes et de colonnes (traits - 1) et la position de chaque trait (DebutX, finX, DebutY, finY). Erreurs : -6102 image hors 32..4096, -6103 lignes d'analyse hors de l'image, -6105 lignes differentes des colonnes ou nombre impair, -6106 case hors 50..1000 pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EtendueNoire</b></td><td><code>Renvoie l'indice du premier et du dernier pixel noir d'un vecteur de pixels. Erreur -6104 si le vecteur ne contient aucun pixel noir.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>IntervallesNoirs</b></td><td><code>Renvoie le debut et la fin de chaque suite de pixels noirs (chaque trait) d'un vecteur de pixels, y compris un trait colle au bord de l'image.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ComputeCellRect</b></td><td><code>Calcule le rectangle (gauche, haut, droite, bas) de la case ligne/colonne, juste a l'interieur des traits, a partir des positions des traits. Droite et bas sont exclus. Erreurs : -6107 trait de moins de 1 pixel ou case hors 50..1000 pixels, -6108 indice de case hors de la grille.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireCase</b></td><td><code>Traite une case : decoupe son rectangle, supprime l'ancien CellValue.txt, ecrit Cell.bin, lance OCR.exe avec les trois seuils, verifie son code de retour, lit CellValue.txt et renvoie 0, 1 ou NaN pour MATLAB. Erreur -7006 si OCR.exe renvoie un code non nul ; stdout et stderr d'OCR sont recopies dans Diagnostic.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EcrireCellule</b></td><td><code>Ecrit Cell.bin au format attendu par OCR.exe : hauteur puis largeur (entiers 32 bits non signes, little-endian), puis un octet par pixel (0 blanc, 1 noir), ligne par ligne. Erreur -7003 si la case ne mesure pas entre 50 et 1000 pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>CommandeOCR</b></td><td><code>Construit la ligne de commande "&lt;dossier&gt;\OCR.exe" "&lt;dossier&gt;\Cell.bin" vide zero un, ou dossier est le dossier du VI principal. Erreur -7004 si un seuil n'est pas un entier de 1 a 99.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>AnalyserResultatOCR</b></td><td><code>Verifie la ligne lue dans CellValue.txt (format d:'&lt;symbole&gt;', &lt;pourcentage&gt;%, fin de ligne LF ou CRLF, point decimal) et la traduit en 0, 1 ou NaN pour la matrice MATLAB. Erreurs -7005, -7012, -7013, -7014 si le texte ne respecte pas ce format.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>GenererScript</b></td><td><code>Ecrit solve.m dans le dossier du VI : matrice B (0, 1, NaN), nom du PNG, appel de SolveBinairo selon l'option Solve with Matlab, appel de DisplayBinairo pour le PDF, ouverture du PDF selon l'option Open pdf.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LancerMatlab</b></td><td><code>Lance MATLAB en mode batch, matlab -wait -sd "&lt;dossier&gt;" -batch "run('solve.m')" (ou le matlab.exe choisi dans Executable MATLAB), et attend la fin. Erreurs : -7008 si MATLAB renvoie un code non nul (stdout et stderr dans Diagnostic), -7009 matlab.exe invalide, -7015 dossier invalide.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>VerifierPDF</b></td><td><code>Verifie qu'apres MATLAB le PDF attendu existe et n'est pas vide. Erreur -7007 sinon.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>SupprimerResultat</b></td><td><code>Supprime un ancien fichier genere (CellValue.txt, solve.m ou PDF) avant de le recreer. Un fichier absent n'est pas une erreur ; un dossier n'est jamais supprime (erreur -7002).</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ErreurSi</b></td><td><code>Cree une erreur (status TRUE, Code, Message) quand Condition est TRUE et qu'aucune erreur n'arrive en entree ; sinon transmet error in sans le modifier.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireTexte</b></td><td><code>Lit tout un fichier texte puis le ferme, meme si la lecture echoue. Les erreurs de fichier sont transmises.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EcrireTexte</b></td><td><code>Cree ou remplace un fichier texte avec la chaine recue, puis le ferme. Les erreurs de fichier sont transmises.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>TexteCheminValide</b></td><td><code>Renvoie FALSE si le texte est vide ou contient un guillemet, un retour a la ligne ou un caractere nul (chemin inutilisable dans une ligne de commande).</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>TestComputeRowsCols</b></td><td><code>VI de test, pas appele par le programme principal : lit un PNG, calcule la grille et traite une case pour verifier ComputeRowsCols et LireCase.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>TestGeometrie</b></td><td><code>VI de test, pas appele par le programme principal : verifie ComputeRowsCols sur des bitmaps construits sans fichier.</code></td></tr>
+  </table>
+
+  <div class="task">
+    <h2><span class="id">L9</span> Commentaires sur les diagrammes</h2>
+    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> addendum « Mettez des commentaires dans le code … LabVIEW »</span></div>
+    <p><b>Comment écrire un commentaire :</b></p>
+    <ol class="steps">
+      <li>Double-clique dans une zone <b>vide</b> du diagramme : un curseur de texte apparaît.</li>
+      <li>Tape le texte (sans accents), puis clique ailleurs.</li>
+      <li>Fais glisser le commentaire juste à côté de l'étape qu'il décrit.</li>
+    </ol>
+  </div>
+  <p><b>BinairoSolver.vi</b> — aujourd'hui il n'a <b>aucun</b> commentaire. Pose ces 8 textes :</p>
+  <table>
+    <tr><th class="ck">✓</th><th style="width:26%">À placer près de…</th><th>Texte (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>en haut à gauche</td><td><code>Projet Binairo 2026 - ME-213. Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical. Tous les chemins sont construits a partir du dossier de ce VI (aucun chemin absolu).</code></td></tr>
+    <tr><td class="ck">☐</td><td>Current VI's Path</td><td><code>Dossier d'execution = dossier de BinairoSolver.vi (OCR.exe, fonctions .m et fichiers generes y sont tous).</code></td></tr>
+    <tr><td class="ck">☐</td><td>test de l'extension .png</td><td><code>Refuse un chemin vide ou qui ne finit pas par .png.</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireImage et ComputeRowsCols</td><td><code>Lecture du PNG, conversion noir/blanc, nombre de lignes et de colonnes (pair et egal, sinon erreur -6105).</code></td></tr>
+    <tr><td class="ck">☐</td><td>les deux SupprimerResultat</td><td><code>Supprime l'ancien solve.m et l'ancien PDF : une execution ratee ne laisse jamais un ancien resultat.</code></td></tr>
+    <tr><td class="ck">☐</td><td>la vérification d'OCR.exe (L4)</td><td><code>Verifie qu'OCR.exe est present avant de traiter les cases (erreur -7011).</code></td></tr>
+    <tr><td class="ck">☐</td><td>les deux boucles For</td><td><code>Pour chaque ligne puis chaque colonne : Cell.bin -> OCR.exe -> CellValue.txt. La matrice et l'erreur passent par des shift registers ; apres une erreur, les cases suivantes ne sont plus traitees.</code></td></tr>
+    <tr><td class="ck">☐</td><td>GenererScript, LancerMatlab, VerifierPDF</td><td><code>Ecrit solve.m, lance MATLAB (mode batch) puis verifie que le PDF a bien ete cree.</code></td></tr>
+  </table>
+  <p><b>Les 19 autres VIs</b> — dans chacun, au minimum :</p>
+  <table>
+    <tr><th class="ck">✓</th><th style="width:26%">À placer…</th><th>Texte</th></tr>
+    <tr><td class="ck">☐</td><td>en haut du diagramme</td><td>la <b>première phrase</b> de sa description (fiche L8)</td></tr>
+    <tr><td class="ck">☐</td><td>dans le cas <b>Error</b> de la grande Case Structure (sélecteur sur « Error »)</td><td><code>Erreur en entree : elle est transmise sans rien executer (convention du cours, LV2).</code></td></tr>
+  </table>
+  <p><b>Quatre commentaires en plus :</b></p>
+  <table>
+    <tr><th class="ck">✓</th><th style="width:26%">VI, près de…</th><th>Texte (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule, près du Build Array</td><td><code>En-tete : hauteur puis largeur, U32 little-endian (Ed #29, #30).</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR, près du Scan From String</td><td><code>%.; impose le point decimal, quel que soit le reglage de Windows.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect, près du Bundle</td><td><code>Case decoupee juste a l'interieur des traits : gauche = finX[c], droite = debutX[c+1], haut = finY[l], bas = debutY[l+1].</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase, près du Not Equal?</td><td><code>Seul un code de retour non nul est une erreur ; stderr (avertissements d'OCR) va dans Diagnostic.</code></td></tr>
+  </table>
+
+  <div class="task">
+    <h2><span class="id">L10</span> Une icône différente pour chaque VI</h2>
+    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> MySecondVI « dessiner un icône de votre cru »</span></div>
+    <p class="why"><b>Pourquoi :</b> aujourd'hui, 8 sous-VIs ont exactement la même icône, et 4 autres en partagent une autre. Le diagramme principal est illisible.</p>
+    <ol class="steps">
+      <li>Ouvre le VI, face avant. Double-clique sur la <b>petite icône carrée en haut à droite</b> de la fenêtre. L'<b>Icon Editor</b> s'ouvre.</li>
+      <li>Clique sur l'onglet <span class="ui">Icon Text</span>.</li>
+      <li>Écris la <b>ligne 1</b> et la <b>ligne 2</b> du tableau.</li>
+      <li>Facultatif : avec l'outil seau (remplissage), mets une couleur de fond selon la famille.</li>
+      <li><span class="ui">OK</span>, enregistre, coche la ligne.</li>
+    </ol>
+  </div>
+  <table>
+    <tr><th class="ck">✓</th><th>VI</th><th>Ligne 1</th><th>Ligne 2</th><th>Famille (même couleur)</th></tr>
+    <tr><td class="ck">☐</td><td>BinairoSolver</td><td><code>BINAIRO</code></td><td><code>MAIN</code></td><td>principal</td></tr>
+    <tr><td class="ck">☐</td><td>LireImage</td><td><code>LIRE</code></td><td><code>PNG</code></td><td>image</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td><code>LIGNES</code></td><td><code>COLS</code></td><td>image</td></tr>
+    <tr><td class="ck">☐</td><td>EtendueNoire</td><td><code>ETENDUE</code></td><td><code>NOIRE</code></td><td>image</td></tr>
+    <tr><td class="ck">☐</td><td>IntervallesNoirs</td><td><code>TRAITS</code></td><td>(vide)</td><td>image</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>RECT</code></td><td><code>CASE</code></td><td>image</td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td><code>CASE</code></td><td><code>OCR</code></td><td>OCR</td></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule</td><td><code>ECRIRE</code></td><td><code>Cell.bin</code></td><td>OCR</td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>CMD</code></td><td><code>OCR</code></td><td>OCR</td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>LIRE</code></td><td><code>CellValue</code></td><td>OCR</td></tr>
+    <tr><td class="ck">☐</td><td>GenererScript</td><td><code>ECRIRE</code></td><td><code>solve.m</code></td><td>MATLAB</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td><code>LANCER</code></td><td><code>MATLAB</code></td><td>MATLAB</td></tr>
+    <tr><td class="ck">☐</td><td>VerifierPDF</td><td><code>VERIF</code></td><td><code>PDF</code></td><td>MATLAB</td></tr>
+    <tr><td class="ck">☐</td><td>SupprimerResultat</td><td><code>SUPPR</code></td><td><code>FICHIER</code></td><td>fichiers</td></tr>
+    <tr><td class="ck">☐</td><td>LireTexte</td><td><code>LIRE</code></td><td><code>TEXTE</code></td><td>fichiers</td></tr>
+    <tr><td class="ck">☐</td><td>EcrireTexte</td><td><code>ECRIRE</code></td><td><code>TEXTE</code></td><td>fichiers</td></tr>
+    <tr><td class="ck">☐</td><td>TexteCheminValide</td><td><code>CHEMIN</code></td><td><code>VALIDE ?</code></td><td>fichiers</td></tr>
+    <tr><td class="ck">☐</td><td>ErreurSi</td><td><code>ERREUR</code></td><td><code>SI</code></td><td>erreurs</td></tr>
+    <tr><td class="ck">☐</td><td>TestComputeRowsCols</td><td><code>TEST</code></td><td><code>R/C</code></td><td>tests</td></tr>
+    <tr><td class="ck">☐</td><td>TestGeometrie</td><td><code>TEST</code></td><td><code>GEOM</code></td><td>tests</td></tr>
+  </table>
+
+  <div class="task">
+    <h2><span class="id">L11</span> Agrandir l'image sur la face avant</h2>
+    <div class="meta"><span><b>Fichier :</b> BinairoSolver.vi</span><span><b>Durée :</b> 5 min</span></div>
+    <ol class="steps">
+      <li>Ouvre <b>BinairoSolver.vi</b>, face avant.</li>
+      <li>Clique une fois sur la zone d'image <code>Image Originale</code>. Tire son coin en bas à droite pour l'agrandir.</li>
+      <li>Lance le VI avec <code>Binaro_5x6_Bad.png</code> (la plus grande image : 862 × 676 pixels). Une erreur est normale ; regarde seulement l'image.</li>
+      <li>Si des barres de défilement apparaissent, agrandis encore. Recommence jusqu'à ce qu'il n'y en ait plus.</li>
+      <li>Range la face avant pour que tout tienne sur l'écran de la VM. Enregistre.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L12</span> Valeurs par défaut</h2>
+    <div class="meta"><span><b>Fichier :</b> BinairoSolver.vi</span><span><b>Durée :</b> 5 min</span><span><b>Source :</b> addendum, slides 11 et 14</span></div>
+    <ol class="steps">
+      <li>Face avant, Seuils : vide <b>88</b>, zero <b>90</b>, un <b>90</b>.</li>
+      <li>Solve with Matlab : <b>coché</b>. Open pdf : <b>coché</b>.</li>
+      <li>Image PNG : <b>vide</b> (efface le chemin). Executable MATLAB : <b>vide</b>.</li>
+      <li>Si un indicateur (image, matrice, Diagnostic…) montre d'anciennes données : clic droit dessus → <span class="ui">Data Operations › Reinitialize to Default</span> (pour un tableau : <span class="ui">Data Operations › Empty Array</span>).</li>
+      <li>Menu <span class="ui">Edit › Make Current Values Default</span>.</li>
+      <li>Enregistre. Ferme le VI. Rouvre-le.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>En rouvrant : 88 / 90 / 90, les deux options cochées, les deux chemins vides.</div>
+    <div class="box att"><b>⚠️ JAMAIS DE CHEMIN PAR DÉFAUT</b>Un chemin enregistré par défaut est un chemin absolu : pénalité assurée (addendum, slide 7).</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L13</span> Convertir pour LabVIEW 2025 — <span style="color:#c62828">TOUT À LA FIN</span></h2>
+    <div class="meta"><span><b>Seulement si</b> la fiche A3 dit « LabVIEW 2025 »</span><span><b>Où :</b> Mac</span><span><b>Durée :</b> 10 min</span></div>
+    <ol class="steps">
+      <li>Vérifie que les fiches L1 à L12 sont toutes cochées.</li>
+      <li>Ouvre <code>Binairo.lvproj</code>.</li>
+      <li>Dans la fenêtre du <b>projet</b> : menu <span class="ui">File › Save for Previous Version…</span>.</li>
+      <li>Choisis la version notée à la fiche A2 (par ex. <b>2025 Q3</b>) → <span class="ui">Save</span>.</li>
+      <li>Choisis un <b>nouveau dossier vide</b>, par ex. <code>Binairo_LV2025</code>.</li>
+      <li>Copie ce dossier sur la VM. Ouvre le projet, puis chaque VI.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Sur la VM, aucune flèche cassée et aucune fenêtre « fichier introuvable ».</div>
+    <div class="box att"><b>⚠️ À PARTIR DE MAINTENANT</b>Modifie <b>seulement</b> cette copie, sur la VM. Plus jamais la version du Mac.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L14</span> Facultatif : un solve.m sans « if true / if false »</h2>
+    <div class="meta"><span><b>Fichier :</b> GenererScript.vi</span><span><b>Durée :</b> 15 min</span></div>
+    <p class="why"><b>Pourquoi :</b> aujourd'hui, le <code>solve.m</code> généré contient <code>if true … else … end</code>. C'est plus propre de n'écrire que les lignes utiles.</p>
+    <ol class="steps">
+      <li>Ouvre <b>GenererScript.vi</b>, diagramme. Trouve la grande constante rose reliée à <b>format string</b> du Format Into String.</li>
+      <li>Remplace tout son contenu par le texte ci-dessous. Tape de vrais retours à la ligne et garde bien les <b>deux barres</b> <code>\\n</code>.</li>
+    </ol>
+    <pre>%% Projet Binairo - ME-213
+%% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
+B = [
+%s];
+fichierSource = '%s';
+disp(B);
+%s
+DisplayBinairo(B, S, fichierSource, ok);
+%s
+if ok
+    fprintf('Binairo traite.\\n');
+else
+    fprintf('Grille contradictoire ou sans solution.\\n');
+end</pre>
+    <ol class="steps" start="3" style="counter-reset: s 2">
+      <li>Trouve les deux <b>Select</b> qui sortent aujourd'hui <code>true</code> / <code>false</code>.</li>
+      <li>Select de <b>resoudre</b> : constante du haut (True) = <code>[S, ok] = SolveBinairo(B);</code> ; constante du bas (False) = <code>S = B;</code> puis <kbd>Entrée</kbd> puis <code>ok = GrilleBinairoValide(B);</code></li>
+      <li>Select de <b>afficherPDF</b> : True = <code>uiopen(CheminPdfBinairo(fichierSource), 1);</code> ; False = rien (texte vide).</li>
+      <li>Enregistre. Lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>, puis ouvre <code>solve.m</code> avec le Bloc-notes.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Aucun <code>if true</code> ni <code>if false</code> dans <code>solve.m</code>, et le PDF est toujours créé.</div>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE E -->
+<section class="part T">
+  <div class="band"><h1>E. Assembler le dossier</h1><p>Tout le monde · sur la VM · 10 minutes</p></div>
+  <div class="task">
+    <h2><span class="id">E1</span> Tout mettre dans UN seul dossier</h2>
+    <p class="why"><b>Pourquoi :</b> BinairoSolver.vi cherche OCR.exe et les fichiers <code>.m</code> <b>dans son propre dossier</b>. S'ils sont ailleurs, rien ne marche.</p>
+    <ol class="steps">
+      <li>Crée un dossier <span class="copy" style="display:inline-block">Pedelaborde_MugnierDeAlmeida_Pical</span></li>
+      <li>Mets dedans <b>tous</b> les VIs (20), les 4 fichiers <code>.ctl</code> et <code>Binairo.lvproj</code> (version convertie si fiche L13).</li>
+      <li>Mets dedans <code>OCR.exe</code> (fiche C8).</li>
+      <li>Mets dedans les <b>7 fichiers</b> <code>.m</code> du dossier <code>matlab</code>.</li>
+      <li>Crée un sous-dossier <code>OCR</code> avec <code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code> et les 5 sources C.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>
+<pre style="margin:4px 0 0">Pedelaborde_MugnierDeAlmeida_Pical\
+   BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj
+   OCR.exe
+   CheminPdfBinairo.m   CreerFigureBinairo.m   DispBinairo.m   DisplayBinairo.m
+   FormatGrilleValide.m   GrilleBinairoValide.m   SolveBinairo.m
+   OCR\   (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 5 fichiers C)</pre></div>
+    <div class="box att"><b>⚠️ NE PAS METTRE</b>Les images PNG du cours, le dossier <code>temp</code>, les dossiers <code>.git</code>, <code>.vs</code>, <code>x64</code>.</div>
+  </div>
+</section>
+
+<!-- ===================================================== PARTIE F -->
+<section class="part T">
+  <div class="band"><h1>F. Tests finaux</h1><p>Tout le monde · sur la VM, dans le dossier de la partie E · 1 heure</p></div>
+
+  <div class="box info big"><b>💡 COMMENT FAIRE UN TEST</b>
+    <ol>
+      <li>Ouvre <b>BinairoSolver.vi</b>.</li>
+      <li>Choisis l'image (bouton dossier du champ « Image PNG »).</li>
+      <li>Clique <b>une seule fois</b> sur la flèche Run et ne touche à rien jusqu'à la fin.</li>
+      <li>Compare avec la colonne « Tu dois voir ». Coche ☐.</li>
+    </ol>
+  </div>
+
+  <table>
+    <tr><th class="ck">✓</th><th style="width:6%">#</th><th style="width:36%">Entrée / manipulation</th><th>Tu dois voir</th></tr>
+    <tr><td class="ck">☐</td><td>T1</td><td><code>Binairo_6x6.png</code>, deux options cochées</td><td>« Matrice reconnue » = <b>matrice A</b> (page suivante). Le PDF <code>Binairo_6x6.pdf</code> s'ouvre, résolu, même solution que Moodle. error out vide.</td></tr>
+    <tr><td class="ck">☐</td><td>T2</td><td><code>Binairo_6x6_rect.v2.png</code></td><td>Taille grille = <b>6</b>. Matrice A. PDF résolu.</td></tr>
+    <tr><td class="ck">☐</td><td>T3</td><td><code>Binairo_8x8.png</code></td><td><b>Matrice B</b>. PDF résolu, même solution que <code>Binairo_8x8.pdf</code> de Moodle.</td></tr>
+    <tr><td class="ck">☐</td><td>T4</td><td><code>Binairo_8x8b.png</code> (nouvelle image du 25.11)</td><td>Matrice B. PDF résolu.</td></tr>
+    <tr><td class="ck">☐</td><td>T5</td><td><code>Binairo_4x4_Bad.png</code></td><td>PDF avec quatre <code>0</code> et <b>== Error ==</b>. error out <b>vide</b> (c'est un bon résultat).</td></tr>
+    <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad.png</code></td><td>error out = <b>-6105</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
+    <tr><td class="ck">☐</td><td>T7</td><td><code>BadBinairo.png</code> (fichier Word renommé)</td><td>Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas.</td></tr>
+    <tr><td class="ck">☐</td><td>T8</td><td>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance T1</td><td>error out = <b>-7011</b>. <b>Puis remets le nom <code>OCR.exe</code>.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T9</td><td>Champ « Executable MATLAB » = un <code>matlab.exe</code> qui n'existe pas</td><td>error out = <b>-7008</b> ou <b>-7009</b>, message clair. <b>Puis vide le champ.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T10</td><td>Renomme <code>DisplayBinairo.m</code> en <code>DisplayBinairo_.m</code>, lance T1</td><td>error out = <b>-7008</b>, le message de MATLAB est dans Diagnostic. <b>Puis remets le nom.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T11</td><td>Seuil vide = <b>0</b>, lance T1</td><td>error out = <b>-7004</b>. OCR ne se lance pas. <b>Puis remets 88.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T12</td><td>Options : ☑☐, puis ☐☑, puis ☐☐</td><td>☑☐ : PDF résolu, pas ouvert. ☐☑ : PDF non résolu, ouvert. ☐☐ : PDF non résolu, pas ouvert.</td></tr>
+    <tr><td class="ck">☐</td><td>T13</td><td>Copie tout le dossier dans un chemin <b>avec un espace</b> (ex. <code>Test Binairo</code>), refais T1</td><td>Pareil que T1.</td></tr>
+    <tr><td class="ck">☐</td><td>T14</td><td>Refais T1 avec le PDF <b>encore ouvert</b></td><td>Ça marche, <b>ou</b> une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ».</td></tr>
+    <tr><td class="ck">☐</td><td>T15</td><td>Ferme LabVIEW, rouvre BinairoSolver.vi</td><td>Valeurs de la fiche L12, aucune flèche cassée.</td></tr>
+  </table>
+
+  <div class="avoid">
+    <p class="big"><b>Matrice A</b> (T1, T2) — ce que doit afficher « Matrice reconnue » :</p>
+<pre>NaN 0 NaN NaN NaN NaN;
+NaN NaN 0 NaN 0 NaN;
+NaN NaN NaN NaN 1 0;
+1 1 NaN NaN NaN NaN;
+NaN 0 NaN 0 NaN NaN;
+NaN NaN NaN NaN 0 NaN;</pre>
+  </div>
+  <div class="avoid">
+    <p class="big"><b>Matrice B</b> (T3, T4) :</p>
+<pre>NaN 0 0 NaN NaN NaN NaN 0;
+NaN NaN NaN NaN NaN NaN NaN NaN;
+1 NaN 1 NaN 0 NaN NaN NaN;
+NaN NaN NaN NaN NaN NaN NaN 0;
+1 NaN NaN NaN 1 NaN NaN NaN;
+NaN NaN NaN NaN 1 NaN 1 NaN;
+NaN NaN 0 NaN NaN NaN NaN NaN;
+NaN 0 NaN NaN NaN NaN 0 0;</pre>
+  </div>
+  <div class="box att"><b>⚠️ GARDER LES RÉSULTATS (demandé dans le zip)</b>Après <b>chacun</b> des tests T1 à T5, et <b>avant</b> le suivant : copie <code>Cell.bin</code>, <code>CellValue.txt</code>, <code>solve.m</code> et le PDF dans un dossier <code>Resultats\&lt;nom de l'image&gt;\</code>.</div>
+</section>
+
+<!-- ===================================================== PARTIE G -->
+<section class="part A">
+  <div class="band"><h1>G. Si quelque chose ne marche pas</h1><p>Les problèmes les plus probables et quoi faire</p></div>
+  <table>
+    <tr><th style="width:36%">Ce que tu vois</th><th>Ce que tu fais</th></tr>
+    <tr><td><b>La flèche Run est cassée</b></td><td>Clique sur la flèche cassée → une liste d'erreurs s'ouvre → double-clique sur la <b>première</b> erreur : LabVIEW montre l'endroit. Souvent : un fil cassé (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>) ou une entrée obligatoire non reliée.</td></tr>
+    <tr><td><b>Un nœud « Unbundle By Name » ou « Bundle By Name » est noir</b></td><td>Un nom a changé. Clique sur chaque ligne du nœud et choisis le bon nom dans la liste.</td></tr>
+    <tr><td><b>LabVIEW demande « Where is … .vi ? »</b></td><td>Un VI n'est pas dans le même dossier. Remets tous les VIs et <code>.ctl</code> dans le même dossier (partie E), puis rouvre.</td></tr>
+    <tr><td><b>Un message affiche « Ã© » ou « Ã¨ »</b></td><td>Il contient un accent tapé sur Mac. Retape-le sans accent.</td></tr>
+    <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
+    <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 7 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
+    <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture.</td></tr>
+    <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
+    <tr><td><b>Le PDF ne s'ouvre pas tout seul</b></td><td>Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : <code>cmd /c start "" "&lt;chemin du pdf&gt;"</code>.</td></tr>
+  </table>
+  <div class="box stop big"><b>🛑 DANS TOUS LES CAS</b>Fais une capture d'écran de la face avant <b>avec error out et Diagnostic visibles</b>, note le numéro de la fiche ou du test, et envoie-les. Ne modifie pas le code C ou MATLAB toi-même.</div>
+</section>
+
+<!-- ===================================================== PARTIE H -->
+<section class="A avoid" style="margin-top:14px">
+  <div class="band" style="padding:9px 16px"><h1 style="font-size:18pt">H. Après vos modifications</h1><p>Vérification automatique par Claude</p></div>
+  <p>Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13), puis demandez la vérification. Les fichiers VI seront contrôlés sans LabVIEW :</p>
+  <table style="font-size:9.6pt">
+    <tr><td class="ck">☐</td><td>version d'enregistrement (L13)</td><td class="ck">☐</td><td>condition d'erreur de LireCase (L5)</td></tr>
+    <tr><td class="ck">☐</td><td>« Lanceur fourni » supprimé (L1)</td><td class="ck">☐</td><td>les 22 codes et messages (L6)</td></tr>
+    <tr><td class="ck">☐</td><td>seuils <code>vide</code>, <code>zero</code>, <code>un</code> (L2)</td><td class="ck">☐</td><td>une description dans les 20 VIs (L8)</td></tr>
+    <tr><td class="ck">☐</td><td>aucun texte accentué (L3)</td><td class="ck">☐</td><td>des icônes toutes différentes (L10)</td></tr>
+    <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -7011 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12)</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

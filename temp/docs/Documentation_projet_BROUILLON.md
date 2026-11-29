@@ -47,21 +47,21 @@ L’archive soumise contient un jeu de fichiers pdf résultats : **À COMPLÉTER
 
 ## Gestion des erreurs en C
 
-Le code de retour vaut 0 en cas de succès. Sinon un message `OCR E<code>: …` est écrit sur `stderr`, rien n’est écrit sur `stdout`, et `CellValue.txt` est vidé (0 octet) quand c’est possible.
+Le code de retour vaut 0 en cas de succès. Sinon un message `OCR E<code>: …` est écrit sur `stderr` (précédé du message système de `perror` si un fichier ne peut pas être ouvert), rien n’est écrit sur `stdout`, et `CellValue.txt` est vidé (0 octet) dès que le chemin de `Cell.bin` est connu. Les warnings de l’addendum ne sont pas bloquants : un message `OCR avertissement : …` est écrit sur `stderr`, le résultat est écrit et le code de retour vaut 0.
 
 | Situation | Comportement |
 | --- | --- |
-| Nombre d’arguments différent de 4 | code 2, arrêt, `CellValue.txt` non créé |
+| Nombre d’arguments différent de 4 | code 2, arrêt, `CellValue.txt` vidé si un chemin est donné |
 | Seuil hors de [1..99], non entier ou non numérique | code 2, arrêt |
-| Chemin vide, de plus de 1023 caractères, ou nommé `CellValue.txt` | code 2, arrêt |
-| `Cell.bin` impossible à ouvrir ou à lire | code 4, arrêt |
+| Chemin vide ou de plus de 260 caractères (Ed #26) | code 2, arrêt |
+| `Cell.bin` impossible à ouvrir ou à lire (absent, mauvais nom, droits) | code 4, arrêt, cause précisée par `perror` |
 | Largeur ou hauteur hors de [50..1000] | code 3, arrêt |
 | Pas assez de pixels (1 à N manquants), en-tête incomplet | code 3, arrêt |
-| **Trop de pixels** (warning de l’addendum) | traité comme une erreur : code 3, arrêt |
+| **Trop de pixels** (warning de l’addendum) | avertissement : les octets en trop sont ignorés, code 0 |
 | Pixel différent de 0 et 1 | code 3, arrêt |
 | **Ni vide, ni 0, ni 1** (warning) | code 5, arrêt |
-| **0 et 1 au-dessus de leur seuil** (warning) | la plus grande marge gagne ; à égalité de pourcentage ou de marge : code 7, arrêt (Ed #7) |
-| `CellValue.txt` impossible à ouvrir ou à écrire | code 6, arrêt |
+| **0 et 1 au-dessus de leur seuil** (warning) | avertissement : le plus grand écart au seuil gagne, code 0 (ex. `Cell_01_rect.bin` → `d:'1', 97.753906%`) ; à égalité de pourcentage ou d’écart : code 7, arrêt (Ed #7) |
+| `CellValue.txt` impossible à ouvrir ou à écrire (lecture seule, droits) | code 6, arrêt, cause précisée par `perror` |
 
 Conséquence de l’ordre « chiffres d’abord » : avec un seuil de chiffre très bas (≤ 80 pour le 1), une case vide est lue comme un chiffre. Avec les seuils fournis 88/90/90, les trois fichiers Moodle donnent `d:'0', 97.167969%`, `d:'1', 97.753906%`, `d:'-1', 88.166542%`.
 

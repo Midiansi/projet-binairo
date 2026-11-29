@@ -19,13 +19,15 @@
 %     SOLUTION  grid solved or last partialy solved grid
 %     SOLVED    true is a full and valid solution is found
 %
-%   v. 8.9.2026/ca
+%   Projet Binairo - ME-213
+%   Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
+%   v. 8.9.2026/ca   en-tete et prototypes fournis par le professeur
+%   v. 14.9.2026     fonctions implementees : deductions directes puis essais recursifs, sans boucle
+%   v. 29.11.2026    en-tete du fichier complete (auteurs, versions)
 %
 
 %% ------------------------------------------------------------------------------------------------------
 function [grid, valid] = SolveBinairo(grid)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Resoudre par deductions puis par essais recursifs de 0 et de 1.
   % this function can call itself recursively
   %
@@ -78,8 +80,6 @@ end
 end
 
 function [grid, ok] = DirectValues(grid, n)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Appliquer les deductions certaines jusqu'a stabilisation ou contradiction.
 % 1) Direct solution:
 %   Do until no grid change or error
@@ -137,8 +137,6 @@ end
 end
 
 function ok = CheckValidMove(grid, r, c, v, n)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Tester une valeur sans modifier la grille de l'appelant.
   % Set the chosen cell to v;
   % Then check is the new grid is valid according to Binairo rules
@@ -170,8 +168,6 @@ ok = CheckVectorOk(grid(r, :), n) && ...
 end
 
 function ok = CheckVectorOk(vector, n)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Verifier les comptes et les suites de trois dans une ligne ou une colonne.
   % Check if the current vector (row or col) is valid
   % Test if a row/col has 3 indentical following cells (different than NaN) -> not ok
@@ -193,8 +189,6 @@ ok = ~any(~isnan(v) & v ~= 0 & v ~= 1) && ...
 end
 
 function ok = CheckVectorUniqueOk(grid, r, c, n)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Comparer les lignes et colonnes completes, sans comparer une ligne a elle-meme.
   % Check that all full rows are unique, check current row against all the other rows
   % Check that all full cols are unique, idem.
@@ -222,9 +216,9 @@ end
 end
 
 function printGrid(grid)
-% Projet Binairo - ME-213
-% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 % Afficher la matrice dans la fenetre de commande.
+% Fonction de debogage demandee par l'en-tete du professeur : elle n'est pas appelee
+% en fonctionnement normal ; ajouter printGrid(grid) dans SolveBinairo pour suivre la recursion.
      % print the current grid for debugging
 disp(grid);
 end
