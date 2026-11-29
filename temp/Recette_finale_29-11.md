@@ -32,7 +32,7 @@ Qui fait quoi, où, dans quel ordre
 
 **C. MATLAB** — personne MATLAB — lancer les tests, sur la VM (15 min)
 
-**D. LabVIEW** — équipe LabVIEW — 14 corrections dans les VIs (3 à 4 h)
+**D. LabVIEW** — personne LabVIEW — 14 corrections dans les VIs (3 à 4 h)
 
 **E. Assembler** le dossier, puis **F. Tests finaux** sur la VM (1 h)
 
@@ -42,7 +42,7 @@ Qui fait quoi, où, dans quel ordre
 | **A. Préparer** | tout le monde | VM + ordinateur perso | A1, A2, A3 |
 | **B. C** | personne C | VM Windows | C8, C9 |
 | **C. MATLAB** | personne MATLAB | VM Windows | M5, M6 |
-| **D. LabVIEW** | équipe LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L14 |
+| **D. LabVIEW** | personne LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L14 |
 | **E. Assembler** | tout le monde | VM | E1 |
 | **F. Tests finaux** | tout le monde | VM | T1 à T15 |
 
@@ -159,7 +159,7 @@ Note-le. Au moment des tests, il faudra choisir le fichier `matlab.exe` dans le 
 
 ## A3 Choisir où modifier les VIs
 
-**Qui :** équipe LabVIEW · **Durée :** 1 min
+**Qui :** personne LabVIEW · **Durée :** 1 min
 
 Nos VIs sont enregistrés avec **LabVIEW 2026**. Une version plus ancienne de LabVIEW **refuse de les ouvrir**.
 
@@ -261,7 +261,7 @@ Décision de l'équipe : \_\_\_\_\_\_\_\_
 
 # D. LabVIEW
 
-Équipe LabVIEW · Mac (LabVIEW 2026) ou VM selon la fiche A3 · 3 à 4 heures
+Personne LabVIEW · Mac (LabVIEW 2026) ou VM selon la fiche A3 · 3 à 4 heures
 
 **⚠️ APRÈS CHAQUE FICHE**
 
@@ -771,7 +771,7 @@ Fais une capture d'écran de la face avant **avec error out et Diagnostic visibl
 
 Vérification des VIs par la personne C / MATLAB
 
-Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13) et prévenez la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :
+Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :
 
 |  |  |  |  |
 |----|----|----|----|
