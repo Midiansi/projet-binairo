@@ -125,7 +125,7 @@
     <tr><td><b>C. MATLAB</b></td><td>personne MATLAB</td><td>VM Windows</td><td>M5, M6</td></tr>
     <tr><td><b>D. LabVIEW</b></td><td>personne LabVIEW</td><td>Mac (LabVIEW 2026), puis VM</td><td>L1 à L14</td></tr>
     <tr><td><b>E. Assembler</b></td><td>tout le monde</td><td>VM</td><td>E1</td></tr>
-    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T15</td></tr>
+    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T18</td></tr>
   </table>
 
   <div class="box voir"><b>✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB</b>Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.</div>
@@ -170,7 +170,7 @@
     <ul class="done">
       <li>Code réécrit simplement : <b>4 fichiers</b> au lieu de 7 (<code>SolveBinairo.m</code>, <code>GrilleBinairoValide.m</code>, <code>DisplayBinairo.m</code>, <code>CheminPdfBinairo.m</code>), avec la structure de l'en-tête du professeur.</li>
       <li>Seulement des fonctions du cours (<code>find</code>, <code>ind2sub</code>, <code>isnan</code>, <code>sum</code>, <code>any</code>, <code>isequal</code>, <code>meshgrid</code>, <code>text</code>, <code>print</code>…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.</li>
-      <li>Grille d'entrée contrôlée (carrée, au moins 2×2, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
+      <li>Grille d'entrée contrôlée (carrée, de taille paire, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
     </ul>
   </div>
 
@@ -804,6 +804,9 @@ end</pre>
     <tr><td class="ck">☐</td><td>T13</td><td>Copie tout le dossier dans un chemin <b>avec un espace</b> (ex. <code>Test Binairo</code>), refais T1</td><td>Pareil que T1.</td></tr>
     <tr><td class="ck">☐</td><td>T14</td><td>Refais T1 avec le PDF <b>encore ouvert</b></td><td>Ça marche, <b>ou</b> une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ».</td></tr>
     <tr><td class="ck">☐</td><td>T15</td><td>Ferme LabVIEW, rouvre BinairoSolver.vi</td><td>Valeurs de la fiche L12, aucune flèche cassée.</td></tr>
+    <tr><td class="ck">☐</td><td>T16</td><td>Seuils <b>1 / 1 / 1</b> (vide, zero, un), <code>Binairo_6x6.png</code> — <b>vérifie la fiche L5</b></td><td>LabVIEW <b>ne s'arrête pas</b> : pas d'erreur -7006, des lignes <code>OCR avertissement</code> dans Diagnostic, MATLAB lancé, PDF avec <b>== Error ==</b> (toutes les cases sont lues comme des chiffres). <b>Puis remets 88 / 90 / 90.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T17</td><td>Seuils <b>99 / 99 / 99</b>, <code>Binairo_6x6.png</code></td><td>error out = <b>-7006</b> à la <b>ligne 0, colonne 1</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas. <b>Puis remets 88 / 90 / 90.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T18</td><td>Crée un <b>dossier</b> nommé <code>solve.m</code> dans le dossier du VI, lance T1</td><td>error out = <b>-7002</b> (le script ne peut pas être créé), MATLAB ne se lance pas. <b>Puis supprime ce dossier.</b></td></tr>
   </table>
 
   <div class="avoid">

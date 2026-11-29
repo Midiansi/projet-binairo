@@ -56,6 +56,7 @@ Le code de retour vaut 0 en cas de succès. Sinon un message `OCR : …` est éc
 | `Cell.bin` impossible à ouvrir (absent, mauvais nom, droits) | code 4, arrêt, cause donnée par `perror` |
 | En-tête incomplet, largeur ou hauteur hors de [50..1000] | code 3, arrêt |
 | Pas assez de pixels (1 à N manquants) | code 3, arrêt |
+| Pixel différent de 0 et 1 | code 3, arrêt |
 | **Trop de pixels** (warning de l’addendum) | avertissement : les pixels en trop sont ignorés, code 0 |
 | **Ni vide, ni 0, ni 1** (warning) | code 5, arrêt |
 | **0 et 1 au-dessus de leur seuil** (warning) | avertissement : le plus grand écart au seuil gagne, code 0 (ex. `Cell_01_rect.bin` → `d:'1', 97.753906%`) ; même pourcentage ou même écart : code 7, arrêt (Ed #7) |
@@ -84,7 +85,7 @@ Avec les seuils fournis 88/90/90, les fichiers Moodle donnent `d:'0', 97.167969%
 
 ## Algorithme MATLAB
 
-`SolveBinairo` vérifie d’abord la grille de départ avec `GrilleBinairoValide` : format (matrice carrée d’au moins 2 × 2, valeurs 0, 1 ou NaN ; une taille impaire n’a jamais de solution) et règles du Binairo. `DirectValues` parcourt les cases vides (une boucle `for`) et remplit celles qui n’acceptent qu’une seule valeur ; elle recommence tant que la grille change ; une case qui n’accepte aucune valeur signale une contradiction. S’il reste des cases vides, `SolveBinairo` essaie 0 puis 1 dans la première et s’appelle récursivement ; un échec ramène à la grille d’avant l’essai. Les règles d’une ligne ou d’une colonne sont testées sans boucle (`sum`, comparaisons décalées, `any`) ; l’unicité des lignes et des colonnes est testée avec `isequal`.
+`SolveBinairo` vérifie d’abord la grille de départ avec `GrilleBinairoValide` : format (matrice carrée de taille paire, au moins 2 × 2, valeurs 0, 1 ou NaN) et règles du Binairo. `DirectValues` parcourt les cases vides (une boucle `for`) et remplit celles qui n’acceptent qu’une seule valeur ; elle recommence tant que la grille change ; une case qui n’accepte aucune valeur signale une contradiction. S’il reste des cases vides, `SolveBinairo` essaie 0 puis 1 dans la première et s’appelle récursivement ; un échec ramène à la grille d’avant l’essai. Les règles d’une ligne ou d’une colonne sont testées sans boucle (`sum`, comparaisons décalées, `any`) ; l’unicité des lignes et des colonnes est testée avec `isequal`.
 
 `DisplayBinairo` dessine la grille (indices initiaux en noir gras, valeurs trouvées en bleu gras, nom du fichier source en haut à gauche, date et heure en haut à droite, `== Error ==` au centre si la grille n’a pas de solution) et l’enregistre dans `Binairo_XXX.pdf`.
 
