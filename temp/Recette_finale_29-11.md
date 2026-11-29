@@ -5,10 +5,10 @@ Version du 29 novembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Rap
 
 **💡 COMMENT UTILISER CE DOCUMENT**
 
-1.  Fais les parties **dans l'ordre** (A, puis B, C, D, E, F).
+1.  La partie **0** est **déjà faite** (par la personne C / MATLAB) : lis-la pour savoir ce qui a changé. Puis fais les parties **dans l'ordre** (A, puis B, C, D, E, F).
 2.  Une case ☐ = **une seule action**. Fais-la, puis coche-la au crayon.
 3.  Après les étapes, regarde le cadre vert **« TU DOIS VOIR »**. Si ce que tu vois est pareil : continue.
-4.  Si ce n'est **pas** pareil : **arrête-toi**. Fais une capture d'écran et envoie-la (voir partie G, page des problèmes).
+4.  Si ce n'est **pas** pareil : **arrête-toi**. Fais une capture d'écran et envoie-la à la personne C / MATLAB (voir partie G, page des problèmes).
 5.  Ne saute aucune étape, même si elle paraît évidente.
 
 - **✅ TU DOIS VOIR** : le résultat attendu. Compare avec ton écran ; pareil → continue.
@@ -24,35 +24,67 @@ Dans LabVIEW, n'écris **jamais d'accents** (é, è, à, ç…) dans les message
 
 Qui fait quoi, où, dans quel ordre
 
+**0. Déjà fait par la personne C / MATLAB** — audit complet, code C et MATLAB, tests, cette recette ✔
+
 **A. Préparer** — récupérer les fichiers, noter les versions de la VM (15 min)
 
-**B. C** — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)
+**B. C** — personne C — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)
 
-**C. MATLAB** — lancer les tests, sur la VM (15 min)
+**C. MATLAB** — personne MATLAB — lancer les tests, sur la VM (15 min)
 
-**D. LabVIEW** — 14 corrections dans les VIs (3 à 4 h)
+**D. LabVIEW** — équipe LabVIEW — 14 corrections dans les VIs (3 à 4 h)
 
 **E. Assembler** le dossier, puis **F. Tests finaux** sur la VM (1 h)
 
-| Partie              | Qui             | Où                          | Fiches     |
-|---------------------|-----------------|-----------------------------|------------|
-| **A. Préparer**     | tout le monde   | VM + ordinateur perso       | A1, A2, A3 |
-| **B. C**            | personne C      | VM Windows                  | C8, C9     |
-| **C. MATLAB**       | personne MATLAB | VM Windows                  | M5, M6     |
-| **D. LabVIEW**      | équipe LabVIEW  | Mac (LabVIEW 2026), puis VM | L1 à L14   |
-| **E. Assembler**    | tout le monde   | VM                          | E1         |
-| **F. Tests finaux** | tout le monde   | VM                          | T1 à T15   |
+| Partie | Qui | Où | Fiches |
+|----|----|----|----|
+| **0. Déjà fait** | personne C / MATLAB | — | ✔ terminé |
+| **A. Préparer** | tout le monde | VM + ordinateur perso | A1, A2, A3 |
+| **B. C** | personne C | VM Windows | C8, C9 |
+| **C. MATLAB** | personne MATLAB | VM Windows | M5, M6 |
+| **D. LabVIEW** | équipe LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L14 |
+| **E. Assembler** | tout le monde | VM | E1 |
+| **F. Tests finaux** | tout le monde | VM | T1 à T15 |
 
-**✅ DÉJÀ FAIT (rien à faire)**
-
-- **Code C** : les deux « warnings » de l'addendum ne bloquent plus le programme ; messages d'erreur plus précis ; en-têtes complets ; testé sur 50 cas.
-- **Code MATLAB** : en-tête de `SolveBinairo.m` complété (seulement des commentaires).
-- **Kit de test** (`temp/Tests`) et tableau des erreurs C du brouillon de documentation mis à jour.
+**✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB**\
+Tout le code C et MATLAB est terminé et testé. Le détail est à la partie 0, juste après cette page.
 
 **⚠️ LES DEUX FICHES LES PLUS IMPORTANTES**
 
 - **L5** est **obligatoire** : sans elle, le nouveau programme C fait s'arrêter LabVIEW au moindre avertissement.
 - **L13** (conversion de version) se fait **tout à la fin** de la partie D, jamais avant.
+
+# 0. Déjà fait par la personne C / MATLAB
+
+C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour elle : fiches C8, C9, M5, M6 et la vérification finale (partie H)
+
+## 0.1 Audit de tout le projet
+
+- Relecture complète de la donnée (rev. 4), de l'addendum (rev. 3), des exercices C, MATLAB et LabVIEW, des slides du cours et des **59 fils du forum Ed** ; comparaison point par point avec notre code.
+- Contrôle des **20 VIs** : quelles corrections des recettes précédentes sont bien appliquées (en-tête de Cell.bin, case vide -1, découpe à l'intérieur des traits, lancement de MATLAB, ordre des seuils) et lesquelles manquent. Ce qui manque est devenu la partie D de cette recette.
+- Simulation de toute la chaîne (image → cases → OCR → matrice) sur les **6 images du cours**, y compris la nouvelle `Binairo_8x8b.png` du 25.11 : toutes les cases sont reconnues.
+- Repérage des risques pour la VM : version de LabVIEW (2026 contre 2025), chaîne jamais lancée sous Windows, dossier unique obligatoire.
+
+## 0.2 Programme C (dossier `c`) — personne C
+
+- Les deux **warnings** de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message `OCR avertissement : …` sur stderr, code de retour 0.
+- Quand un fichier ne s'ouvre pas, le message donne la **cause exacte** (fichier absent, droits d'accès) grâce à `perror`.
+- **En-têtes de fichiers complets** selon le cours (C4, slide 31) : nom, description, algorithme, dépendances, auteurs, version, historique.
+- **Seuils entiers** (Ed \#19) et chemin limité à **260 caractères** (Ed \#26).
+- Code plus lisible : fonction du chemin de sortie réécrite (80 lignes → 25) ; balayage du modèle 32×32 dans sa propre fonction.
+- `CellValue.txt` est vidé après **toute** erreur, même un mauvais nombre d'arguments : un ancien résultat n'est jamais relu.
+- Compilé **sans aucun warning** avec les options les plus strictes ; testé sur les **9 fichiers Moodle** et **41 cas limites** (tailles limites, fichiers abîmés, mauvais arguments, droits d'accès).
+
+## 0.3 MATLAB (dossier `matlab`) — personne MATLAB
+
+- `SolveBinairo.m` : en-tête complété (auteurs, historique des versions) et commentaires nettoyés.
+- Solveur re-vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée, et **700 grilles aléatoires** comparées à une recherche exhaustive, sans aucune différence.
+
+## 0.4 Tests et documents
+
+- Kit de test du C mis à jour : `TestOCR.bat` (50 cas, dont `Cell_01_rect.bin`), résultats attendus et mode d'emploi.
+- Tableau des erreurs C du brouillon de documentation mis à jour.
+- Rédaction de cette recette : 22 codes d'erreur, 20 descriptions de VIs, commentaires, icônes et 15 tests finaux, prêts à recopier.
 
 # Mots et touches à connaître
 
@@ -164,7 +196,7 @@ Personne C · sur la VM Windows · 30 minutes
 En bas, dans la fenêtre Output : `1 succeeded, 0 failed` et **aucun warning**. Le fichier `OCR.exe` est dans `OCR\x64\Release\`.
 
 **🛑 SI UN WARNING OU UNE ERREUR APPARAÎT**\
-Copie la ligne exacte (avec le numéro de ligne) et envoie-la. Ne modifie pas le code toi-même.
+Note la ligne exacte (fichier et numéro de ligne) avant de corriger quoi que ce soit.
 
 14. Petit test : copie `OCR.exe` et le fichier Moodle `Cell0.bin` dans un même dossier.
 15. Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape `cmd`, Entrée.
@@ -189,7 +221,7 @@ Copie la ligne exacte (avec le numéro de ligne) et envoie-la. Ne modifie pas le
 `RESULTAT : tous les cas sont identiques a attendu_ocr.txt`
 
 **🛑 SI TU VOIS « DIFFERENCES »**\
-Envoie le fichier `temp\Tests\resultats_vm.txt`.
+Ouvre `temp\Tests\resultats_vm.txt` : la ligne qui diffère de `attendu_ocr.txt` indique le cas en cause.
 
 # C. MATLAB
 
@@ -225,7 +257,7 @@ Aujourd'hui, si on décoche « Solve with Matlab », MATLAB est quand même lanc
 **💡 RECOMMANDATION**\
 Garder ce comportement (la donnée, slide 26, dit que le script dépend de cette option) et l'écrire tel quel dans la documentation.\
 \
-Décision de l'équipe : \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+Décision de l'équipe : \_\_\_\_\_\_\_\_
 
 # D. LabVIEW
 
@@ -728,18 +760,18 @@ Les problèmes les plus probables et quoi faire
 | **Un message affiche « Ã© » ou « Ã¨ »** | Il contient un accent tapé sur Mac. Retape-le sans accent. |
 | **« Le fichier est d'une version plus récente »** | La VM a une version plus ancienne de LabVIEW : fais la fiche L13. |
 | **error out = -7008 (MATLAB)** | Lis l'indicateur **Diagnostic** : il contient le message de MATLAB. Vérifie que les 7 fichiers `.m` sont dans le dossier du VI et que `where matlab` trouve MATLAB (fiche A2). |
-| **error out = -7006 (OCR)** | Lis **Diagnostic** : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture. |
-| **Taille grille ≠ 6 avec `Binairo_6x6_rect.v2.png`** | Les traits gris fins de cette image ne sont pas vus. Envoie une capture : la correction est décrite au §7.6 de l'ancienne recette (`temp/Recette_LabVIEW_Binairo_audit-16-11`). |
+| **error out = -7006 (OCR)** | Lis **Diagnostic** : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB. |
+| **Taille grille ≠ 6 avec `Binairo_6x6_rect.v2.png`** | Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (`temp/Recette_LabVIEW_Binairo_audit-16-11`). |
 | **Le PDF ne s'ouvre pas tout seul** | Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : `cmd /c start "" "<chemin du pdf>"`. |
 
 **🛑 DANS TOUS LES CAS**\
-Fais une capture d'écran de la face avant **avec error out et Diagnostic visibles**, note le numéro de la fiche ou du test, et envoie-les. Ne modifie pas le code C ou MATLAB toi-même.
+Fais une capture d'écran de la face avant **avec error out et Diagnostic visibles**, note le numéro de la fiche ou du test, et envoie-les à la personne C / MATLAB. Ne modifie pas le code C ou MATLAB : c'est elle qui s'en occupe.
 
 # H. Après vos modifications
 
-Vérification automatique par Claude
+Vérification des VIs par la personne C / MATLAB
 
-Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13), puis demandez la vérification. Les fichiers VI seront contrôlés sans LabVIEW :
+Quand la partie D est finie, mettez les VIs modifiés sur GitHub (version convertie si L13) et prévenez la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :
 
 |  |  |  |  |
 |----|----|----|----|
