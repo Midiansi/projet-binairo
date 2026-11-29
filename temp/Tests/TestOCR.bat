@@ -2,6 +2,7 @@
 rem Projet Binairo - ME-213
 rem Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
 rem Controle automatique de OCR.exe sur la VM Windows (outil de test, hors rendu).
+rem Version du 29.11.2026 : 50 cas (ajout de Cell_01_rect.bin).
 rem Utilisation : copier OCR.exe dans ce dossier, puis lancer TestOCR.bat
 rem               ou bien : TestOCR.bat "chemin\vers\OCR.exe"
 setlocal
@@ -21,6 +22,7 @@ call :cas cellules\Cell1_rect.bin 88 90 90
 call :cas cellules\CellEmpty_rect.bin 88 90 90
 call :cas cellules\BadCell_1.bin 88 90 90
 call :cas cellules\Bad_Cell0_morepx.bin 88 90 90
+call :cas cellules\Cell_01_rect.bin 88 90 90
 call :cas cellules\z50.bin 88 90 90
 call :cas cellules\o50.bin 88 90 90
 call :cas cellules\e50.bin 88 90 90

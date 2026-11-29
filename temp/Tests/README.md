@@ -4,18 +4,20 @@ Ajouté lors de l’audit du 16 novembre 2026. Ces fichiers servent à vérifier
 
 | Fichier | Rôle |
 | --- | --- |
-| `TestOCR.bat` | Lance `OCR.exe` sur 49 cas et compare le résultat à `attendu_ocr.txt` |
+| `TestOCR.bat` | Lance `OCR.exe` sur 50 cas et compare le résultat à `attendu_ocr.txt` (mis à jour le 29.11.2026) |
 | `attendu_ocr.txt` | Résultat attendu de chaque cas : arguments ; code de retour ; première ligne de `CellValue.txt` |
 | `cellules/` | 26 fichiers `Cell.bin` de test fabriqués pour l’audit (tailles limites, en-têtes faux, pixels manquants…) |
 | `TestBinairo.m` | Contrôles automatiques de `SolveBinairo`, `GrilleBinairoValide`, `FormatGrilleValide`, `CheminPdfBinairo`, `DisplayBinairo` |
 
 ## Tester le C
 
-1. Copiez dans `cellules` les huit fichiers Moodle : `Cell0.bin`, `Cell1.bin`, `CellEmpty.bin`, `Cell0_rect.bin`, `Cell1_rect.bin`, `CellEmpty_rect.bin`, `BadCell_1.bin`, `Bad_Cell0_morepx.bin`.
+1. Copiez dans `cellules` les neuf fichiers Moodle : `Cell0.bin`, `Cell1.bin`, `CellEmpty.bin`, `Cell0_rect.bin`, `Cell1_rect.bin`, `CellEmpty_rect.bin`, `Cell_01_rect.bin`, `BadCell_1.bin`, `Bad_Cell0_morepx.bin`.
 2. Copiez `OCR.exe` (compilation Release x64) dans ce dossier `Tests`.
 3. Lancez `TestOCR.bat`. Réussite : `RESULTAT : tous les cas sont identiques a attendu_ocr.txt`.
 
-`(vide)` signifie que `CellValue.txt` existe avec 0 octet (le programme le vide après une erreur) ; `(absent)` qu’il n’a pas été créé (nombre d’arguments incorrect).
+`(vide)` signifie que `CellValue.txt` existe avec 0 octet : le programme le vide après toute erreur dès que le chemin de `Cell.bin` est donné, y compris avec un mauvais nombre d’arguments (depuis le 29.11.2026). `(absent)` n’apparaît plus que si aucun argument n’est donné.
+
+Depuis le 29.11.2026, les deux warnings de l’addendum ne sont plus bloquants : `Bad_Cell0_morepx.bin` et `extra1` donnent un résultat (code 0) et un message `OCR avertissement : … octet(s) en trop … ignore(s)` sur stderr ; `Cell_01_rect.bin` donne `d:'1', 97.753906%` (plus grand écart au seuil) et un message `OCR avertissement : 0 (…) et 1 (…) atteignent leur seuil`.
 
 Contenu des cellules fabriquées :
 
@@ -28,7 +30,7 @@ Contenu des cellules fabriquées :
 | `asym` | hauteur 55, largeur 60, un seul pixel noir | `-1`, 99.969696 % |
 | `h49`, `w49`, `h1001`, `w1001`, `neg`, `zero`, `bigendian` | dimension hors de [50..1000] | code 3 |
 | `trunc1`, `hdronly`, `hdr3`, `empty` | pixels ou en-tête manquants | code 3 |
-| `extra1` | un octet de trop | code 3 (choix documenté) |
+| `extra1` | un octet de trop | `0` à 100 %, code 0, avertissement sur stderr (choix documenté) |
 | `val2` | un pixel de valeur 2 | code 3 |
 | `black`, `checker` | tout noir ; damier | code 5 |
 
