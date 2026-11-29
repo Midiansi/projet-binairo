@@ -34,9 +34,10 @@ EcrireChiffre(x, y, depart & Solution == 1, 1, 'k', taille);
 EcrireChiffre(x, y, trouve & Solution == 0, 0, 'b', taille);
 EcrireChiffre(x, y, trouve & Solution == 1, 1, 'b', taille);
 
-% Nom du fichier en haut a gauche ('none' : afficher les _ tels quels), date en haut a droite
-text(0, -0.5, file, 'Color', 'b', 'FontWeight', 'bold', 'Interpreter', 'none');
-text(n, -0.5, char(datetime('now')), 'HorizontalAlignment', 'right');
+% Nom du fichier en haut a gauche ('none' : afficher les _ tels quels), date en haut
+% a droite. Hauteurs differentes : un nom long ne peut pas recouvrir la date.
+text(0, -0.7, file, 'Color', 'b', 'FontWeight', 'bold', 'Interpreter', 'none');
+text(n, -0.25, char(datetime('now')), 'HorizontalAlignment', 'right');
 
 if ~feasable
     text(n/2, n/2, '== Error ==', 'Color', 'r', 'FontWeight', 'bold', 'FontSize', 40, 'HorizontalAlignment', 'center');
