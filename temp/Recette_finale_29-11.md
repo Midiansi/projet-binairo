@@ -44,7 +44,7 @@ Qui fait quoi, où, dans quel ordre
 | **C. MATLAB** | personne MATLAB | VM Windows | M5, M6 |
 | **D. LabVIEW** | personne LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L14 |
 | **E. Assembler** | tout le monde | VM | E1 |
-| **F. Tests finaux** | tout le monde | VM | T1 à T15 |
+| **F. Tests finaux** | tout le monde | VM | T1 à T18 |
 
 **✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB**\
 Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.
@@ -79,7 +79,7 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 - Code réécrit simplement : **4 fichiers** au lieu de 7 (`SolveBinairo.m`, `GrilleBinairoValide.m`, `DisplayBinairo.m`, `CheminPdfBinairo.m`), avec la structure de l'en-tête du professeur.
 - Seulement des fonctions du cours (`find`, `ind2sub`, `isnan`, `sum`, `any`, `isequal`, `meshgrid`, `text`, `print`…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.
-- Grille d'entrée contrôlée (carrée, au moins 2×2, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
+- Grille d'entrée contrôlée (carrée, de taille paire, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
 
 ## 0.4 Documents
 
@@ -735,6 +735,9 @@ Tout le monde · sur la VM, dans le dossier de la partie E · 1 heure
 | ☐ | T13 | Copie tout le dossier dans un chemin **avec un espace** (ex. `Test Binairo`), refais T1 | Pareil que T1. |
 | ☐ | T14 | Refais T1 avec le PDF **encore ouvert** | Ça marche, **ou** une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ». |
 | ☐ | T15 | Ferme LabVIEW, rouvre BinairoSolver.vi | Valeurs de la fiche L12, aucune flèche cassée. |
+| ☐ | T16 | Seuils **1 / 1 / 1** (vide, zero, un), `Binairo_6x6.png` — **vérifie la fiche L5** | LabVIEW **ne s'arrête pas** : pas d'erreur -7006, des lignes `OCR avertissement` dans Diagnostic, MATLAB lancé, PDF avec **== Error ==** (toutes les cases sont lues comme des chiffres). **Puis remets 88 / 90 / 90.** |
+| ☐ | T17 | Seuils **99 / 99 / 99**, `Binairo_6x6.png` | error out = **-7006** à la **ligne 0, colonne 1** ; Diagnostic contient `OCR : ni 0, ni 1, ni case vide`. MATLAB ne se lance pas. **Puis remets 88 / 90 / 90.** |
+| ☐ | T18 | Crée un **dossier** nommé `solve.m` dans le dossier du VI, lance T1 | error out = **-7002** (le script ne peut pas être créé), MATLAB ne se lance pas. **Puis supprime ce dossier.** |
 
 **Matrice A** (T1, T2) — ce que doit afficher « Matrice reconnue » :
 

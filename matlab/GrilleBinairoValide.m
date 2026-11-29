@@ -8,10 +8,9 @@ function ok = GrilleBinairoValide(grille)
 % Les cases vides (NaN) ne sont egales a rien.
 n = size(grille, 1);
 
-% Format : matrice carree d'au moins 2 x 2, qui ne contient que 0, 1 ou NaN.
-% (Une taille impaire passe ce test mais n'a jamais de solution : une ligne
-%  ne peut pas avoir autant de 0 que de 1.)
-if n < 2 || size(grille, 2) ~= n || any(~isnan(grille(:)) & grille(:) ~= 0 & grille(:) ~= 1)
+% Format : matrice carree de taille paire (au moins 2 x 2), qui ne contient que 0, 1 ou NaN.
+if n < 2 || mod(n, 2) ~= 0 || size(grille, 2) ~= n || ...
+        any(~isnan(grille(:)) & grille(:) ~= 0 & grille(:) ~= 1)
     ok = false;
     return
 end

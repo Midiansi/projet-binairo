@@ -22,7 +22,7 @@
 /* Codes de retour du programme (0 = pas d'erreur) */
 #define kErr_NoErr        0
 #define kErr_Arguments    2   /* mauvais nombre d'arguments ou seuil hors de [1..99] */
-#define kErr_Format       3   /* en-tete incomplet, taille hors bornes ou pixels manquants */
+#define kErr_Format       3   /* en-tete incomplet, taille hors bornes, pixels manquants ou differents de 0 et 1 */
 #define kErr_Lecture      4   /* Cell.bin impossible a ouvrir, ou memoire insuffisante */
 #define kErr_AucunSymbole 5   /* ni 0, ni 1, ni case vide */
 #define kErr_Ecriture     6   /* CellValue.txt impossible a ecrire */
