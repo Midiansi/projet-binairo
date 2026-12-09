@@ -51,7 +51,7 @@ set /a NM=0
 for %%f in ("%DEST%\*.m") do set /a NM+=1
 set /a NC=0
 for %%f in ("%DEST%\OCR\*") do set /a NC+=1
-echo   VIs : %NVI% (attendu 20)   .ctl : %NCTL% (attendu 4)   .m : %NM% (attendu 4)   dossier OCR : %NC% fichiers (attendu 7)
+echo   VIs : %NVI% (attendu 17)   .ctl : %NCTL% (attendu 4)   .m : %NM% (attendu 2)   dossier OCR : %NC% fichiers (attendu 7)
 if not exist "%DEST%\Binairo.lvproj" echo   ATTENTION : Binairo.lvproj manque
 if not exist "%DEST%\OCR.exe" echo   ATTENTION : OCR.exe manque
 echo   A AJOUTER a la fin (fiche E2) : Documentation_projet.pdf et le dossier Transcripts_IA

@@ -137,6 +137,7 @@
       <li><b>M6 + nouvelle fiche L15</b> : le professeur a tranché (Ed #70) : « Solve with Matlab » décoché = MATLAB <b>pas lancé</b>.</li>
       <li><b>E1</b> : le dossier de rendu est créé par le script <code>temp\outils\assembler_rendu.bat</code>. <b>E2</b> : remise du zip.</li>
       <li><b>Tests</b> : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveau T19 (smiley, 3.12).</li>
+      <li><b>Seulement ce qui est demandé</b> : LabVIEW garde les 8 erreurs de la liste du prof (codes -8001 à -8008), 3 VIs en moins ; MATLAB en 2 fichiers.</li>
       <li><b>Documentation</b> au format exact du modèle du prof (<code>temp/docs/Documentation_projet.docx</code>) ; <b>partie H</b> faite par un script ; <b>transcripts IA</b> obligatoires (E2).</li>
     </ul>
   </div>
@@ -179,9 +180,9 @@
   <div class="task">
     <h2><span class="id">0.3</span> MATLAB (dossier <code>matlab</code>) — personne MATLAB</h2>
     <ul class="done">
-      <li>Code réécrit simplement : <b>4 fichiers</b> au lieu de 7 (<code>SolveBinairo.m</code>, <code>GrilleBinairoValide.m</code>, <code>DisplayBinairo.m</code>, <code>CheminPdfBinairo.m</code>), avec la structure de l'en-tête du professeur.</li>
+      <li>Code réécrit simplement : <b>2 fichiers</b>, comme dans la donnée (<code>SolveBinairo.m</code>, <code>DisplayBinairo.m</code>), avec l'en-tête du professeur.</li>
       <li>Seulement des fonctions du cours (<code>find</code>, <code>ind2sub</code>, <code>isnan</code>, <code>sum</code>, <code>any</code>, <code>isequal</code>, <code>meshgrid</code>, <code>text</code>, <code>print</code>…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.</li>
-      <li>Règles vérifiées aussi sur la grille de départ (<code>GrilleBinairoValide</code>). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
+      <li>Règles vérifiées aussi sur la grille de départ (<code>CheckGridOk</code>, avec les fonctions du header). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
     </ul>
   </div>
 
@@ -334,7 +335,7 @@
     <h2><span class="id">M5</span> Tester les fonctions MATLAB</h2>
     <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span></div>
     <ol class="steps">
-      <li>Crée un dossier <code>TestMatlab</code> et copie dedans les <b>4 fichiers</b> du dossier <code>matlab</code>.</li>
+      <li>Crée un dossier <code>TestMatlab</code> et copie dedans les <b>2 fichiers</b> du dossier <code>matlab</code>.</li>
       <li>Ouvre MATLAB. Dans le panneau <span class="ui">Current Folder</span> (à gauche), va dans le dossier <code>TestMatlab</code>.</li>
       <li>Dans la Command Window, colle ces trois lignes puis <kbd>Entrée</kbd> :</li>
     </ol>
@@ -379,16 +380,17 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><th>Fiche</th><th>Quoi</th><th>Durée</th><th class="ck">✓</th></tr>
     <tr><td><b>L1</b></td><td>Supprimer le bouton « Lanceur fourni »</td><td>10 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L2</b></td><td>Corriger les noms des seuils et des options</td><td>10 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L3</b></td><td>Enlever l'accent d'un message</td><td>2 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L3</b></td><td>Retirer les deux VIs de test</td><td>5 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L4</b></td><td>Vérifier qu'OCR.exe existe avant de commencer</td><td>15 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L5</b></td><td><b>Obligatoire</b> : LireCase ne s'arrête plus sur un avertissement</td><td>5 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L6</b></td><td>Codes d'erreur négatifs et messages corrigés (22 erreurs)</td><td>40 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L7</b></td><td>Fautes de frappe dans les étiquettes</td><td>10 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L8</b></td><td>Description + auteurs dans les 20 VIs</td><td>30 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L9</b></td><td>Commentaires sur les diagrammes</td><td>30 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L10</b></td><td>Une icône différente pour chaque VI</td><td>30 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L6</b></td><td>Erreurs : garder les 8 demandées, enlever les 14 autres</td><td>45 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L7</b></td><td>Fautes de frappe dans les étiquettes</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L8</b></td><td>Description + auteurs dans les 17 VIs</td><td>20 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L9</b></td><td>Commentaires sur les diagrammes</td><td>20 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L10</b></td><td>Une icône différente pour chaque VI</td><td>25 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L11</b></td><td>Agrandir l'image de la face avant</td><td>5 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L12</b></td><td>Valeurs par défaut</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L14</b></td><td><b>Obligatoire</b> : un <code>solve.m</code> simple</td><td>15 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L15</b></td><td><b>Nouveau</b> : MATLAB pas lancé si « Solve with Matlab » est décoché (<b>avant</b> L13)</td><td>20 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L13</b></td><td><b>En dernier</b> : convertir pour LabVIEW 2025 (si fiche A3)</td><td>10 min</td><td class="ck">☐</td></tr>
   </table>
@@ -447,15 +449,16 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
   </div>
 
   <div class="task">
-    <h2><span class="id">L3</span> Enlever l'accent d'un message</h2>
-    <div class="meta"><span><b>Fichier :</b> EtendueNoire.vi</span><span><b>Durée :</b> 2 min</span></div>
+    <h2><span class="id">L3</span> Retirer les deux VIs de test</h2>
+    <div class="meta"><span><b>Fichiers :</b> TestComputeRowsCols.vi, TestGeometrie.vi</span><span><b>Durée :</b> 5 min</span></div>
+    <p class="why"><b>Pourquoi :</b> ils ne sont pas demandés et le programme ne les appelle pas.</p>
     <ol class="steps">
-      <li>Ouvre <b>EtendueNoire.vi</b>, diagramme.</li>
-      <li>Trouve la constante rose <code>Aucun pixel noir sur ce qui est examiné</code>.</li>
-      <li>Double-clique dedans → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape <span class="copy" style="display:inline-block">Aucun pixel noir sur la ligne examinee.</span> → clique à côté.</li>
-      <li>Enregistre.</li>
+      <li>Ouvre <code>Binairo.lvproj</code>. Dans la fenêtre du projet : clic droit sur <b>TestComputeRowsCols.vi</b> → <span class="ui">Remove from Project</span>.</li>
+      <li>Même chose pour <b>TestGeometrie.vi</b>.</li>
+      <li>Enregistre le projet (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>S</kbd> dans la fenêtre du projet).</li>
+      <li>Dans l'Explorateur (ou le Finder), supprime ces deux fichiers du dossier des VIs.</li>
     </ol>
-    <div class="box info"><b>💡</b>L'autre message accentué (dans LancerMatlab.vi) a déjà disparu avec la fiche L1.</div>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Le projet ne montre plus ces deux VIs, et la flèche Run de BinairoSolver.vi est entière.</div>
   </div>
 
   <div class="task">
@@ -479,13 +482,13 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
       <li>Pose un <b>Not</b> (loupe, tape <code>Not</code>). Relie la sortie <b>file or folder exists?</b> à l'entrée du Not.</li>
       <li>Fais glisser <b>ErreurSi.vi</b> depuis la fenêtre du projet jusque dans le diagramme.</li>
       <li>Relie la sortie du Not → entrée <b>Condition</b> d'ErreurSi.</li>
-      <li>Clic droit sur l'entrée <b>Code</b> d'ErreurSi → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">-7011</span></li>
-      <li>Clic droit sur l'entrée <b>Message</b> → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">OCR.exe introuvable dans le dossier de BinairoSolver.vi.</span></li>
+      <li>Clic droit sur l'entrée <b>Code</b> d'ErreurSi → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">-8004</span></li>
+      <li>Clic droit sur l'entrée <b>Message</b> → <span class="ui">Create › Constant</span> → tape <span class="copy" style="display:inline-block">OCR.exe introuvable dans le dossier du VI.</span></li>
       <li>Relie <b>error out</b> du Check if File or Folder Exists → <b>error in</b> d'ErreurSi.</li>
       <li>Relie <b>error out</b> d'ErreurSi → le bord gauche de la boucle For, là où arrivait le fil supprimé à l'étape 4.</li>
       <li>Flèche Run entière ? Enregistre.</li>
     </ol>
-    <div class="box voir"><b>✅ TEST</b>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>.<br>Tu dois voir dans error out : code <b>-7011</b> et le message ci-dessus. MATLAB ne se lance pas. <b>Remets ensuite le nom <code>OCR.exe</code>.</b></div>
+    <div class="box voir"><b>✅ TEST</b>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>.<br>Tu dois voir dans error out : code <b>-8004</b> et le message ci-dessus. MATLAB ne se lance pas. <b>Remets ensuite le nom <code>OCR.exe</code>.</b></div>
   </div>
 
   <div class="task">
@@ -506,159 +509,169 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
   </div>
 
   <div class="task">
-    <h2><span class="id">L6</span> Codes d'erreur négatifs et messages corrigés</h2>
-    <div class="meta"><span><b>Fichiers :</b> 12 VIs (voir le tableau)</span><span><b>Durée :</b> 40 min</span></div>
-    <p class="why"><b>Pourquoi :</b> le cours dit « code &lt; 0 = erreur, code &gt; 0 = warning » (LV2, slide 29). Et aujourd'hui plusieurs erreurs différentes ont le même code.</p>
-    <p><b>Pour chaque ligne du tableau :</b></p>
+    <h2><span class="id">L6</span> Erreurs : garder les 8 demandées, enlever les autres</h2>
+    <div class="meta"><span><b>Fichiers :</b> 12 VIs (voir les tableaux)</span><span><b>Durée :</b> 45 min</span><span><b>Source :</b> addendum slide 5, donnée slides 25 et 27</span></div>
+    <p class="why"><b>Pourquoi :</b> le prof donne la liste des erreurs à traiter (addendum, slide 5). On garde celles-là, avec un code <b>négatif</b> (cours LV2, slide 29 : &lt; 0 = erreur) pris dans la plage que LabVIEW réserve aux codes personnels (<b>-8999 à -8000</b>). Les 14 autres contrôles ne sont pas demandés : on les enlève.</p>
+    <p><b>Partie 1 — les 8 erreurs gardées.</b> Pour chaque ligne du premier tableau :</p>
     <ol class="steps">
-      <li>Ouvre le VI de la ligne. Appuie sur <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> → choisis <span class="ui">Text</span> → tape un morceau de l'ancien message → <span class="ui">Find</span>. LabVIEW te montre la constante.</li>
-      <li>Double-clique dans la constante <b>Message</b> → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape le nouveau message (colonne de droite).</li>
+      <li>Ouvre le VI. <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> → <span class="ui">Text</span> → tape un morceau de l'ancien message → <span class="ui">Find</span>. LabVIEW montre la constante.</li>
       <li>Double-clique dans la constante <b>Code</b> du même ErreurSi → tape le nouveau code (avec le signe <b>moins</b>).</li>
-      <li>Coche la ligne dans le tableau.</li>
+      <li>Si le tableau donne un nouveau message : double-clique dans la constante <b>Message</b> → <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd> → tape-le.</li>
+      <li>Coche la ligne.</li>
     </ol>
   </div>
-
   <table>
-    <tr><th class="ck">✓</th><th style="width:15%">VI</th><th style="width:24%">Ancien message</th><th style="width:7%">Ancien</th><th style="width:8%">Nouveau</th><th>Nouveau message (à copier)</th></tr>
-    <tr><td class="ck">☐</td><td>LireImage</td><td>Dimensions PNG invalides.</td><td>6101</td><td><b>-6101</b></td><td><code>Dimensions du PNG invalides (32 a 4096 pixels).</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>Dimensions d'image hors de 32 a 4096 pixels.</td><td>6101</td><td><b>-6102</b></td><td><code>Dimensions d'image hors de 32 a 4096 pixels.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>Les lignes d'analyse a bord+10…</td><td>6102</td><td><b>-6103</b></td><td><code>Lignes d'analyse (bord + 10 pixels) hors de l'image.</code></td></tr>
-    <tr><td class="ck">☐</td><td>EtendueNoire</td><td>Aucun pixel noir sur la ligne examinee. (fiche L3)</td><td>6102</td><td><b>-6104</b></td><td><code>Aucun pixel noir sur la ligne examinee.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>La grille doit avoir au moins deux lignes…</td><td>6103</td><td><b>-6105</b></td><td><code>Pas un Binairo : il faut autant de lignes que de colonnes, en nombre pair.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>trait ou rectangle invalide ; dim de 50 a 1000</td><td>6104</td><td><b>-6106</b></td><td><code>Grille irreguliere : une case mesure moins de 50 ou plus de 1000 pixels.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td>trait ou rectangle invalide ; dim de 50 a 1000</td><td>6104</td><td><b>-6107</b></td><td><code>Rectangle de case invalide : trait de moins de 1 pixel ou case hors de 50 a 1000 pixels.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td>indice case ou taille de tableau invalide</td><td>6104</td><td><b>-6108</b></td><td><code>Indice de case hors de la grille.</code></td></tr>
-    <tr><td class="ck">☐</td><td>SupprimerResultat</td><td>Le chemin du resultat est un dossier.</td><td>7002</td><td><b>-7002</b></td><td>(message inchangé)</td></tr>
-    <tr><td class="ck">☐</td><td>EcrireCellule</td><td>cellule hors 50-1000</td><td>7003</td><td><b>-7003</b></td><td><code>Case hors de 50 a 1000 pixels : Cell.bin non ecrit.</code></td></tr>
-    <tr><td class="ck">☐</td><td>CommandeOCR</td><td>trois seuils entierde 1 a 99</td><td>7004</td><td><b>-7004</b></td><td><code>Les trois seuils doivent etre des entiers de 1 a 99.</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>symbole OCR invalide</td><td>7005</td><td><b>-7005</b></td><td><code>CellValue.txt : symbole autre que 0, 1 ou -1.</code></td></tr>
-    <tr><td class="ck">☐</td><td>LireCase</td><td>(message fabriqué : « Cellule ligne … »)</td><td>7006</td><td><b>-7006</b></td><td>(ne change <b>que le code</b>)</td></tr>
-    <tr><td class="ck">☐</td><td>VerifierPDF</td><td>PDF absent, vide ou remplace par un dossier.</td><td>7007</td><td><b>-7007</b></td><td>(message inchangé)</td></tr>
-    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>(message fabriqué : « MATLAB code … »)</td><td>7008</td><td><b>-7008</b></td><td>(ne change <b>que le code</b>)</td></tr>
-    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>Choisir le fichier matlab.exe sans guillemet…</td><td>7008</td><td><b>-7009</b></td><td><code>Executable MATLAB : choisir le fichier matlab.exe (sans guillemet ni caractere de controle).</code></td></tr>
-    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>Choisir un fichier PNG sans caractere de controle.</td><td>7010</td><td><b>-7010</b></td><td><code>Choisir un fichier .png (chemin vide ou avec un caractere interdit).</code></td></tr>
-    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>(nouvelle erreur, fiche L4)</td><td>—</td><td><b>-7011</b></td><td><code>OCR.exe introuvable dans le dossier de BinairoSolver.vi.</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>ligne OCR trop courte ( &lt; 2 )</td><td>7005</td><td><b>-7012</b></td><td><code>CellValue.txt : ligne trop courte.</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>manque \n</td><td>7005</td><td><b>-7013</b></td><td><code>CellValue.txt : fin de ligne manquante.</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td>string format ou le scor OCR pas bon</td><td>7005</td><td><b>-7014</b></td><td><code>CellValue.txt : format ou pourcentage invalide.</code></td></tr>
-    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>dossier exec vide OU contenant un guillemet…</td><td>7008</td><td><b>-7015</b></td><td><code>Dossier d'execution vide ou contenant un guillemet ou un caractere de controle.</code></td></tr>
+    <tr><th class="ck">✓</th><th style="width:17%">VI</th><th style="width:30%">Ancien message (à chercher)</th><th style="width:7%">Ancien</th><th style="width:8%">Nouveau</th><th>Nouveau message (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>LireImage</td><td>Dimensions PNG invalides.</td><td>6101</td><td><b>-8001</b></td><td><code>Image PNG de taille invalide.</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td>La grille doit avoir au moins deux lignes…</td><td>6103</td><td><b>-8002</b></td><td><code>Pas un Binairo : lignes et colonnes differentes ou impaires.</code></td></tr>
+    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>Choisir un fichier PNG sans caractere de controle.</td><td>7010</td><td><b>-8003</b></td><td><code>Choisir un fichier .png.</code></td></tr>
+    <tr><td class="ck">☐</td><td>BinairoSolver</td><td>OCR.exe introuvable (fiche L4)</td><td>—</td><td><b>-8004</b></td><td>(déjà fait en L4)</td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td>(message fabriqué : « Cellule ligne … »)</td><td>7006</td><td><b>-8005</b></td><td>(inchangé)</td></tr>
+    <tr><td class="ck">☐</td><td>SupprimerResultat</td><td>Le chemin du resultat est un dossier.</td><td>7002</td><td><b>-8006</b></td><td>(inchangé)</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td>(message fabriqué : « MATLAB code … »)</td><td>7008</td><td><b>-8007</b></td><td>(inchangé)</td></tr>
+    <tr><td class="ck">☐</td><td>VerifierPDF</td><td>PDF absent, vide ou remplace par un dossier.</td><td>7007</td><td><b>-8008</b></td><td>(inchangé)</td></tr>
   </table>
-  <div class="box info"><b>💡 POUR LA DOCUMENTATION</b>Ce tableau (codes et nouveaux messages) va tel quel dans la section « Gestion des erreurs en LabVIEW ».</div>
+
+  <div class="task">
+    <p><b>Partie 2 — les 14 contrôles à enlever.</b> Pour chaque ligne du second tableau :</p>
+    <ol class="steps">
+      <li>Ouvre le VI. <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>F</kbd> → <span class="ui">Text</span> → tape le message de la ligne → <span class="ui">Find</span> : LabVIEW montre la constante, branchée sur un <b>ErreurSi</b>.</li>
+      <li>Trace un rectangle autour de cet <b>ErreurSi</b> seulement → clic droit dans le rectangle → <span class="ui">Remove and Rewire</span>. LabVIEW enlève l'ErreurSi et ses constantes, et reconnecte le fil d'erreur.</li>
+      <li>Les nœuds qui calculaient sa Condition (comparaisons, Or, Not…) n'ont plus de fil en sortie : sélectionne-les → <kbd>Suppr</kbd>. Recommence (en supprimer un peut en libérer un autre, par ex. <b>TexteCheminValide</b> dans LancerMatlab). Ne supprime rien qui a encore un fil en sortie.</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>. Flèche Run entière ? Enregistre, coche la ligne.</li>
+    </ol>
+    <div class="box stop"><b>🛑 SI LA FLÈCHE SE CASSE</b><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Z</kbd> pour annuler, puis recommence en supprimant moins de nœuds. Voir aussi la partie G.</div>
+  </div>
+  <table>
+    <tr><th class="ck">✓</th><th style="width:18%">VI</th><th style="width:38%">Message à chercher</th><th style="width:10%">Ancien code</th><th>Pourquoi on l'enlève</th></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td><code>Dimensions d'image hors de 32 a 4096</code></td><td>6101</td><td>déjà contrôlé par LireImage</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td><code>Les lignes d'analyse a bord+10</code></td><td>6102</td><td>pas demandé</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td><code>trait ou rectangle invalide</code></td><td>6104</td><td>taille des cases : contrôlée par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>EtendueNoire</td><td><code>Aucun pixel noir</code></td><td>6102</td><td>pas demandé</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>trait ou rectangle invalide</code></td><td>6104</td><td>taille des cases : contrôlée par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>indice case ou taille de tableau</code></td><td>6104</td><td>pas demandé</td></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule</td><td><code>cellule hors 50-1000</code></td><td>7003</td><td>taille des cases : contrôlée par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>trois seuils entier</code></td><td>7004</td><td>seuils : contrôlés par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>symbole OCR invalide</code></td><td>7005</td><td>OCR.exe n'écrit que 0, 1 ou -1</td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>ligne OCR trop courte</code></td><td>7005</td><td>format garanti par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>manque \n</code></td><td>7005</td><td>format garanti par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>string format ou le scor</code></td><td>7005</td><td>format garanti par OCR.exe</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td><code>Choisir le fichier matlab.exe sans guillemet</code></td><td>7008</td><td>pas demandé</td></tr>
+    <tr><td class="ck">☐</td><td>LancerMatlab</td><td><code>dossier exec vide OU contenant un guillemet</code></td><td>7008</td><td>pas demandé</td></tr>
+  </table>
+
+  <div class="task">
+    <p><b>Partie 3 — TexteCheminValide.vi ne sert plus.</b></p>
+    <ol class="steps">
+      <li>Ouvre <b>BinairoSolver.vi</b>, diagramme. Trouve l'icône <b>TexteCheminValide</b> (près du test <code>.png</code>) → clic dessus → <kbd>Suppr</kbd>.</li>
+      <li>Le nœud (And, Or ou Not) qui recevait sa sortie a maintenant une entrée vide : trace un rectangle autour de lui → clic droit → <span class="ui">Remove and Rewire</span>. Recommence tant qu'un nœud a une entrée vide.</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>. Flèche Run entière ? Enregistre.</li>
+      <li>Dans la fenêtre du projet : clic droit sur <b>TexteCheminValide.vi</b> → <span class="ui">Find › Callers</span>. Il ne doit y en avoir <b>aucun</b>. Puis clic droit → <span class="ui">Remove from Project</span>, et supprime le fichier.</li>
+    </ol>
+    <div class="box voir"><b>✅ TEST</b>Lance BinairoSolver.vi avec le champ Image PNG <b>vide</b> : error out = <b>-8003</b>. Puis avec <code>Binairo_6x6.png</code> : pas d'erreur.</div>
+  </div>
 
   <div class="task">
     <h2><span class="id">L7</span> Fautes de frappe dans les étiquettes</h2>
-    <div class="meta"><span><b>Fichiers :</b> 7 VIs</span><span><b>Durée :</b> 10 min</span></div>
+    <div class="meta"><span><b>Fichiers :</b> 6 VIs</span><span><b>Durée :</b> 5 min</span></div>
     <ol class="steps">
       <li>Pour chaque ligne : ouvre le VI, double-clique sur l'étiquette, <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>A</kbd>, tape la nouvelle étiquette, clique à côté.</li>
-      <li>Enregistre chaque VI.</li>
+      <li>Enregistre chaque VI. Si une étiquette n'existe plus (enlevée en L6), saute la ligne.</li>
     </ol>
     <div class="box att"><b>⚠️ NE TOUCHE À AUCUNE AUTRE ÉTIQUETTE</b>En particulier pas aux noms à l'intérieur des clusters (ex. <code> Colonne</code>, <code> bas</code>) : ça pourrait casser des fils.</div>
   </div>
   <table>
     <tr><th class="ck">✓</th><th>VI</th><th>Étiquette actuelle</th><th>Nouvelle étiquette (à copier)</th></tr>
     <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>COmmande</code> (indicateur)</td><td><code>Commande</code></td></tr>
-    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>verif si dnas interval</code> (3 fois)</td><td><code>verif. dans [1..99]</code></td></tr>
-    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>verif si entier</code> (3 fois)</td><td><code>verif. entier</code></td></tr>
-    <tr><td class="ck">☐</td><td>CommandeOCR</td><td><code>erreur si not= true</code></td><td><code>erreur si un seuil est invalide</code></td></tr>
     <tr><td class="ck">☐</td><td>LireCase</td><td><code>seuils oCR</code> (commande)</td><td><code>Seuils</code></td></tr>
-    <tr><td class="ck">☐</td><td>LireCase</td><td><code>Diagnostic </code> et <code>Dossier </code> (espace en trop à la fin)</td><td><code>Diagnostic</code> et <code>Dossier</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>epeseur des traits</code></td><td><code>epaisseur des traits</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>trait doit mesurer au moins 1p</code></td><td><code>un trait doit mesurer au moins 1 pixel</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase</td><td><code>Diagnostic </code> et <code>Dossier </code> (espace en trop)</td><td><code>Diagnostic</code> et <code>Dossier</code></td></tr>
     <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>Error in </code> et <code>Error out</code></td><td><code>error in</code> et <code>error out</code></td></tr>
-    <tr><td class="ck">☐</td><td>EtendueNoire</td><td><code>erreurSI</code></td><td><code>erreur si aucun pixel noir</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect</td><td><code>epeseur des traits</code></td><td><code>epaisseur des traits</code></td></tr>
     <tr><td class="ck">☐</td><td>LireImage</td><td><code>Hauteur </code> et <code>hauteur </code> (espace en trop)</td><td><code>Hauteur</code> et <code>hauteur</code></td></tr>
     <tr><td class="ck">☐</td><td>EcrireCellule</td><td><code>hauteur </code> (espace en trop)</td><td><code>hauteur</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>longueur -⏎</code></td><td><code>longueur - 1</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR</td><td><code>longueur -\n</code></td><td><code>longueur - 1</code></td></tr>
   </table>
 
   <div class="task">
-    <h2><span class="id">L8</span> Description + auteurs dans chacun des 20 VIs</h2>
-    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> cours LV1 « Ajouter la documentation du VI »</span></div>
+    <h2><span class="id">L8</span> Description + auteurs dans chacun des 17 VIs</h2>
+    <div class="meta"><span><b>Fichiers :</b> les 17 VIs</span><span><b>Durée :</b> 20 min</span><span><b>Source :</b> cours LV1 « Ajouter la documentation du VI »</span></div>
     <p><b>Pour chaque VI du tableau :</b></p>
     <ol class="steps">
-      <li>Ouvre le VI. Menu <span class="ui">File › VI Properties</span>.</li>
-      <li>En haut, dans <span class="ui">Category</span>, choisis <span class="ui">Documentation</span>.</li>
-      <li>Dans la grande zone <span class="ui">VI description</span>, colle le texte du tableau.</li>
-      <li>À la fin, ajoute cette ligne : <span class="copy">Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical (ME-213, 2026).</span></li>
+      <li>Ouvre le VI. Menu <span class="ui">File › VI Properties</span> → <span class="ui">Category</span> = <span class="ui">Documentation</span>.</li>
+      <li>Dans <span class="ui">VI description</span>, colle le texte du tableau, puis à la ligne : <span class="copy">Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical (ME-213, 2026).</span></li>
       <li><span class="ui">OK</span>, enregistre, coche la ligne.</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>Appuie sur <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>H</kbd> et passe la souris sur l'icône du VI dans BinairoSolver : la description s'affiche dans la fenêtre d'aide.</div>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>H</kbd>, puis la souris sur l'icône du VI dans BinairoSolver : la description s'affiche.</div>
   </div>
   <table>
-    <tr><th class="ck">✓</th><th style="width:19%">VI</th><th>VI description (à copier, sans accents)</th></tr>
-    <tr><td class="ck">☐</td><td><b>BinairoSolver</b></td><td><code>Programme principal du projet Binairo 2026. Lit le PNG choisi, detecte la grille, decoupe chaque case et l'envoie a OCR.exe (Cell.bin -> CellValue.txt), construit la matrice 0/1/NaN, ecrit solve.m, lance MATLAB et verifie le PDF Binairo_XXX.pdf. Tous les fichiers (VIs, OCR.exe, fonctions .m, fichiers generes) sont dans le dossier de ce VI : aucun chemin absolu. Options : Solve with Matlab, Open pdf. Seuils par defaut 88/90/90. Toute erreur s'affiche dans error out et dans Diagnostic.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>LireImage</b></td><td><code>Lit le fichier PNG (Read PNG File), verifie ses dimensions (32 a 4096 pixels) et le convertit en image noir et blanc 1 bit. Sorties : Bitmap (TRUE = noir), Image pour l'affichage, Largeur, Hauteur. Un fichier qui n'est pas un vrai PNG (ex. BadBinairo.png) renvoie l'erreur de Read PNG File. Erreur -6101 : dimensions invalides.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>ComputeRowsCols</b></td><td><code>Compte les traits noirs sur une ligne et une colonne d'analyse placees 10 pixels apres le bord noir, en deduit le nombre de lignes et de colonnes (traits - 1) et la position de chaque trait (DebutX, finX, DebutY, finY). Erreurs : -6102 image hors 32..4096, -6103 lignes d'analyse hors de l'image, -6105 lignes differentes des colonnes ou nombre impair, -6106 case hors 50..1000 pixels.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>EtendueNoire</b></td><td><code>Renvoie l'indice du premier et du dernier pixel noir d'un vecteur de pixels. Erreur -6104 si le vecteur ne contient aucun pixel noir.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>IntervallesNoirs</b></td><td><code>Renvoie le debut et la fin de chaque suite de pixels noirs (chaque trait) d'un vecteur de pixels, y compris un trait colle au bord de l'image.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>ComputeCellRect</b></td><td><code>Calcule le rectangle (gauche, haut, droite, bas) de la case ligne/colonne, juste a l'interieur des traits, a partir des positions des traits. Droite et bas sont exclus. Erreurs : -6107 trait de moins de 1 pixel ou case hors 50..1000 pixels, -6108 indice de case hors de la grille.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>LireCase</b></td><td><code>Traite une case : decoupe son rectangle, supprime l'ancien CellValue.txt, ecrit Cell.bin, lance OCR.exe avec les trois seuils, verifie son code de retour, lit CellValue.txt et renvoie 0, 1 ou NaN pour MATLAB. Erreur -7006 si OCR.exe renvoie un code non nul ; stdout et stderr d'OCR sont recopies dans Diagnostic.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>EcrireCellule</b></td><td><code>Ecrit Cell.bin au format attendu par OCR.exe : hauteur puis largeur (entiers 32 bits non signes, little-endian), puis un octet par pixel (0 blanc, 1 noir), ligne par ligne. Erreur -7003 si la case ne mesure pas entre 50 et 1000 pixels.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>CommandeOCR</b></td><td><code>Construit la ligne de commande "&lt;dossier&gt;\OCR.exe" "&lt;dossier&gt;\Cell.bin" vide zero un, ou dossier est le dossier du VI principal. Erreur -7004 si un seuil n'est pas un entier de 1 a 99.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>AnalyserResultatOCR</b></td><td><code>Verifie la ligne lue dans CellValue.txt (format d:'&lt;symbole&gt;', &lt;pourcentage&gt;%, fin de ligne LF ou CRLF, point decimal) et la traduit en 0, 1 ou NaN pour la matrice MATLAB. Erreurs -7005, -7012, -7013, -7014 si le texte ne respecte pas ce format.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>GenererScript</b></td><td><code>Ecrit solve.m dans le dossier du VI : matrice B (0, 1, NaN), nom du PNG, appel de SolveBinairo selon l'option Solve with Matlab, appel de DisplayBinairo pour le PDF, ouverture du PDF selon l'option Open pdf.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>LancerMatlab</b></td><td><code>Lance MATLAB en mode batch, matlab -wait -sd "&lt;dossier&gt;" -batch "run('solve.m')" (ou le matlab.exe choisi dans Executable MATLAB), et attend la fin. Erreurs : -7008 si MATLAB renvoie un code non nul (stdout et stderr dans Diagnostic), -7009 matlab.exe invalide, -7015 dossier invalide.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>VerifierPDF</b></td><td><code>Verifie qu'apres MATLAB le PDF attendu existe et n'est pas vide. Erreur -7007 sinon.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>SupprimerResultat</b></td><td><code>Supprime un ancien fichier genere (CellValue.txt, solve.m ou PDF) avant de le recreer. Un fichier absent n'est pas une erreur ; un dossier n'est jamais supprime (erreur -7002).</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>ErreurSi</b></td><td><code>Cree une erreur (status TRUE, Code, Message) quand Condition est TRUE et qu'aucune erreur n'arrive en entree ; sinon transmet error in sans le modifier.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>LireTexte</b></td><td><code>Lit tout un fichier texte puis le ferme, meme si la lecture echoue. Les erreurs de fichier sont transmises.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>EcrireTexte</b></td><td><code>Cree ou remplace un fichier texte avec la chaine recue, puis le ferme. Les erreurs de fichier sont transmises.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>TexteCheminValide</b></td><td><code>Renvoie FALSE si le texte est vide ou contient un guillemet, un retour a la ligne ou un caractere nul (chemin inutilisable dans une ligne de commande).</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>TestComputeRowsCols</b></td><td><code>VI de test, pas appele par le programme principal : lit un PNG, calcule la grille et traite une case pour verifier ComputeRowsCols et LireCase.</code></td></tr>
-    <tr><td class="ck">☐</td><td><b>TestGeometrie</b></td><td><code>VI de test, pas appele par le programme principal : verifie ComputeRowsCols sur des bitmaps construits sans fichier.</code></td></tr>
+    <tr><th class="ck">✓</th><th style="width:20%">VI</th><th>VI description (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td><b>BinairoSolver</b></td><td><code>Programme principal du projet Binairo 2026. Lit le png, envoie chaque case a OCR.exe, ecrit solve.m et lance Matlab. Tous les fichiers sont dans le dossier de ce VI.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireImage</b></td><td><code>Lit le png et le convertit en noir et blanc (TRUE = noir). Erreur -8001 si la taille de l'image est invalide.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ComputeRowsCols</b></td><td><code>Compte les traits 10 pixels apres le bord et donne le nombre de lignes et de colonnes. Erreur -8002 si ce n'est pas un Binairo.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EtendueNoire</b></td><td><code>Donne le premier et le dernier pixel noir d'une ligne de pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>IntervallesNoirs</b></td><td><code>Donne le debut et la fin de chaque trait noir d'une ligne de pixels.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ComputeCellRect</b></td><td><code>Calcule le rectangle d'une case, juste a l'interieur des traits.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireCase</b></td><td><code>Traite une case : Cell.bin, OCR.exe, CellValue.txt, puis 0, 1 ou NaN. Erreur -8005 si OCR.exe renvoie une erreur.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EcrireCellule</b></td><td><code>Ecrit Cell.bin : hauteur, largeur (U32 little-endian) puis un octet par pixel.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>CommandeOCR</b></td><td><code>Construit la ligne de commande de OCR.exe avec les trois seuils.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>AnalyserResultatOCR</b></td><td><code>Lit la ligne de CellValue.txt et la traduit en 0, 1 ou NaN.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>GenererScript</b></td><td><code>Ecrit solve.m avec la matrice B, le nom du png et l'option Open pdf.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LancerMatlab</b></td><td><code>Lance Matlab avec solve.m et attend la fin. Erreur -8007 si Matlab renvoie une erreur.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>VerifierPDF</b></td><td><code>Verifie que Matlab a cree le pdf. Erreur -8008 sinon.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>SupprimerResultat</b></td><td><code>Supprime un ancien fichier genere avant de le recreer. Erreur -8006 si c'est un dossier.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>ErreurSi</b></td><td><code>Cree une erreur (Code, Message) si Condition est vraie et qu'il n'y a pas deja une erreur.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>LireTexte</b></td><td><code>Lit un fichier texte.</code></td></tr>
+    <tr><td class="ck">☐</td><td><b>EcrireTexte</b></td><td><code>Ecrit un fichier texte.</code></td></tr>
   </table>
 
   <div class="task">
     <h2><span class="id">L9</span> Commentaires sur les diagrammes</h2>
-    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> addendum « Mettez des commentaires dans le code … LabVIEW »</span></div>
-    <p><b>Comment écrire un commentaire :</b></p>
+    <div class="meta"><span><b>Fichiers :</b> les 17 VIs</span><span><b>Durée :</b> 20 min</span><span><b>Source :</b> addendum « Mettez des commentaires dans le code … LabVIEW »</span></div>
     <ol class="steps">
-      <li>Double-clique dans une zone <b>vide</b> du diagramme : un curseur de texte apparaît.</li>
-      <li>Tape le texte (sans accents), puis clique ailleurs.</li>
+      <li>Double-clique dans une zone <b>vide</b> du diagramme, tape le texte (sans accents), clique ailleurs.</li>
       <li>Fais glisser le commentaire juste à côté de l'étape qu'il décrit.</li>
     </ol>
   </div>
-  <p><b>BinairoSolver.vi</b> — aujourd'hui il n'a <b>aucun</b> commentaire. Pose ces 8 textes :</p>
+  <p><b>BinairoSolver.vi</b> — 8 commentaires :</p>
   <table>
-    <tr><th class="ck">✓</th><th style="width:26%">À placer près de…</th><th>Texte (à copier)</th></tr>
-    <tr><td class="ck">☐</td><td>en haut à gauche</td><td><code>Projet Binairo 2026 - ME-213. Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical. Tous les chemins sont construits a partir du dossier de ce VI (aucun chemin absolu).</code></td></tr>
-    <tr><td class="ck">☐</td><td>Current VI's Path</td><td><code>Dossier d'execution = dossier de BinairoSolver.vi (OCR.exe, fonctions .m et fichiers generes y sont tous).</code></td></tr>
-    <tr><td class="ck">☐</td><td>test de l'extension .png</td><td><code>Refuse un chemin vide ou qui ne finit pas par .png.</code></td></tr>
-    <tr><td class="ck">☐</td><td>LireImage et ComputeRowsCols</td><td><code>Lecture du PNG, conversion noir/blanc, nombre de lignes et de colonnes (pair et egal, sinon erreur -6105).</code></td></tr>
-    <tr><td class="ck">☐</td><td>les deux SupprimerResultat</td><td><code>Supprime l'ancien solve.m et l'ancien PDF : une execution ratee ne laisse jamais un ancien resultat.</code></td></tr>
-    <tr><td class="ck">☐</td><td>la vérification d'OCR.exe (L4)</td><td><code>Verifie qu'OCR.exe est present avant de traiter les cases (erreur -7011).</code></td></tr>
-    <tr><td class="ck">☐</td><td>les deux boucles For</td><td><code>Pour chaque ligne puis chaque colonne : Cell.bin -> OCR.exe -> CellValue.txt. La matrice et l'erreur passent par des shift registers ; apres une erreur, les cases suivantes ne sont plus traitees.</code></td></tr>
-    <tr><td class="ck">☐</td><td>GenererScript, LancerMatlab, VerifierPDF</td><td><code>Ecrit solve.m, lance MATLAB (mode batch) puis verifie que le PDF a bien ete cree.</code></td></tr>
+    <tr><th class="ck">✓</th><th style="width:28%">À placer près de…</th><th>Texte (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>en haut à gauche</td><td><code>Projet Binairo 2026 - ME-213. Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical.</code></td></tr>
+    <tr><td class="ck">☐</td><td>Current VI's Path</td><td><code>Tous les fichiers sont dans le dossier de ce VI (pas de chemin absolu).</code></td></tr>
+    <tr><td class="ck">☐</td><td>test de l'extension .png</td><td><code>Le chemin doit finir par .png (erreur -8003).</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireImage et ComputeRowsCols</td><td><code>Png en noir et blanc, puis nombre de lignes et de colonnes.</code></td></tr>
+    <tr><td class="ck">☐</td><td>les deux SupprimerResultat</td><td><code>Supprime l'ancien solve.m et l'ancien pdf.</code></td></tr>
+    <tr><td class="ck">☐</td><td>la vérification d'OCR.exe (L4)</td><td><code>OCR.exe doit etre dans le dossier (erreur -8004).</code></td></tr>
+    <tr><td class="ck">☐</td><td>les deux boucles For</td><td><code>Pour chaque case : Cell.bin -&gt; OCR.exe -&gt; CellValue.txt. Matrice et erreur dans des shift registers.</code></td></tr>
+    <tr><td class="ck">☐</td><td>le cadre de la fiche L15</td><td><code>Si Solve with Matlab : solve.m, Matlab, controle du pdf.</code></td></tr>
   </table>
-  <p><b>Les 19 autres VIs</b> — dans chacun, au minimum :</p>
+  <p><b>Les 16 autres VIs</b> — dans chacun :</p>
   <table>
-    <tr><th class="ck">✓</th><th style="width:26%">À placer…</th><th>Texte</th></tr>
+    <tr><th class="ck">✓</th><th style="width:28%">À placer…</th><th>Texte</th></tr>
     <tr><td class="ck">☐</td><td>en haut du diagramme</td><td>la <b>première phrase</b> de sa description (fiche L8)</td></tr>
-    <tr><td class="ck">☐</td><td>dans le cas <b>Error</b> de la grande Case Structure (sélecteur sur « Error »)</td><td><code>Erreur en entree : elle est transmise sans rien executer (convention du cours, LV2).</code></td></tr>
+    <tr><td class="ck">☐</td><td>dans le cas <b>Error</b> de la grande Case Structure</td><td><code>Erreur en entree : transmise sans rien faire.</code></td></tr>
   </table>
   <p><b>Quatre commentaires en plus :</b></p>
   <table>
-    <tr><th class="ck">✓</th><th style="width:26%">VI, près de…</th><th>Texte (à copier)</th></tr>
-    <tr><td class="ck">☐</td><td>EcrireCellule, près du Build Array</td><td><code>En-tete : hauteur puis largeur, U32 little-endian (Ed #29, #30).</code></td></tr>
-    <tr><td class="ck">☐</td><td>AnalyserResultatOCR, près du Scan From String</td><td><code>%.; impose le point decimal, quel que soit le reglage de Windows.</code></td></tr>
-    <tr><td class="ck">☐</td><td>ComputeCellRect, près du Bundle</td><td><code>Case decoupee juste a l'interieur des traits : gauche = finX[c], droite = debutX[c+1], haut = finY[l], bas = debutY[l+1].</code></td></tr>
-    <tr><td class="ck">☐</td><td>LireCase, près du Not Equal?</td><td><code>Seul un code de retour non nul est une erreur ; stderr (avertissements d'OCR) va dans Diagnostic.</code></td></tr>
+    <tr><th class="ck">✓</th><th style="width:28%">VI, près de…</th><th>Texte (à copier)</th></tr>
+    <tr><td class="ck">☐</td><td>EcrireCellule, près du Build Array</td><td><code>Hauteur puis largeur, U32 little-endian (Ed #29).</code></td></tr>
+    <tr><td class="ck">☐</td><td>AnalyserResultatOCR, près du Scan From String</td><td><code>%.; : point decimal (addendum, slide 15).</code></td></tr>
+    <tr><td class="ck">☐</td><td>ComputeCellRect, près du Bundle</td><td><code>Case juste a l'interieur des traits.</code></td></tr>
+    <tr><td class="ck">☐</td><td>LireCase, près du Not Equal?</td><td><code>Seul un code de retour non nul est une erreur, stderr va dans Diagnostic.</code></td></tr>
   </table>
 
   <div class="task">
     <h2><span class="id">L10</span> Une icône différente pour chaque VI</h2>
-    <div class="meta"><span><b>Fichiers :</b> les 20 VIs</span><span><b>Durée :</b> 30 min</span><span><b>Source :</b> MySecondVI « dessiner un icône de votre cru »</span></div>
-    <p class="why"><b>Pourquoi :</b> aujourd'hui, 8 sous-VIs ont exactement la même icône, et 4 autres en partagent une autre. Le diagramme principal est illisible.</p>
+    <div class="meta"><span><b>Fichiers :</b> les 17 VIs</span><span><b>Durée :</b> 25 min</span><span><b>Source :</b> MySecondVI « dessiner un icône de votre cru »</span></div>
+    <p class="why"><b>Pourquoi :</b> aujourd'hui plusieurs sous-VIs ont exactement la même icône : le diagramme principal est illisible.</p>
     <ol class="steps">
-      <li>Ouvre le VI, face avant. Double-clique sur la <b>petite icône carrée en haut à droite</b> de la fenêtre. L'<b>Icon Editor</b> s'ouvre.</li>
-      <li>Clique sur l'onglet <span class="ui">Icon Text</span>.</li>
-      <li>Écris la <b>ligne 1</b> et la <b>ligne 2</b> du tableau.</li>
-      <li>Facultatif : avec l'outil seau (remplissage), mets une couleur de fond selon la famille.</li>
+      <li>Ouvre le VI, face avant. Double-clique sur la <b>petite icône carrée en haut à droite</b> : l'<b>Icon Editor</b> s'ouvre.</li>
+      <li>Onglet <span class="ui">Icon Text</span> : écris la <b>ligne 1</b> et la <b>ligne 2</b> du tableau.</li>
+      <li>Facultatif : outil seau, une couleur de fond par famille.</li>
       <li><span class="ui">OK</span>, enregistre, coche la ligne.</li>
     </ol>
   </div>
   <table>
-    <tr><th class="ck">✓</th><th>VI</th><th>Ligne 1</th><th>Ligne 2</th><th>Famille (même couleur)</th></tr>
+    <tr><th class="ck">✓</th><th>VI</th><th>Ligne 1</th><th>Ligne 2</th><th>Famille</th></tr>
     <tr><td class="ck">☐</td><td>BinairoSolver</td><td><code>BINAIRO</code></td><td><code>MAIN</code></td><td>principal</td></tr>
     <tr><td class="ck">☐</td><td>LireImage</td><td><code>LIRE</code></td><td><code>PNG</code></td><td>image</td></tr>
     <tr><td class="ck">☐</td><td>ComputeRowsCols</td><td><code>LIGNES</code></td><td><code>COLS</code></td><td>image</td></tr>
@@ -675,10 +688,7 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><td class="ck">☐</td><td>SupprimerResultat</td><td><code>SUPPR</code></td><td><code>FICHIER</code></td><td>fichiers</td></tr>
     <tr><td class="ck">☐</td><td>LireTexte</td><td><code>LIRE</code></td><td><code>TEXTE</code></td><td>fichiers</td></tr>
     <tr><td class="ck">☐</td><td>EcrireTexte</td><td><code>ECRIRE</code></td><td><code>TEXTE</code></td><td>fichiers</td></tr>
-    <tr><td class="ck">☐</td><td>TexteCheminValide</td><td><code>CHEMIN</code></td><td><code>VALIDE ?</code></td><td>fichiers</td></tr>
     <tr><td class="ck">☐</td><td>ErreurSi</td><td><code>ERREUR</code></td><td><code>SI</code></td><td>erreurs</td></tr>
-    <tr><td class="ck">☐</td><td>TestComputeRowsCols</td><td><code>TEST</code></td><td><code>R/C</code></td><td>tests</td></tr>
-    <tr><td class="ck">☐</td><td>TestGeometrie</td><td><code>TEST</code></td><td><code>GEOM</code></td><td>tests</td></tr>
   </table>
 
   <div class="task">
@@ -706,6 +716,32 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b>En rouvrant : 88 / 90 / 90, les deux options cochées, les deux chemins vides.</div>
     <div class="box att"><b>⚠️ JAMAIS DE CHEMIN PAR DÉFAUT</b>Un chemin enregistré par défaut est un chemin absolu : pénalité assurée (addendum, slide 7).</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">L14</span> Un solve.m simple (obligatoire)</h2>
+    <div class="meta"><span><b>Fichier :</b> GenererScript.vi</span><span><b>Durée :</b> 15 min</span></div>
+    <p class="why"><b>Pourquoi :</b> <code>solve.m</code> ne doit contenir que l'utile, et il n'y a plus que deux fichiers .m (<code>SolveBinairo.m</code>, <code>DisplayBinairo.m</code>). Sans cette fiche, « Open pdf » appelle une fonction qui n'existe plus.</p>
+    <ol class="steps">
+      <li>Ouvre <b>GenererScript.vi</b>, diagramme. Trouve la grande constante rose reliée à <b>format string</b> du <b>Format Into String</b>.</li>
+      <li>Remplace tout son contenu par le texte ci-dessous (vrais retours à la ligne) :</li>
+    </ol>
+    <pre>%% Projet Binairo 2026 - ME-213
+%% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
+B = [
+%s];
+fichierSource = '%s';
+[S, ok] = SolveBinairo(B);
+DisplayBinairo(B, S, fichierSource, ok);
+%s</pre>
+    <ol class="steps" start="3" style="counter-reset: s 2">
+      <li>Le Format Into String a 4 entrées en bas ; la <b>3e</b> vient du <b>Select</b> de <code>resoudre</code>. Clic droit sur cette 3e entrée → <span class="ui">Remove Parameter</span>.</li>
+      <li>Sélectionne ce Select et ses deux constantes → <kbd>Suppr</kbd>. <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>.</li>
+      <li>Select de <code>afficherPDF</code> : constante True = <span class="copy" style="display:inline-block">uiopen([fichierSource(1:end-4) '.pdf'], 1);</span> ; constante False = vide.</li>
+      <li>Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box voir"><b>✅ TEST</b>Lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>, puis ouvre <code>solve.m</code> avec le Bloc-notes : les lignes ci-dessus avec la matrice, et <code>uiopen(…)</code> à la fin. Le PDF est créé et s'ouvre.</div>
+    <div class="box stop"><b>🛑 SI L'ORDRE DES ENTRÉES N'EST PAS CLAIR</b><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>H</kbd> puis survole chaque fil qui entre dans le Format Into String : la 3e entrée est celle qui vient du Select de <code>resoudre</code>.</div>
   </div>
 
   <div class="task">
@@ -737,7 +773,7 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <h2><span class="id">L13</span> Convertir pour LabVIEW 2025 — <span style="color:#c62828">TOUT À LA FIN</span></h2>
     <div class="meta"><span><b>Seulement si</b> la fiche A3 dit « LabVIEW 2025 »</span><span><b>Où :</b> Mac</span><span><b>Durée :</b> 10 min</span></div>
     <ol class="steps">
-      <li>Vérifie que les fiches L1 à L12 et L15 sont toutes cochées.</li>
+      <li>Vérifie que les fiches L1 à L12, L14 et L15 sont toutes cochées.</li>
       <li>Ouvre <code>Binairo.lvproj</code>.</li>
       <li>Dans la fenêtre du <b>projet</b> : menu <span class="ui">File › Save for Previous Version…</span>.</li>
       <li>Choisis la version notée à la fiche A2 (par ex. <b>2025 Q3</b>) → <span class="ui">Save</span>.</li>
@@ -760,11 +796,11 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
       <li>Clique dans la barre d'adresse, tape <code>cmd</code>, <kbd>Entrée</kbd>.</li>
       <li>Tape <span class="copy" style="display:inline-block">assembler_rendu.bat</span> puis <kbd>Entrée</kbd>. <b>Si fiche L13</b> : tape plutôt <code>assembler_rendu.bat "</code><i>chemin du dossier converti</i><code>"</code> (par ex. <code>"C:\Users\…\Binairo_LV2025"</code>).</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>Dossier cree</code>, puis <code>VIs : 20</code>, <code>.ctl : 4</code>, <code>.m : 4</code>, <code>dossier OCR : 7 fichiers</code>. À la racine du projet :
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>Dossier cree</code>, puis <code>VIs : 17</code>, <code>.ctl : 4</code>, <code>.m : 2</code>, <code>dossier OCR : 7 fichiers</code>. À la racine du projet :
 <pre style="margin:4px 0 0">Pedelaborde_MugnierDeAlmeida_Pical\
-   BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj
+   BinairoSolver.vi   + 16 autres .vi   + 4 .ctl   + Binairo.lvproj
    OCR.exe
-   SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m
+   SolveBinairo.m   DisplayBinairo.m
    OCR\         (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)
    Resultats\   (vide : rempli pendant la partie F)</pre></div>
     <div class="box stop"><b>🛑 SI LE SCRIPT ÉCRIT « ERREUR »</b><code>OCR.exe introuvable</code> → fais la fiche C8. <code>BinairoSolver.vi introuvable</code> → vérifie le chemin du dossier converti. <code>le dossier existe deja</code> → renomme l'ancien dossier.<br>Si le script ne se lance pas du tout : crée le dossier à la main, comme dans le cadre vert.</div>
@@ -805,20 +841,20 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><td class="ck">☐</td><td>T3</td><td><code>Binairo_8x8.png</code></td><td><b>Matrice B</b>. PDF résolu, même solution que <code>Binairo_8x8.pdf</code> de Moodle.</td></tr>
     <tr><td class="ck">☐</td><td>T4</td><td><code>Binairo_8x8b.png</code> (nouvelle image du 25.11)</td><td>Matrice B. PDF résolu.</td></tr>
     <tr><td class="ck">☐</td><td>T5</td><td><code>Binairo_4x4_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>PDF avec quatre <code>0</code> et <b>== Error ==</b>. error out <b>vide</b> (c'est un bon résultat).</td></tr>
-    <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>error out = <b>-6105</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
+    <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>error out = <b>-8002</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
     <tr><td class="ck">☐</td><td>T7</td><td><code>BadBinairo.png</code> (fichier Word renommé)</td><td>Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas. <b>Note le code</b> : il va dans la documentation.</td></tr>
-    <tr><td class="ck">☐</td><td>T8</td><td>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance T1</td><td>error out = <b>-7011</b>. <b>Puis remets le nom <code>OCR.exe</code>.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T9</td><td>Champ « Executable MATLAB » = un <code>matlab.exe</code> qui n'existe pas</td><td>error out = <b>-7008</b> ou <b>-7009</b>, message clair. <b>Puis vide le champ.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T10</td><td>Renomme <code>DisplayBinairo.m</code> en <code>DisplayBinairo_.m</code>, lance T1</td><td>error out = <b>-7008</b>, le message de MATLAB est dans Diagnostic. <b>Puis remets le nom.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T11</td><td>Seuil vide = <b>0</b>, lance T1</td><td>error out = <b>-7004</b>. OCR ne se lance pas. <b>Puis remets 88.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T8</td><td>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance T1</td><td>error out = <b>-8004</b>. <b>Puis remets le nom <code>OCR.exe</code>.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T9</td><td>Champ « Executable MATLAB » = un <code>matlab.exe</code> qui n'existe pas</td><td>une erreur dans error out (System Exec ou <b>-8007</b>), MATLAB ne se lance pas. <b>Puis vide le champ.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T10</td><td>Renomme <code>DisplayBinairo.m</code> en <code>DisplayBinairo_.m</code>, lance T1</td><td>error out = <b>-8007</b>, le message de MATLAB est dans Diagnostic. <b>Puis remets le nom.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T11</td><td>Seuil vide = <b>0</b>, lance T1</td><td>error out = <b>-8005</b> (ligne 0, colonne 0) ; Diagnostic contient <code>OCR : les seuils doivent etre…</code>. <b>Puis remets 88.</b></td></tr>
     <tr><td class="ck">☐</td><td>T12</td><td>Options : ☑☐, puis ☐☑, puis ☐☐</td><td>☑☐ : PDF résolu, pas ouvert. ☐☑ et ☐☐ : MATLAB <b>ne se lance pas</b> (fiche L15), ni <code>solve.m</code> ni PDF, matrice A affichée, error out vide.</td></tr>
     <tr><td class="ck">☐</td><td>T13</td><td>Copie tout le dossier dans un chemin <b>avec un espace</b> (ex. <code>Test Binairo</code>), refais T1</td><td>Pareil que T1.</td></tr>
     <tr><td class="ck">☐</td><td>T14</td><td>Refais T1 avec le PDF <b>encore ouvert</b></td><td>Ça marche, <b>ou</b> une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ».</td></tr>
     <tr><td class="ck">☐</td><td>T15</td><td>Ferme LabVIEW, rouvre BinairoSolver.vi</td><td>Valeurs de la fiche L12, aucune flèche cassée.</td></tr>
-    <tr><td class="ck">☐</td><td>T16</td><td>Seuils <b>1 / 1 / 1</b> (vide, zero, un), <code>Binairo_6x6.png</code> — <b>vérifie la fiche L5</b></td><td>LabVIEW <b>ne s'arrête pas</b> : pas d'erreur -7006, des lignes <code>OCR avertissement</code> dans Diagnostic, MATLAB lancé, PDF avec <b>== Error ==</b> (toutes les cases sont lues comme des chiffres). <b>Puis remets 88 / 90 / 90.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T17</td><td>Seuils <b>99 / 99 / 99</b>, <code>Binairo_6x6.png</code></td><td>error out = <b>-7006</b> à la <b>ligne 0, colonne 1</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas. <b>Puis remets 88 / 90 / 90.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T18</td><td>Crée un <b>dossier</b> nommé <code>solve.m</code> dans le dossier du VI, lance T1</td><td>error out = <b>-7002</b> (le script ne peut pas être créé), MATLAB ne se lance pas. <b>Puis supprime ce dossier.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T19</td><td><code>Binairo_6x6_smiley.png</code> (3.12, un 0 remplacé par un smiley)</td><td>error out = <b>-7006</b> à la <b>ligne 1, colonne 2</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas.</td></tr>
+    <tr><td class="ck">☐</td><td>T16</td><td>Seuils <b>1 / 1 / 1</b> (vide, zero, un), <code>Binairo_6x6.png</code> — <b>vérifie la fiche L5</b></td><td>LabVIEW <b>ne s'arrête pas</b> : pas d'erreur -8005, des lignes <code>OCR avertissement</code> dans Diagnostic, MATLAB lancé, PDF avec <b>== Error ==</b> (toutes les cases sont lues comme des chiffres). <b>Puis remets 88 / 90 / 90.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T17</td><td>Seuils <b>99 / 99 / 99</b>, <code>Binairo_6x6.png</code></td><td>error out = <b>-8005</b> à la <b>ligne 0, colonne 1</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas. <b>Puis remets 88 / 90 / 90.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T18</td><td>Crée un <b>dossier</b> nommé <code>solve.m</code> dans le dossier du VI, lance T1</td><td>error out = <b>-8006</b> (le script ne peut pas être créé), MATLAB ne se lance pas. <b>Puis supprime ce dossier.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T19</td><td><code>Binairo_6x6_smiley.png</code> (3.12, un 0 remplacé par un smiley)</td><td>error out = <b>-8005</b> à la <b>ligne 1, colonne 2</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas.</td></tr>
   </table>
 
   <div class="avoid">
@@ -855,8 +891,8 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td><b>Un message affiche « Ã© » ou « Ã¨ »</b></td><td>Il contient un accent tapé sur Mac. Retape-le sans accent.</td></tr>
     <tr><td><b>Visual Studio : « Retarget Projects » ou erreur MSB8020</b></td><td>Clique OK (ou <span class="ui">Project › Retarget solution</span>), puis <span class="ui">Build › Build Solution</span>.</td></tr>
     <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
-    <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 4 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
-    <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
+    <tr><td><b>error out = -8007 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 2 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
+    <tr><td><b>error out = -8005 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
     <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
     <tr><td><b>Le PDF ne s'ouvre pas tout seul</b></td><td>Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : <code>cmd /c start "" "&lt;chemin du pdf&gt;"</code>.</td></tr>
   </table>
@@ -869,11 +905,12 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
   <p>Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle lance <code>python3 temp/outils/verifier_vis.py labview</code> (avec <code>--version 25</code> si fiche L13) : le script lit les VIs sans LabVIEW et dit ce qui manque. L5, L12 et L15 se voient seulement en testant (T16, T15, T12).</p>
   <table style="font-size:9.6pt">
     <tr><td class="ck">☐</td><td>version d'enregistrement (L13)</td><td class="ck">☐</td><td>condition d'erreur de LireCase (L5, test T16)</td></tr>
-    <tr><td class="ck">☐</td><td>« Lanceur fourni » supprimé (L1)</td><td class="ck">☐</td><td>les 22 codes et messages (L6)</td></tr>
-    <tr><td class="ck">☐</td><td>seuils <code>vide</code>, <code>zero</code>, <code>un</code> (L2)</td><td class="ck">☐</td><td>une description dans les 20 VIs (L8)</td></tr>
-    <tr><td class="ck">☐</td><td>aucun texte accentué (L3)</td><td class="ck">☐</td><td>des icônes toutes différentes (L10)</td></tr>
-    <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -7011 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12, test T15)</td></tr>
+    <tr><td class="ck">☐</td><td>« Lanceur fourni » supprimé (L1)</td><td class="ck">☐</td><td>8 erreurs -8001 à -8008, 14 contrôles enlevés (L6)</td></tr>
+    <tr><td class="ck">☐</td><td>seuils <code>vide</code>, <code>zero</code>, <code>un</code> (L2)</td><td class="ck">☐</td><td>une description dans les 17 VIs (L8)</td></tr>
+    <tr><td class="ck">☐</td><td>VIs de test retirés (L3), aucun accent</td><td class="ck">☐</td><td>des icônes toutes différentes (L10)</td></tr>
+    <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -8004 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12, test T15)</td></tr>
     <tr><td class="ck">☐</td><td>étiquettes (L7) et commentaires (L9)</td><td class="ck">☐</td><td>MATLAB pas lancé si décoché (L15, test T12)</td></tr>
+    <tr><td class="ck">☐</td><td><code>solve.m</code> simple (L14)</td><td class="ck">☐</td><td><code>TexteCheminValide.vi</code> retiré (L6)</td></tr>
   </table>
 </section>
 
