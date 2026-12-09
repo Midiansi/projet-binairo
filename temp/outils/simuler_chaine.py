@@ -4,13 +4,13 @@ Simule hors LabVIEW la chaine image -> cases -> OCR -> matrice, pour prevoir
 ce que BinairoSolver.vi doit afficher avant de passer sur la VM.
 
 Modele (le meme que les VIs) :
-  - LireImage       : pixel noir si 0.299 R + 0.587 G + 0.114 B < 128
+  - LireImage       : pixel noir si 0.299 R + 0.587 G + 0.114 B < 128 (erreur -8001 si taille invalide)
                       (seuil mesure sur Cell0/1/Empty.bin du professeur)
   - ComputeRowsCols : ligne et colonne d'analyse a bord + 10 pixels,
-                      traits = suites de pixels noirs, cases = traits - 1
+                      traits = suites de pixels noirs, cases = traits - 1 (-8002)
   - ComputeCellRect : case juste a l'interieur des traits
   - EcrireCellule   : Cell.bin = hauteur, largeur (U32 little-endian) + pixels
-  - OCR             : le vrai programme C, seuils 88 / 90 / 90
+  - OCR             : le vrai programme C, seuils 88 / 90 / 90 (-8005 si erreur)
 
 Utilisation :
   python3 simuler_chaine.py <dossier des PNG> <executable OCR> <dossier de travail> [image.png ...]
@@ -45,30 +45,27 @@ def simuler(png, ocr, travail):
     H, W = noir.shape
     res = {"taille": (W, H)}
     if not (32 <= W <= 4096 and 32 <= H <= 4096):
-        res["statut"] = "-6102 image hors 32..4096"
+        res["statut"] = "-8001 image PNG de taille invalide"
         return res
     lignes = np.flatnonzero(noir.any(axis=1))
     cols = np.flatnonzero(noir.any(axis=0))
     if len(lignes) == 0:
-        res["statut"] = "-6104 aucun pixel noir"
+        res["statut"] = "-8002 pas un Binairo (aucun trait)"
         return res
     y, x = lignes[0] + 10, cols[0] + 10
     if y >= H or x >= W:
-        res["statut"] = "-6103 lignes d'analyse hors de l'image"
+        res["statut"] = "-8002 pas un Binairo (aucun trait)"
         return res
     dX, fX = suites_noires(noir[y, :])
     dY, fY = suites_noires(noir[:, x])
     ncol, nlig = len(dX) - 1, len(dY) - 1
     res.update(lignes=nlig, colonnes=ncol, traitsX=list(zip(dX, fX)), traitsY=list(zip(dY, fY)))
     if nlig != ncol or ncol < 2 or ncol % 2:
-        res["statut"] = "-6105 pas un Binairo (%d lignes, %d colonnes)" % (nlig, ncol)
+        res["statut"] = "-8002 pas un Binairo (%d lignes, %d colonnes)" % (nlig, ncol)
         return res
     largeurs = [dX[c + 1] - fX[c] for c in range(ncol)]
     hauteurs = [dY[l + 1] - fY[l] for l in range(nlig)]
     res["cases_px"] = tuple(int(v) for v in (min(largeurs), max(largeurs), min(hauteurs), max(hauteurs)))
-    if min(largeurs + hauteurs) < 50 or max(largeurs + hauteurs) > 1000:
-        res["statut"] = "-6106 case hors 50..1000 pixels"
-        return res
     M, messages, pct = [], [], []
     cellbin = os.path.join(travail, "Cell.bin")
     cellval = os.path.join(travail, "CellValue.txt")
@@ -86,7 +83,7 @@ def simuler(png, ocr, travail):
             if p.stderr.strip():
                 messages.append("ligne %d, colonne %d : %s" % (l, c, p.stderr.strip()))
             if p.returncode != 0:
-                res.update(statut="-7006 OCR code %d a la ligne %d, colonne %d" % (p.returncode, l, c),
+                res.update(statut="-8005 OCR code %d a la ligne %d, colonne %d" % (p.returncode, l, c),
                            matrice=M + [ligne], messages=messages)
                 return res
             texte = open(os.path.join(travail, "CellValue.txt")).read()

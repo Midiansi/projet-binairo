@@ -7,3 +7,4 @@ build/
 *.idb
 *.vcxproj.user
 x64/
+__pycache__/

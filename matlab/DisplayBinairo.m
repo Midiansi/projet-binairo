@@ -43,7 +43,7 @@ if ~feasable
     text(n/2, n/2, '== Error ==', 'Color', 'r', 'FontWeight', 'bold', 'FontSize', 40, 'HorizontalAlignment', 'center');
 end
 
-print(CheminPdfBinairo(file), '-dpdf');
+print([file(1:end-4) '.pdf'], '-dpdf');    % Binairo_XXX.png -> Binairo_XXX.pdf
 close
 end
 

@@ -24,6 +24,7 @@
 %   v. 8.9.2026/ca   en-tete fourni
 %   v. 14.9.2026     premiere version
 %   v. 29.11.2026    version simplifiee
+%   v. 9.12.2026     grille de depart verifiee avec CheckGridOk
 %
 
 %% ------------------------------------------------------------------------------------------------------
@@ -34,7 +35,7 @@ valid = false;
 n = size(grid, 1);
 
 % Une grille de depart qui ne respecte pas les regles n'a pas de solution
-if ~GrilleBinairoValide(grid)
+if ~CheckGridOk(grid, n)
     return
 end
 
@@ -124,6 +125,16 @@ for k = 1:n
     if k ~= c && isequal(grid(:, k), grid(:, c))
         ok = false;
     end
+end
+end
+
+%% ------------------------------------------------------------------------------------------------------
+function ok = CheckGridOk(grid, n)
+% Toutes les lignes et colonnes de la grille doivent etre valides et uniques.
+ok = true;
+for k = 1:n
+    ok = ok && CheckVectorOk(grid(k, :), n) && CheckVectorOk(grid(:, k), n) && ...
+         CheckVectorUniqueOk(grid, k, k, n);
 end
 end
 

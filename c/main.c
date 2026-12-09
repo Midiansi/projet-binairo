@@ -9,8 +9,8 @@
  *
  * Resultat : CellValue.txt, dans le dossier courant, contient une ligne
  *   d:'<symbole>', <pourcentage>%      (symbole 0, 1, ou -1 pour une case vide)
- * Erreur : message sur stderr, code de retour non nul (voir reconnaissance.h)
- *   et CellValue.txt vide, pour ne jamais relire un ancien resultat.
+ * Erreur : message sur stderr, code de retour non nul (voir reconnaissance.h),
+ *   CellValue.txt n'est pas ecrit.
  * Avertissement (pixels en trop, 0 et 1 reconnus) : message sur stderr,
  *   le resultat est ecrit et le code de retour vaut 0.
  *
@@ -21,6 +21,7 @@
  *   14.09.2026  version initiale
  *   24.09.2026  chemin entre apostrophes
  *   29.11.2026  version simplifiee
+ *   09.12.2026  seuils lus avec atoi seulement
  */
 #define _CRT_SECURE_NO_WARNINGS   /* Visual Studio : autoriser fopen */
 
@@ -47,27 +48,6 @@ char *EnleverApostrophes(char *texte)
     return texte;
 }
 
-/*
- * SeuilValide
- * Retourne 1 si le texte est un entier de 1 a 99 ecrit uniquement avec des
- * chiffres, sinon 0. Refuse par exemple "88.5", "-5", "90abc" ou "100".
- */
-int SeuilValide(const char *texte)
-{
-    int i;
-    int longueur = (int)strlen(texte);
-
-    if (longueur < 1 || longueur > 2) {
-        return 0;               /* de 1 a 99 : un ou deux chiffres */
-    }
-    for (i = 0; i < longueur; i++) {
-        if (texte[i] < '0' || texte[i] > '9') {
-            return 0;
-        }
-    }
-    return atoi(texte) >= 1;    /* refuse "0" et "00" */
-}
-
 int main(int argc, char *argv[])
 {
     unsigned char *cell = NULL;
@@ -84,14 +64,15 @@ int main(int argc, char *argv[])
         err = kErr_Arguments;
         goto fin;
     }
-    if (!SeuilValide(argv[2]) || !SeuilValide(argv[3]) || !SeuilValide(argv[4])) {
+    seuilVide = atoi(argv[2]);
+    seuilZero = atoi(argv[3]);
+    seuilUn = atoi(argv[4]);
+    if (seuilVide < 1 || seuilVide > 99 || seuilZero < 1 || seuilZero > 99 ||
+        seuilUn < 1 || seuilUn > 99) {
         fprintf(stderr, "OCR : les seuils doivent etre des entiers de 1 a 99\n");
         err = kErr_Arguments;
         goto fin;
     }
-    seuilVide = atoi(argv[2]);
-    seuilZero = atoi(argv[3]);
-    seuilUn = atoi(argv[4]);
 
     /* 2. Lecture de la case */
     err = LireCellule(EnleverApostrophes(argv[1]), &cell, &largeur, &hauteur);
@@ -119,19 +100,9 @@ int main(int argc, char *argv[])
         goto fin;
     }
     fprintf(sortie, "d:'%d', %f%%\n", symbole, pourcentage);
-    if (fclose(sortie) != 0) {
-        perror("OCR : ecriture de CellValue.txt");
-        err = kErr_Ecriture;
-    }
+    fclose(sortie);
 
 fin:
     free(cell);
-    if (err != kErr_NoErr) {
-        /* Vider CellValue.txt : un ancien resultat ne doit pas etre relu */
-        sortie = fopen("CellValue.txt", "w");
-        if (sortie != NULL) {
-            fclose(sortie);
-        }
-    }
     return err;
 }

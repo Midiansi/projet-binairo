@@ -17,6 +17,7 @@
  *   15.09.2026  version initiale
  *   30.10.2026  hauteur lue avant la largeur, chiffres testes avant la case vide
  *   29.11.2026  version simplifiee, avertissements non bloquants
+ *   09.12.2026  test des valeurs de pixels enleve
  */
 #define _CRT_SECURE_NO_WARNINGS   /* Visual Studio : autoriser fopen */
 
@@ -97,7 +98,6 @@ int LireCellule(const char *chemin, unsigned char **cell, int *largeur, int *hau
     FILE *fichier;
     unsigned int h = 0, w = 0;
     size_t nombrePixels;
-    size_t i;
     int err = kErr_NoErr;
 
     *cell = NULL;
@@ -132,13 +132,6 @@ int LireCellule(const char *chemin, unsigned char **cell, int *largeur, int *hau
         fprintf(stderr, "OCR : pas assez de pixels dans Cell.bin\n");
         err = kErr_Format;
         goto fin;
-    }
-    for (i = 0; i < nombrePixels; i++) {
-        if ((*cell)[i] > 1) {
-            fprintf(stderr, "OCR : pixel different de 0 et 1 dans Cell.bin\n");
-            err = kErr_Format;
-            goto fin;
-        }
     }
     if (fgetc(fichier) != EOF) {
         fprintf(stderr, "OCR avertissement : trop de pixels dans Cell.bin, pixels en trop ignores\n");
