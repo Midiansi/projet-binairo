@@ -1,7 +1,7 @@
 # Binairo 2026
 
 Ce qu'il reste à faire sur le code — recette pas à pas\
-Version du 29 novembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Raphaël Pical
+Version du 29 novembre 2026, mise à jour le 9 décembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Raphaël Pical
 
 **💡 COMMENT UTILISER CE DOCUMENT**
 
@@ -28,13 +28,13 @@ Qui fait quoi, où, dans quel ordre
 
 **A. Préparer** — récupérer les fichiers, noter les versions de la VM (15 min)
 
-**B. C** — personne C — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)
+**B. C** — personne C — compiler OCR.exe (projet fourni) + tests, sur la VM (20 min)
 
 **C. MATLAB** — personne MATLAB — lancer les tests, sur la VM (15 min)
 
-**D. LabVIEW** — personne LabVIEW — 14 corrections dans les VIs (3 à 4 h)
+**D. LabVIEW** — personne LabVIEW — 15 corrections dans les VIs (3 à 4 h)
 
-**E. Assembler** le dossier, puis **F. Tests finaux** sur la VM (1 h)
+**E. Assembler** le dossier (script), puis **F. Tests finaux** sur la VM (1 h)
 
 | Partie | Qui | Où | Fiches |
 |----|----|----|----|
@@ -42,12 +42,17 @@ Qui fait quoi, où, dans quel ordre
 | **A. Préparer** | tout le monde | VM + ordinateur perso | A1, A2, A3 |
 | **B. C** | personne C | VM Windows | C8, C9 |
 | **C. MATLAB** | personne MATLAB | VM Windows | M5, M6 |
-| **D. LabVIEW** | personne LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L14 |
-| **E. Assembler** | tout le monde | VM | E1 |
-| **F. Tests finaux** | tout le monde | VM | T1 à T18 |
+| **D. LabVIEW** | personne LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L15 |
+| **E. Assembler** | tout le monde | VM | E1, E2 |
+| **F. Tests finaux** | tout le monde | VM | T1 à T20 |
 
-**✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB**\
-Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.
+**🆕 CE QUI A CHANGÉ LE 9 DÉCEMBRE**
+
+- **C8** : le projet Visual Studio est fourni (`c\OCR.sln`) : on l'ouvre et on compile.
+- **M6 + nouvelle fiche L15** : le professeur a tranché (Ed #70) : « Solve with Matlab » décoché = MATLAB **pas lancé**.
+- **E1** : le dossier de rendu est créé par le script `temp\outils\assembler_rendu.bat`. **E2** : remise du zip.
+- **Tests** : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveaux T19 (smiley, 3.12) et T20.
+- **Documentation** rédigée (`temp/docs/Documentation_projet.md`) ; **partie H** faite par un script.
 
 **⚠️ LES DEUX FICHES LES PLUS IMPORTANTES**
 
@@ -81,9 +86,10 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 - Seulement des fonctions du cours (`find`, `ind2sub`, `isnan`, `sum`, `any`, `isequal`, `meshgrid`, `text`, `print`…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.
 - Grille d'entrée contrôlée (carrée, de taille paire, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
 
-## 0.4 Documents
+## 0.4 Documents et outils
 
 - Brouillon de documentation mis à jour, et rédaction de cette recette (codes d'erreur, descriptions de VIs, commentaires, icônes, tests finaux).
+- **9.12** : projet Visual Studio prêt (`c/OCR.sln`) ; documentation rédigée ; scripts `temp/outils` (partie H, fiche E1) ; les 3 nouvelles images de Moodle simulées (voir T5, T6, T19) ; Ed #70 → fiche **L15**.
 
 # Mots et touches à connaître
 
@@ -169,44 +175,35 @@ Nos VIs sont enregistrés avec **LabVIEW 2026**. Une version plus ancienne de La
 
 # B. Le programme C
 
-Personne C · sur la VM Windows · 30 minutes
+Personne C · sur la VM Windows · 20 minutes
 
-## C8 Fabriquer OCR.exe avec Visual Studio
+## C8 Compiler OCR.exe avec Visual Studio
 
-**Où :** VM Windows · **Durée :** 20 min · **Fichiers :** dossier `c`
+**Où :** VM Windows · **Durée :** 10 min · **Fichiers :** dossier `c`
 
-**Pourquoi :** le professeur veut l'exécutable Windows **et** les fichiers du projet Visual Studio.
+**Pourquoi :** le professeur veut l'exécutable Windows **et** les fichiers du projet Visual Studio. Le projet est déjà prêt dans le dossier `c`, avec tous les réglages (Release x64, Warning Level 4, Compile as C, Console).
 
-1.  Crée un dossier `OCR` (par exemple dans Documents).
-2.  Copie dedans les **4 fichiers** du dossier `c` : `main.c`, `reconnaissance.c`, `reconnaissance.h`, `FontRasterized_0_1.h`.
-3.  Ouvre Visual Studio → **Create a new project**.
-4.  Choisis **Empty Project** (celui avec le logo C++) → **Next**.
-5.  Project name : `OCR`. Location : le dossier **qui contient** ton dossier `OCR`. Coche **Place solution and project in the same directory** → **Create**.
-6.  À droite, dans **Solution Explorer** : clic droit sur **Source Files** → **Add › Existing Item…** → choisis `main.c` et `reconnaissance.c` → **Add**.
-7.  Clic droit sur **Header Files** → **Add › Existing Item…** → choisis les **2 fichiers** `.h` → **Add**.
-8.  En haut, dans les deux listes déroulantes : choisis **Release** et **x64**.
-9.  Menu **Project › Properties**. En haut de la fenêtre : Configuration = **Release**, Platform = **x64**.
-10. **C/C++ › General › Warning Level** = **Level4 (/W4)**.
-11. **C/C++ › Advanced › Compile As** = **Compile as C Code (/TC)**.
-12. **Linker › System › SubSystem** = **Console** → **OK**.
-13. Menu **Build › Build Solution**.
+1.  Copie tout le dossier `c` du projet sur la VM (par exemple dans Documents).
+2.  Double-clique sur `c\OCR.sln` : Visual Studio s'ouvre avec le projet **OCR**.
+3.  En haut, les deux listes déroulantes affichent **Release** et **x64** (ce sont les seules).
+4.  Menu **Build › Build Solution**.
 
 **✅ TU DOIS VOIR**\
-En bas, dans la fenêtre Output : `1 succeeded, 0 failed` et **aucun warning**. Le fichier `OCR.exe` est dans `OCR\x64\Release\`.
+En bas, dans la fenêtre Output : `1 succeeded, 0 failed` et **aucun warning**. Le fichier `OCR.exe` est dans `c\x64\Release\`.
 
-**🛑 SI UN WARNING OU UNE ERREUR APPARAÎT**\
-Note la ligne exacte (fichier et numéro de ligne) avant de corriger quoi que ce soit.
+**🛑 SI VISUAL STUDIO PROPOSE « RETARGET PROJECTS » OU AFFICHE MSB8020**\
+Clique **OK** (ou menu **Project › Retarget solution** → **OK**), puis refais **Build › Build Solution**.\
+**Un warning ou une erreur :** note la ligne exacte (fichier et numéro de ligne) et envoie-la à la personne C / MATLAB.
 
-14. Petit test : copie `OCR.exe` et le fichier Moodle `Cell0.bin` dans un même dossier.
-15. Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape `cmd`, Entrée.
-16. Tape `OCR.exe Cell0.bin 88 90 90` puis Entrée, puis `type CellValue.txt` puis Entrée.
+5.  Petit test : copie `OCR.exe` et le fichier Moodle `Cell0.bin` dans un même dossier.
+6.  Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape `cmd`, Entrée.
+7.  Tape `OCR.exe Cell0.bin 88 90 90` puis Entrée, puis `type CellValue.txt` puis Entrée.
 
 **✅ TU DOIS VOIR**\
 `d:'0', 97.167969%`
 
-**⚠️ À GARDER POUR LE RENDU**\
-`OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters`, les 4 fichiers C et `OCR.exe`.\
-**Ne pas** garder les dossiers `x64` et `.vs`.
+**💡 POUR LE RENDU**\
+Le script de la fiche E1 prend lui-même `OCR.exe`, les 3 fichiers du projet et les 4 fichiers C. Laisse `OCR.exe` dans `c\x64\Release\`.
 
 ## C9 Tester OCR.exe avec les fichiers Moodle
 
@@ -260,16 +257,14 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)
 
 5.  Supprime les deux PDF de test.
 
-Décider : « Solve with Matlab » décoché
+## M6 « Solve with Matlab » décoché : décidé par le professeur
 
-**Qui :** toute l'équipe · **Durée :** 2 min
+**Qui :** rien à faire ici · **Source :** forum Ed #70 (3.12)
 
-Aujourd'hui, si on décoche « Solve with Matlab », MATLAB est quand même lancé et fabrique un PDF de la grille **non résolue** (seulement les chiffres de départ).
+Le professeur a répondu : selon le choix de l'utilisateur, MATLAB est appelé **ou non**. Décoché → MATLAB n'est **pas lancé** : ni `solve.m` ni PDF, seule la matrice reconnue s'affiche.
 
-**💡 RECOMMANDATION**\
-Garder ce comportement (la donnée, slide 26, dit que le script dépend de cette option) et l'écrire tel quel dans la documentation.\
-\
-Décision de l'équipe : \_\_\_\_\_\_\_\_
+**💡 CE QUI CHANGE**\
+Aujourd'hui MATLAB est lancé même quand l'option est décochée. La correction est la nouvelle fiche **L15** (personne LabVIEW). La documentation décrit déjà le nouveau comportement.
 
 # D. LabVIEW
 
@@ -297,6 +292,7 @@ Si une flèche est cassée : voir la partie G (problèmes).
 | **L10** | Une icône différente pour chaque VI | 30 min | ☐ |
 | **L11** | Agrandir l'image de la face avant | 5 min | ☐ |
 | **L12** | Valeurs par défaut | 5 min | ☐ |
+| **L15** | **Nouveau** : MATLAB pas lancé si « Solve with Matlab » est décoché (**avant** L13) | 20 min | ☐ |
 | **L13** | **En dernier** : convertir pour LabVIEW 2025 (si fiche A3) | 10 min | ☐ |
 | **L14** | Facultatif : un `solve.m` plus propre | 15 min | ☐ |
 
@@ -633,11 +629,40 @@ En rouvrant : 88 / 90 / 90, les deux options cochées, les deux chemins vides.
 **⚠️ JAMAIS DE CHEMIN PAR DÉFAUT**\
 Un chemin enregistré par défaut est un chemin absolu : pénalité assurée (addendum, slide 7).
 
+## L15 MATLAB pas lancé si « Solve with Matlab » est décoché
+
+**Fichier :** BinairoSolver.vi · **Durée :** 20 min · **Source :** forum Ed #70 (3.12) · **Quand :** après L12, **avant** L13
+
+**Pourquoi :** le professeur veut que MATLAB ne soit pas appelé quand l'option est décochée. Aujourd'hui il est toujours appelé.
+
+1.  Ouvre **BinairoSolver.vi**, diagramme. Repère les trois icônes **GenererScript**, **LancerMatlab** et **VerifierPDF** : elles se suivent sur le fil d'erreur.
+2.  Si elles sont serrées contre d'autres icônes, déplace-les un peu pour faire de la place autour (les fils suivent).
+3.  Clic droit dans le blanc → loupe **Search** → tape `Case Structure` → double-clic sur le résultat.
+4.  Clique-glisse un rectangle qui entoure **les trois icônes, et rien d'autre**. LabVIEW les met dans le cas **True** du nouveau cadre.
+
+**✅ TU DOIS VOIR**\
+Un cadre autour des trois icônes, avec « True ▼ » en haut. Là où les fils traversent le bord du cadre, il y a des petits carrés (tunnels).
+
+5.  Pose un **Unbundle By Name** (loupe, tape `Unbundle By Name`) à gauche du cadre.
+6.  Relie le fil **Options** (le fil du cluster d'options qui entre dans GenererScript) à l'entrée de l'Unbundle By Name.
+7.  Clique sur le nom affiché par l'Unbundle By Name et choisis `resoudre`.
+8.  Relie sa sortie au petit sélecteur **?** sur le bord gauche du cadre.
+9.  Clique sur les flèches du sélecteur pour afficher le cas **False** (il est vide).
+10. Dans False : relie le tunnel d'**erreur** de gauche au tunnel d'erreur de droite.
+11. Chaque autre tunnel de droite resté **blanc** (creux) : clic droit dessus → **Use Default If Unwired**.
+12. Ctrl/⌘+B. Flèche Run entière ? Enregistre.
+
+**⚠️ NE PAS**\
+mettre les deux **SupprimerResultat** dans le cadre : l'ancien `solve.m` et l'ancien PDF doivent toujours être supprimés.
+
+**✅ TEST**\
+Décoche « Solve with Matlab », lance avec `Binairo_6x6.png` : la matrice reconnue s'affiche, error out vide, MATLAB ne se lance pas, aucun `solve.m` ni PDF dans le dossier. **Recoche ensuite l'option** (fiche L12).
+
 ## L13 Convertir pour LabVIEW 2025 — TOUT À LA FIN
 
 **Seulement si** la fiche A3 dit « LabVIEW 2025 » · **Où :** Mac · **Durée :** 10 min
 
-1.  Vérifie que les fiches L1 à L12 sont toutes cochées.
+1.  Vérifie que les fiches L1 à L12 et L15 sont toutes cochées.
 2.  Ouvre `Binairo.lvproj`.
 3.  Dans la fenêtre du **projet** : menu **File › Save for Previous Version…**.
 4.  Choisis la version notée à la fiche A2 (par ex. **2025 Q3**) → **Save**.
@@ -675,7 +700,7 @@ else\
 end
 
 3.  Trouve les deux **Select** qui sortent aujourd'hui `true` / `false`.
-4.  Select de **resoudre** : constante du haut (True) = `[S, ok] = SolveBinairo(B);` ; constante du bas (False) = `S = B;` puis Entrée puis `ok = GrilleBinairoValide(B);`
+4.  Select de **resoudre** : les deux constantes (True et False) = `[S, ok] = SolveBinairo(B);` (depuis L15, `solve.m` n'est écrit que si l'option est cochée).
 5.  Select de **afficherPDF** : True = `uiopen(CheminPdfBinairo(fichierSource), 1);` ; False = rien (texte vide).
 6.  Enregistre. Lance BinairoSolver.vi avec `Binairo_6x6.png`, puis ouvre `solve.m` avec le Bloc-notes.
 
@@ -686,26 +711,38 @@ Aucun `if true` ni `if false` dans `solve.m`, et le PDF est toujours créé.
 
 Tout le monde · sur la VM · 10 minutes
 
-## E1 Tout mettre dans UN seul dossier
+## E1 Créer le dossier de rendu avec le script
 
-**Pourquoi :** BinairoSolver.vi cherche OCR.exe et les fichiers `.m` **dans son propre dossier**. S'ils sont ailleurs, rien ne marche.
+**Pourquoi :** BinairoSolver.vi cherche OCR.exe et les fichiers `.m` **dans son propre dossier**. S'ils sont ailleurs, rien ne marche. Le script copie tout au bon endroit.
 
-1.  Crée un dossier `Pedelaborde_MugnierDeAlmeida_Pical`
-2.  Mets dedans **tous** les VIs (20), les 4 fichiers `.ctl` et `Binairo.lvproj` (version convertie si fiche L13).
-3.  Mets dedans `OCR.exe` (fiche C8).
-4.  Mets dedans les **4 fichiers** `.m` du dossier `matlab`.
-5.  Crée un sous-dossier `OCR` avec `OCR.sln`, `OCR.vcxproj`, `OCR.vcxproj.filters` et les 4 fichiers C.
+1.  Sur la VM, dans le projet dézippé, ouvre le dossier `temp\outils` dans l'Explorateur.
+2.  Clique dans la barre d'adresse, tape `cmd`, Entrée.
+3.  Tape `assembler_rendu.bat` puis Entrée. **Si fiche L13** : tape plutôt `assembler_rendu.bat "chemin du dossier converti"` (par ex. `"C:\Users\…\Binairo_LV2025"`).
 
 **✅ TU DOIS VOIR**\
+`Dossier cree`, puis `VIs : 20`, `.ctl : 4`, `.m : 4`, `dossier OCR : 7 fichiers`. À la racine du projet :
 
-Pedelaborde_MugnierDeAlmeida_Pical\\\
-   BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj\
-   OCR.exe\
-   SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m\
-   OCR\\  (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)
+    Pedelaborde_MugnierDeAlmeida_Pical\
+       BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj
+       OCR.exe
+       SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m
+       OCR\         (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)
+       Resultats\   (vide : rempli pendant la partie F)
+
+**🛑 SI LE SCRIPT ÉCRIT « ERREUR »**\
+`OCR.exe introuvable` → fais la fiche C8. `BinairoSolver.vi introuvable` → vérifie le chemin du dossier converti. `le dossier existe deja` → renomme l'ancien dossier.\
+Si le script ne se lance pas du tout : crée le dossier à la main, comme ci-dessus.
 
 **⚠️ NE PAS METTRE**\
 Les images PNG du cours, le dossier `temp`, les dossiers `.git`, `.vs`, `x64`.
+
+## E2 Remettre le projet — après la partie F
+
+1.  Exporte la documentation en PDF (`temp/docs/Documentation_projet.md`, cases « À COMPLÉTER » remplies) et mets `Documentation_projet.pdf` dans le dossier de rendu.
+2.  Vérifie que `Resultats` contient un sous-dossier par image testée (T1 à T7, T19).
+3.  Clic droit sur le dossier `Pedelaborde_MugnierDeAlmeida_Pical` → **Send to › Compressed (zipped) folder**.
+4.  Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).
+5.  Dépose le zip sur Moodle (seule la dernière soumission compte).
 
 # F. Tests finaux
 
@@ -724,20 +761,22 @@ Tout le monde · sur la VM, dans le dossier de la partie E · 1 heure
 | ☐ | T2 | `Binairo_6x6_rect.v2.png` | Taille grille = **6**. Matrice A. PDF résolu. |
 | ☐ | T3 | `Binairo_8x8.png` | **Matrice B**. PDF résolu, même solution que `Binairo_8x8.pdf` de Moodle. |
 | ☐ | T4 | `Binairo_8x8b.png` (nouvelle image du 25.11) | Matrice B. PDF résolu. |
-| ☐ | T5 | `Binairo_4x4_Bad.png` | PDF avec quatre `0` et **== Error ==**. error out **vide** (c'est un bon résultat). |
-| ☐ | T6 | `Binaro_5x6_Bad.png` | error out = **-6105**. MATLAB ne se lance pas. Pas de PDF. |
-| ☐ | T7 | `BadBinairo.png` (fichier Word renommé) | Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas. |
+| ☐ | T5 | `Binairo_4x4_Bad_cropped.png` (image recadrée du 1.12) | PDF avec quatre `0` et **== Error ==**. error out **vide** (c'est un bon résultat). |
+| ☐ | T6 | `Binaro_5x6_Bad_cropped.png` (image recadrée du 1.12) | error out = **-6105**. MATLAB ne se lance pas. Pas de PDF. |
+| ☐ | T7 | `BadBinairo.png` (fichier Word renommé) | Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas. **Note le code** : il va dans la documentation. |
 | ☐ | T8 | Renomme `OCR.exe` en `OCR_.exe`, lance T1 | error out = **-7011**. **Puis remets le nom `OCR.exe`.** |
 | ☐ | T9 | Champ « Executable MATLAB » = un `matlab.exe` qui n'existe pas | error out = **-7008** ou **-7009**, message clair. **Puis vide le champ.** |
 | ☐ | T10 | Renomme `DisplayBinairo.m` en `DisplayBinairo_.m`, lance T1 | error out = **-7008**, le message de MATLAB est dans Diagnostic. **Puis remets le nom.** |
 | ☐ | T11 | Seuil vide = **0**, lance T1 | error out = **-7004**. OCR ne se lance pas. **Puis remets 88.** |
-| ☐ | T12 | Options : ☑☐, puis ☐☑, puis ☐☐ | ☑☐ : PDF résolu, pas ouvert. ☐☑ : PDF non résolu, ouvert. ☐☐ : PDF non résolu, pas ouvert. |
+| ☐ | T12 | Options : ☑☐, puis ☐☑, puis ☐☐ | ☑☐ : PDF résolu, pas ouvert. ☐☑ et ☐☐ : MATLAB **ne se lance pas** (fiche L15), ni `solve.m` ni PDF, matrice A affichée, error out vide. |
 | ☐ | T13 | Copie tout le dossier dans un chemin **avec un espace** (ex. `Test Binairo`), refais T1 | Pareil que T1. |
 | ☐ | T14 | Refais T1 avec le PDF **encore ouvert** | Ça marche, **ou** une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ». |
 | ☐ | T15 | Ferme LabVIEW, rouvre BinairoSolver.vi | Valeurs de la fiche L12, aucune flèche cassée. |
 | ☐ | T16 | Seuils **1 / 1 / 1** (vide, zero, un), `Binairo_6x6.png` — **vérifie la fiche L5** | LabVIEW **ne s'arrête pas** : pas d'erreur -7006, des lignes `OCR avertissement` dans Diagnostic, MATLAB lancé, PDF avec **== Error ==** (toutes les cases sont lues comme des chiffres). **Puis remets 88 / 90 / 90.** |
 | ☐ | T17 | Seuils **99 / 99 / 99**, `Binairo_6x6.png` | error out = **-7006** à la **ligne 0, colonne 1** ; Diagnostic contient `OCR : ni 0, ni 1, ni case vide`. MATLAB ne se lance pas. **Puis remets 88 / 90 / 90.** |
 | ☐ | T18 | Crée un **dossier** nommé `solve.m` dans le dossier du VI, lance T1 | error out = **-7002** (le script ne peut pas être créé), MATLAB ne se lance pas. **Puis supprime ce dossier.** |
+| ☐ | T19 | `Binairo_6x6_smiley.png` (3.12, un 0 remplacé par un smiley) | error out = **-7006** à la **ligne 1, colonne 2** ; Diagnostic contient `OCR : ni 0, ni 1, ni case vide`. MATLAB ne se lance pas. |
+| ☐ | T20 | Facultatif : `Binairo_4x4_Bad.png` puis `Binaro_5x6_Bad.png` (anciennes images, grandes marges blanches) | Mêmes résultats que T5 et T6. |
 
 **Matrice A** (T1, T2) — ce que doit afficher « Matrice reconnue » :
 
@@ -760,7 +799,7 @@ NaN NaN 0 NaN NaN NaN NaN NaN;\
 NaN 0 NaN NaN NaN NaN 0 0;
 
 **⚠️ GARDER LES RÉSULTATS (demandé dans le zip)**\
-Après **chacun** des tests T1 à T5, et **avant** le suivant : copie `Cell.bin`, `CellValue.txt`, `solve.m` et le PDF dans un dossier `Resultats\<nom de l'image>\`.
+Après **chacun** des tests T1 à T7 et T19, et **avant** le suivant : copie ceux qui existent parmi `Cell.bin`, `CellValue.txt`, `solve.m` et le PDF dans `Resultats\<nom de l'image>\` (une image en erreur n'a ni `solve.m` ni PDF : c'est normal).
 
 # G. Si quelque chose ne marche pas
 
@@ -772,6 +811,7 @@ Les problèmes les plus probables et quoi faire
 | **Un nœud « Unbundle By Name » ou « Bundle By Name » est noir** | Un nom a changé. Clique sur chaque ligne du nœud et choisis le bon nom dans la liste. |
 | **LabVIEW demande « Where is … .vi ? »** | Un VI n'est pas dans le même dossier. Remets tous les VIs et `.ctl` dans le même dossier (partie E), puis rouvre. |
 | **Un message affiche « Ã© » ou « Ã¨ »** | Il contient un accent tapé sur Mac. Retape-le sans accent. |
+| **Visual Studio : « Retarget Projects » ou erreur MSB8020** | Clique OK (ou **Project › Retarget solution**), puis **Build › Build Solution**. |
 | **« Le fichier est d'une version plus récente »** | La VM a une version plus ancienne de LabVIEW : fais la fiche L13. |
 | **error out = -7008 (MATLAB)** | Lis l'indicateur **Diagnostic** : il contient le message de MATLAB. Vérifie que les 4 fichiers `.m` sont dans le dossier du VI et que `where matlab` trouve MATLAB (fiche A2). |
 | **error out = -7006 (OCR)** | Lis **Diagnostic** : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB. |
@@ -785,12 +825,13 @@ Fais une capture d'écran de la face avant **avec error out et Diagnostic visibl
 
 Vérification des VIs par la personne C / MATLAB
 
-Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :
+Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle lance `python3 temp/outils/verifier_vis.py labview` (avec `--version 25` si fiche L13) : le script lit les VIs sans LabVIEW et dit ce qui manque. L5, L12 et L15 se voient seulement en testant (T16, T15, T12).
 
 |  |  |  |  |
 |----|----|----|----|
-| ☐ | version d'enregistrement (L13) | ☐ | condition d'erreur de LireCase (L5) |
+| ☐ | version d'enregistrement (L13) | ☐ | condition d'erreur de LireCase (L5, test T16) |
 | ☐ | « Lanceur fourni » supprimé (L1) | ☐ | les 22 codes et messages (L6) |
 | ☐ | seuils `vide`, `zero`, `un` (L2) | ☐ | une description dans les 20 VIs (L8) |
 | ☐ | aucun texte accentué (L3) | ☐ | des icônes toutes différentes (L10) |
-| ☐ | vérification d'OCR.exe, code -7011 (L4) | ☐ | valeurs par défaut 88 / 90 / 90 (L12) |
+| ☐ | vérification d'OCR.exe, code -7011 (L4) | ☐ | valeurs par défaut 88 / 90 / 90 (L12, test T15) |
+| ☐ | étiquettes (L7) et commentaires (L9) | ☐ | MATLAB pas lancé si décoché (L15, test T12) |
