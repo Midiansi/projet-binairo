@@ -9,6 +9,7 @@
  *   15.09.2026  version initiale
  *   30.10.2026  hauteur lue avant la largeur, case vide notee -1
  *   29.11.2026  version simplifiee, avertissements non bloquants
+ *   09.12.2026  test des valeurs de pixels enleve
  */
 #ifndef RECONNAISSANCE_H
 #define RECONNAISSANCE_H
@@ -22,7 +23,7 @@
 /* Codes de retour du programme (0 = pas d'erreur) */
 #define kErr_NoErr        0
 #define kErr_Arguments    2   /* mauvais nombre d'arguments ou seuil hors de [1..99] */
-#define kErr_Format       3   /* en-tete incomplet, taille hors bornes, pixels manquants ou differents de 0 et 1 */
+#define kErr_Format       3   /* en-tete incomplet, taille hors bornes ou pixels manquants */
 #define kErr_Lecture      4   /* Cell.bin impossible a ouvrir, ou memoire insuffisante */
 #define kErr_AucunSymbole 5   /* ni 0, ni 1, ni case vide */
 #define kErr_Ecriture     6   /* CellValue.txt impossible a ecrire */

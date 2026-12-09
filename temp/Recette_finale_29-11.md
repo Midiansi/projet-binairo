@@ -44,15 +44,15 @@ Qui fait quoi, où, dans quel ordre
 | **C. MATLAB** | personne MATLAB | VM Windows | M5, M6 |
 | **D. LabVIEW** | personne LabVIEW | Mac (LabVIEW 2026), puis VM | L1 à L15 |
 | **E. Assembler** | tout le monde | VM | E1, E2 |
-| **F. Tests finaux** | tout le monde | VM | T1 à T20 |
+| **F. Tests finaux** | tout le monde | VM | T1 à T19 |
 
 **🆕 CE QUI A CHANGÉ LE 9 DÉCEMBRE**
 
 - **C8** : le projet Visual Studio est fourni (`c\OCR.sln`) : on l'ouvre et on compile.
 - **M6 + nouvelle fiche L15** : le professeur a tranché (Ed #70) : « Solve with Matlab » décoché = MATLAB **pas lancé**.
 - **E1** : le dossier de rendu est créé par le script `temp\outils\assembler_rendu.bat`. **E2** : remise du zip.
-- **Tests** : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveaux T19 (smiley, 3.12) et T20.
-- **Documentation** rédigée (`temp/docs/Documentation_projet.md`) ; **partie H** faite par un script.
+- **Tests** : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveau T19 (smiley, 3.12).
+- **Documentation** au format exact du modèle du prof (`temp/docs/Documentation_projet.docx`) ; **partie H** faite par un script ; **transcripts IA** obligatoires (E2).
 
 **⚠️ LES DEUX FICHES LES PLUS IMPORTANTES**
 
@@ -72,11 +72,11 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 ## 0.2 Programme C (dossier `c`) — personne C
 
-- Code réécrit simplement, avec ce qui a été vu au cours : `fread` de la hauteur et de la largeur, `malloc`, seuils vérifiés (chiffres seulement, de 1 à 99) puis convertis avec `atoi`, codes d'erreur `kErr_…`, `goto` uniquement pour la gestion des erreurs.
+- Code réécrit simplement, avec ce qui a été vu au cours : `fread` de la hauteur et de la largeur, `malloc`, seuils convertis avec `atoi` puis vérifiés (de 1 à 99), codes d'erreur `kErr_…`, `goto` uniquement pour la gestion des erreurs.
 - Fonctions de l'exercice OCR : `GetDigitBitmapBit`, `GetCellBit`, et `PrintDigit` / `PrintCell` pour le débogage (activées avec `AFFICHER_DEBUG`).
 - Les deux **warnings** de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message `OCR avertissement : …` sur stderr, code de retour 0.
 - Quand un fichier ne s'ouvre pas, `perror` donne la **cause exacte** (fichier absent, droits d'accès).
-- `CellValue.txt` est écrit dans le dossier courant et vidé après **toute** erreur : un ancien résultat n'est jamais relu.
+- `CellValue.txt` est écrit dans le dossier courant, seulement s'il n'y a pas d'erreur. Rien d'autre que ce que demandent la donnée et l'addendum (9.12).
 - 3 fichiers au lieu de 4 (`main.c`, `reconnaissance.c`, `reconnaissance.h`), en-têtes complets selon le cours.
 - Compilé sans aucun warning ; testé sur les 9 fichiers Moodle et sur les cas d'erreur de l'addendum.
 
@@ -84,7 +84,7 @@ C, MATLAB, tests et audit complet du projet · rien à refaire · reste pour ell
 
 - Code réécrit simplement : **4 fichiers** au lieu de 7 (`SolveBinairo.m`, `GrilleBinairoValide.m`, `DisplayBinairo.m`, `CheminPdfBinairo.m`), avec la structure de l'en-tête du professeur.
 - Seulement des fonctions du cours (`find`, `ind2sub`, `isnan`, `sum`, `any`, `isequal`, `meshgrid`, `text`, `print`…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.
-- Grille d'entrée contrôlée (carrée, de taille paire, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
+- Règles vérifiées aussi sur la grille de départ (`GrilleBinairoValide`). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille `4x4_Bad` bien refusée.
 
 ## 0.4 Documents et outils
 
@@ -211,7 +211,7 @@ Le script de la fiche E1 prend lui-même `OCR.exe`, les 3 fichiers du projet et 
 
 1.  Mets dans un même dossier `OCR.exe` et les 9 fichiers Moodle du tableau ci-dessous.
 2.  Ouvre `cmd` dans ce dossier (barre d'adresse de l'Explorateur → `cmd` → Entrée).
-3.  Pour chaque ligne (et note toute différence) : tape `OCR.exe NomDuFichier.bin 88 90 90`, puis `echo %errorlevel%` (code de retour), puis `type CellValue.txt`.
+3.  Pour chaque ligne (et note toute différence) : tape `OCR.exe NomDuFichier.bin 88 90 90`, puis `echo %errorlevel%` (code de retour), puis `type CellValue.txt`. Pour les 3 dernières lignes, tape d'abord `del CellValue.txt` : en cas d'erreur, OCR n'écrit pas ce fichier.
 
 | ✓ | Fichier | Code | CellValue.txt | Message dans la console |
 |----|----|----|----|----|
@@ -223,9 +223,9 @@ Le script de la fiche E1 prend lui-même `OCR.exe`, les 3 fichiers du projet et 
 | ☐ | `CellEmpty_rect.bin` | 0 | `d:'-1', 100.000000%` | — |
 | ☐ | `Cell_01_rect.bin` | 0 | `d:'1', 97.753906%` | `OCR avertissement : 0 (…) et 1 (…) …` |
 | ☐ | `Bad_Cell0_morepx.bin` | 0 | `d:'0', 97.167969%` | `OCR avertissement : trop de pixels…` |
-| ☐ | `BadCell_1.bin` | 3 | (vide) | `OCR : pas assez de pixels dans Cell.bin` |
-| ☐ | `Absent.bin` (n'existe pas) | 4 | (vide) | `OCR : ouverture de Cell.bin: No such file…` |
-| ☐ | `Cell0.bin 0 90 90` (seuil 0) | 2 | (vide) | `OCR : les seuils doivent etre…` |
+| ☐ | `BadCell_1.bin` | 3 | (pas de fichier) | `OCR : pas assez de pixels dans Cell.bin` |
+| ☐ | `Absent.bin` (n'existe pas) | 4 | (pas de fichier) | `OCR : ouverture de Cell.bin: No such file…` |
+| ☐ | `Cell0.bin 0 90 90` (seuil 0) | 2 | (pas de fichier) | `OCR : les seuils doivent etre…` |
 
 # C. MATLAB
 
@@ -294,7 +294,6 @@ Si une flèche est cassée : voir la partie G (problèmes).
 | **L12** | Valeurs par défaut | 5 min | ☐ |
 | **L15** | **Nouveau** : MATLAB pas lancé si « Solve with Matlab » est décoché (**avant** L13) | 20 min | ☐ |
 | **L13** | **En dernier** : convertir pour LabVIEW 2025 (si fiche A3) | 10 min | ☐ |
-| **L14** | Facultatif : un `solve.m` plus propre | 15 min | ☐ |
 
 ## L1 Supprimer le bouton « Lanceur fourni »
 
@@ -675,38 +674,6 @@ Sur la VM, aucune flèche cassée et aucune fenêtre « fichier introuvable ».
 **⚠️ À PARTIR DE MAINTENANT**\
 Modifie **seulement** cette copie, sur la VM. Plus jamais la version du Mac.
 
-## L14 Facultatif : un solve.m sans « if true / if false »
-
-**Fichier :** GenererScript.vi · **Durée :** 15 min
-
-**Pourquoi :** aujourd'hui, le `solve.m` généré contient `if true … else … end`. C'est plus propre de n'écrire que les lignes utiles.
-
-1.  Ouvre **GenererScript.vi**, diagramme. Trouve la grande constante rose reliée à **format string** du Format Into String.
-2.  Remplace tout son contenu par le texte ci-dessous. Tape de vrais retours à la ligne et garde bien les **deux barres** `\\n`.
-
-%% Projet Binairo - ME-213\
-%% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical\
-B = \[\
-%s\];\
-fichierSource = '%s';\
-disp(B);\
-%s\
-DisplayBinairo(B, S, fichierSource, ok);\
-%s\
-if ok\
-    fprintf('Binairo traite.\\n');\
-else\
-    fprintf('Grille contradictoire ou sans solution.\\n');\
-end
-
-3.  Trouve les deux **Select** qui sortent aujourd'hui `true` / `false`.
-4.  Select de **resoudre** : les deux constantes (True et False) = `[S, ok] = SolveBinairo(B);` (depuis L15, `solve.m` n'est écrit que si l'option est cochée).
-5.  Select de **afficherPDF** : True = `uiopen(CheminPdfBinairo(fichierSource), 1);` ; False = rien (texte vide).
-6.  Enregistre. Lance BinairoSolver.vi avec `Binairo_6x6.png`, puis ouvre `solve.m` avec le Bloc-notes.
-
-**✅ TU DOIS VOIR**\
-Aucun `if true` ni `if false` dans `solve.m`, et le PDF est toujours créé.
-
 # E. Assembler le dossier
 
 Tout le monde · sur la VM · 10 minutes
@@ -738,11 +705,13 @@ Les images PNG du cours, le dossier `temp`, les dossiers `.git`, `.vs`, `x64`.
 
 ## E2 Remettre le projet — après la partie F
 
-1.  Exporte la documentation en PDF (`temp/docs/Documentation_projet.md`, cases « À COMPLÉTER » remplies) et mets `Documentation_projet.pdf` dans le dossier de rendu.
-2.  Vérifie que `Resultats` contient un sous-dossier par image testée (T1 à T7, T19).
-3.  Clic droit sur le dossier `Pedelaborde_MugnierDeAlmeida_Pical` → **Send to › Compressed (zipped) folder**.
-4.  Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).
-5.  Dépose le zip sur Moodle (seule la dernière soumission compte).
+1.  Ouvre `temp\docs\Documentation_projet.docx` dans Word et remplace les six `……` : versions de Windows, Visual Studio, MATLAB et LabVIEW (fiche A2), code d'erreur du test T7, noms des outils IA utilisés.
+2.  **File › Save As** → type **PDF** → nom `Documentation_projet.pdf`, dans le dossier de rendu.
+3.  Exporte en PDF **toutes** les conversations avec l'IA (ChatGPT, Claude, Codex…) et mets-les dans un sous-dossier `Transcripts_IA` du dossier de rendu.
+4.  Vérifie que `Resultats` contient un sous-dossier par image testée (T1 à T7, T19).
+5.  Clic droit sur le dossier `Pedelaborde_MugnierDeAlmeida_Pical` → **Send to › Compressed (zipped) folder**.
+6.  Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).
+7.  Dépose le zip sur Moodle (seule la dernière soumission compte).
 
 # F. Tests finaux
 
@@ -776,7 +745,6 @@ Tout le monde · sur la VM, dans le dossier de la partie E · 1 heure
 | ☐ | T17 | Seuils **99 / 99 / 99**, `Binairo_6x6.png` | error out = **-7006** à la **ligne 0, colonne 1** ; Diagnostic contient `OCR : ni 0, ni 1, ni case vide`. MATLAB ne se lance pas. **Puis remets 88 / 90 / 90.** |
 | ☐ | T18 | Crée un **dossier** nommé `solve.m` dans le dossier du VI, lance T1 | error out = **-7002** (le script ne peut pas être créé), MATLAB ne se lance pas. **Puis supprime ce dossier.** |
 | ☐ | T19 | `Binairo_6x6_smiley.png` (3.12, un 0 remplacé par un smiley) | error out = **-7006** à la **ligne 1, colonne 2** ; Diagnostic contient `OCR : ni 0, ni 1, ni case vide`. MATLAB ne se lance pas. |
-| ☐ | T20 | Facultatif : `Binairo_4x4_Bad.png` puis `Binaro_5x6_Bad.png` (anciennes images, grandes marges blanches) | Mêmes résultats que T5 et T6. |
 
 **Matrice A** (T1, T2) — ce que doit afficher « Matrice reconnue » :
 

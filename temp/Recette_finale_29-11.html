@@ -128,7 +128,7 @@
     <tr><td><b>C. MATLAB</b></td><td>personne MATLAB</td><td>VM Windows</td><td>M5, M6</td></tr>
     <tr><td><b>D. LabVIEW</b></td><td>personne LabVIEW</td><td>Mac (LabVIEW 2026), puis VM</td><td>L1 à L15</td></tr>
     <tr><td><b>E. Assembler</b></td><td>tout le monde</td><td>VM</td><td>E1, E2</td></tr>
-    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T20</td></tr>
+    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T19</td></tr>
   </table>
 
   <div class="box voir" style="font-size:9.6pt"><b>🆕 CE QUI A CHANGÉ LE 9 DÉCEMBRE</b>
@@ -136,8 +136,8 @@
       <li><b>C8</b> : le projet Visual Studio est fourni (<code>c\OCR.sln</code>) : on l'ouvre et on compile.</li>
       <li><b>M6 + nouvelle fiche L15</b> : le professeur a tranché (Ed #70) : « Solve with Matlab » décoché = MATLAB <b>pas lancé</b>.</li>
       <li><b>E1</b> : le dossier de rendu est créé par le script <code>temp\outils\assembler_rendu.bat</code>. <b>E2</b> : remise du zip.</li>
-      <li><b>Tests</b> : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveaux T19 (smiley, 3.12) et T20.</li>
-      <li><b>Documentation</b> rédigée (<code>temp/docs/Documentation_projet.md</code>) ; <b>partie H</b> faite par un script.</li>
+      <li><b>Tests</b> : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveau T19 (smiley, 3.12).</li>
+      <li><b>Documentation</b> au format exact du modèle du prof (<code>temp/docs/Documentation_projet.docx</code>) ; <b>partie H</b> faite par un script ; <b>transcripts IA</b> obligatoires (E2).</li>
     </ul>
   </div>
 
@@ -166,11 +166,11 @@
   <div class="task">
     <h2><span class="id">0.2</span> Programme C (dossier <code>c</code>) — personne C</h2>
     <ul class="done">
-      <li>Code réécrit simplement, avec ce qui a été vu au cours : <code>fread</code> de la hauteur et de la largeur, <code>malloc</code>, seuils vérifiés (chiffres seulement, de 1 à 99) puis convertis avec <code>atoi</code>, codes d'erreur <code>kErr_…</code>, <code>goto</code> uniquement pour la gestion des erreurs.</li>
+      <li>Code réécrit simplement, avec ce qui a été vu au cours : <code>fread</code> de la hauteur et de la largeur, <code>malloc</code>, seuils convertis avec <code>atoi</code> puis vérifiés (de 1 à 99), codes d'erreur <code>kErr_…</code>, <code>goto</code> uniquement pour la gestion des erreurs.</li>
       <li>Fonctions de l'exercice OCR : <code>GetDigitBitmapBit</code>, <code>GetCellBit</code>, et <code>PrintDigit</code> / <code>PrintCell</code> pour le débogage (activées avec <code>AFFICHER_DEBUG</code>).</li>
       <li>Les deux <b>warnings</b> de l'addendum ne bloquent plus le programme : pixels en trop ignorés ; si 0 et 1 dépassent tous deux leur seuil, le plus grand écart au seuil est retenu. Message <code>OCR avertissement : …</code> sur stderr, code de retour 0.</li>
       <li>Quand un fichier ne s'ouvre pas, <code>perror</code> donne la <b>cause exacte</b> (fichier absent, droits d'accès).</li>
-      <li><code>CellValue.txt</code> est écrit dans le dossier courant et vidé après <b>toute</b> erreur : un ancien résultat n'est jamais relu.</li>
+      <li><code>CellValue.txt</code> est écrit dans le dossier courant, seulement s'il n'y a pas d'erreur. Rien d'autre que ce que demandent la donnée et l'addendum (9.12).</li>
       <li>3 fichiers au lieu de 4 (<code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>), en-têtes complets selon le cours.</li>
       <li>Compilé sans aucun warning ; testé sur les 9 fichiers Moodle et sur les cas d'erreur de l'addendum.</li>
     </ul>
@@ -181,7 +181,7 @@
     <ul class="done">
       <li>Code réécrit simplement : <b>4 fichiers</b> au lieu de 7 (<code>SolveBinairo.m</code>, <code>GrilleBinairoValide.m</code>, <code>DisplayBinairo.m</code>, <code>CheminPdfBinairo.m</code>), avec la structure de l'en-tête du professeur.</li>
       <li>Seulement des fonctions du cours (<code>find</code>, <code>ind2sub</code>, <code>isnan</code>, <code>sum</code>, <code>any</code>, <code>isequal</code>, <code>meshgrid</code>, <code>text</code>, <code>print</code>…), règles testées sans boucle sur des vecteurs entiers, une seule boucle pour parcourir les cases vides.</li>
-      <li>Grille d'entrée contrôlée (carrée, de taille paire, valeurs 0, 1 ou NaN). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
+      <li>Règles vérifiées aussi sur la grille de départ (<code>GrilleBinairoValide</code>). Solveur vérifié : mêmes solutions que les PDF du professeur (6×6, 8×8), grille <code>4x4_Bad</code> bien refusée.</li>
     </ul>
   </div>
 
@@ -307,7 +307,7 @@
     <ol class="steps">
       <li>Mets dans un même dossier <code>OCR.exe</code> et les 9 fichiers Moodle du tableau ci-dessous.</li>
       <li>Ouvre <code>cmd</code> dans ce dossier (barre d'adresse de l'Explorateur → <code>cmd</code> → <kbd>Entrée</kbd>).</li>
-      <li>Pour chaque ligne (et note toute différence) : tape <span class="copy" style="display:inline-block">OCR.exe NomDuFichier.bin 88 90 90</span>, puis <span class="copy" style="display:inline-block">echo %errorlevel%</span> (code de retour), puis <span class="copy" style="display:inline-block">type CellValue.txt</span>.</li>
+      <li>Pour chaque ligne (et note toute différence) : tape <span class="copy" style="display:inline-block">OCR.exe NomDuFichier.bin 88 90 90</span>, puis <span class="copy" style="display:inline-block">echo %errorlevel%</span> (code de retour), puis <span class="copy" style="display:inline-block">type CellValue.txt</span>. Pour les 3 dernières lignes, tape d'abord <span class="copy" style="display:inline-block">del CellValue.txt</span> : en cas d'erreur, OCR n'écrit pas ce fichier.</li>
     </ol>
     <table class="c9" style="font-size:8.8pt">
       <tr><th class="ck">✓</th><th>Fichier</th><th>Code</th><th>CellValue.txt</th><th>Message dans la console</th></tr>
@@ -319,9 +319,9 @@
       <tr><td class="ck">☐</td><td><code>CellEmpty_rect.bin</code></td><td>0</td><td><code>d:'-1', 100.000000%</code></td><td>—</td></tr>
       <tr><td class="ck">☐</td><td><code>Cell_01_rect.bin</code></td><td>0</td><td><code>d:'1', 97.753906%</code></td><td><code>OCR avertissement : 0 (…) et 1 (…) …</code></td></tr>
       <tr><td class="ck">☐</td><td><code>Bad_Cell0_morepx.bin</code></td><td>0</td><td><code>d:'0', 97.167969%</code></td><td><code>OCR avertissement : trop de pixels…</code></td></tr>
-      <tr><td class="ck">☐</td><td><code>BadCell_1.bin</code></td><td>3</td><td>(vide)</td><td><code>OCR : pas assez de pixels dans Cell.bin</code></td></tr>
-      <tr><td class="ck">☐</td><td><code>Absent.bin</code> (n'existe pas)</td><td>4</td><td>(vide)</td><td><code>OCR : ouverture de Cell.bin: No such file…</code></td></tr>
-      <tr><td class="ck">☐</td><td><code>Cell0.bin 0 90 90</code> (seuil 0)</td><td>2</td><td>(vide)</td><td><code>OCR : les seuils doivent etre…</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>BadCell_1.bin</code></td><td>3</td><td>(pas de fichier)</td><td><code>OCR : pas assez de pixels dans Cell.bin</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>Absent.bin</code> (n'existe pas)</td><td>4</td><td>(pas de fichier)</td><td><code>OCR : ouverture de Cell.bin: No such file…</code></td></tr>
+      <tr><td class="ck">☐</td><td><code>Cell0.bin 0 90 90</code> (seuil 0)</td><td>2</td><td>(pas de fichier)</td><td><code>OCR : les seuils doivent etre…</code></td></tr>
     </table>
   </div>
 </section>
@@ -391,7 +391,6 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><td><b>L12</b></td><td>Valeurs par défaut</td><td>5 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L15</b></td><td><b>Nouveau</b> : MATLAB pas lancé si « Solve with Matlab » est décoché (<b>avant</b> L13)</td><td>20 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L13</b></td><td><b>En dernier</b> : convertir pour LabVIEW 2025 (si fiche A3)</td><td>10 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L14</b></td><td>Facultatif : un <code>solve.m</code> plus propre</td><td>15 min</td><td class="ck">☐</td></tr>
   </table>
 
   <div class="task">
@@ -748,37 +747,6 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <div class="box voir"><b>✅ TU DOIS VOIR</b>Sur la VM, aucune flèche cassée et aucune fenêtre « fichier introuvable ».</div>
     <div class="box att"><b>⚠️ À PARTIR DE MAINTENANT</b>Modifie <b>seulement</b> cette copie, sur la VM. Plus jamais la version du Mac.</div>
   </div>
-
-  <div class="task">
-    <h2><span class="id">L14</span> Facultatif : un solve.m sans « if true / if false »</h2>
-    <div class="meta"><span><b>Fichier :</b> GenererScript.vi</span><span><b>Durée :</b> 15 min</span></div>
-    <p class="why"><b>Pourquoi :</b> aujourd'hui, le <code>solve.m</code> généré contient <code>if true … else … end</code>. C'est plus propre de n'écrire que les lignes utiles.</p>
-    <ol class="steps">
-      <li>Ouvre <b>GenererScript.vi</b>, diagramme. Trouve la grande constante rose reliée à <b>format string</b> du Format Into String.</li>
-      <li>Remplace tout son contenu par le texte ci-dessous. Tape de vrais retours à la ligne et garde bien les <b>deux barres</b> <code>\\n</code>.</li>
-    </ol>
-    <pre>%% Projet Binairo - ME-213
-%% Auteurs : Louis Pedelaborde, Romeo Mugnier de Almeida, Raphael Pical
-B = [
-%s];
-fichierSource = '%s';
-disp(B);
-%s
-DisplayBinairo(B, S, fichierSource, ok);
-%s
-if ok
-    fprintf('Binairo traite.\\n');
-else
-    fprintf('Grille contradictoire ou sans solution.\\n');
-end</pre>
-    <ol class="steps" start="3" style="counter-reset: s 2">
-      <li>Trouve les deux <b>Select</b> qui sortent aujourd'hui <code>true</code> / <code>false</code>.</li>
-      <li>Select de <b>resoudre</b> : les deux constantes (True et False) = <code>[S, ok] = SolveBinairo(B);</code> (depuis L15, <code>solve.m</code> n'est écrit que si l'option est cochée).</li>
-      <li>Select de <b>afficherPDF</b> : True = <code>uiopen(CheminPdfBinairo(fichierSource), 1);</code> ; False = rien (texte vide).</li>
-      <li>Enregistre. Lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>, puis ouvre <code>solve.m</code> avec le Bloc-notes.</li>
-    </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>Aucun <code>if true</code> ni <code>if false</code> dans <code>solve.m</code>, et le PDF est toujours créé.</div>
-  </div>
 </section>
 
 <!-- ===================================================== PARTIE E -->
@@ -806,7 +774,9 @@ end</pre>
   <div class="task">
     <h2><span class="id">E2</span> Remettre le projet — après la partie F</h2>
     <ol class="steps">
-      <li>Exporte la documentation en PDF (<code>temp/docs/Documentation_projet.md</code>, cases « À COMPLÉTER » remplies) et mets <code>Documentation_projet.pdf</code> dans le dossier de rendu.</li>
+      <li>Ouvre <code>temp\docs\Documentation_projet.docx</code> dans Word et remplace les six <code>……</code> : versions de Windows, Visual Studio, MATLAB et LabVIEW (fiche A2), code d'erreur du test T7, noms des outils IA utilisés.</li>
+      <li><span class="ui">File › Save As</span> → type <b>PDF</b> → nom <code>Documentation_projet.pdf</code>, dans le dossier de rendu.</li>
+      <li>Exporte en PDF <b>toutes</b> les conversations avec l'IA (ChatGPT, Claude, Codex…) et mets-les dans un sous-dossier <code>Transcripts_IA</code> du dossier de rendu.</li>
       <li>Vérifie que <code>Resultats</code> contient un sous-dossier par image testée (T1 à T7, T19).</li>
       <li>Clic droit sur le dossier <code>Pedelaborde_MugnierDeAlmeida_Pical</code> → <span class="ui">Send to › Compressed (zipped) folder</span>.</li>
       <li>Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).</li>
@@ -849,7 +819,6 @@ end</pre>
     <tr><td class="ck">☐</td><td>T17</td><td>Seuils <b>99 / 99 / 99</b>, <code>Binairo_6x6.png</code></td><td>error out = <b>-7006</b> à la <b>ligne 0, colonne 1</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas. <b>Puis remets 88 / 90 / 90.</b></td></tr>
     <tr><td class="ck">☐</td><td>T18</td><td>Crée un <b>dossier</b> nommé <code>solve.m</code> dans le dossier du VI, lance T1</td><td>error out = <b>-7002</b> (le script ne peut pas être créé), MATLAB ne se lance pas. <b>Puis supprime ce dossier.</b></td></tr>
     <tr><td class="ck">☐</td><td>T19</td><td><code>Binairo_6x6_smiley.png</code> (3.12, un 0 remplacé par un smiley)</td><td>error out = <b>-7006</b> à la <b>ligne 1, colonne 2</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas.</td></tr>
-    <tr><td class="ck">☐</td><td>T20</td><td>Facultatif : <code>Binairo_4x4_Bad.png</code> puis <code>Binaro_5x6_Bad.png</code> (anciennes images, grandes marges blanches)</td><td>Mêmes résultats que T5 et T6.</td></tr>
   </table>
 
   <div class="avoid">

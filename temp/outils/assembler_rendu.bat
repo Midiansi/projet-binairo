@@ -39,7 +39,6 @@ copy /y "%VIS%\*.lvproj" "%DEST%\" >nul
 copy /y "%EXE%" "%DEST%\" >nul
 copy /y "%RACINE%\matlab\*.m" "%DEST%\" >nul
 for %%f in (main.c reconnaissance.c reconnaissance.h FontRasterized_0_1.h OCR.sln OCR.vcxproj OCR.vcxproj.filters) do copy /y "%RACINE%\c\%%f" "%DEST%\OCR\" >nul
-if exist "%RACINE%\temp\docs\Documentation_projet.pdf" copy /y "%RACINE%\temp\docs\Documentation_projet.pdf" "%DEST%\" >nul
 
 echo.
 echo Dossier cree : %DEST%
@@ -55,7 +54,7 @@ for %%f in ("%DEST%\OCR\*") do set /a NC+=1
 echo   VIs : %NVI% (attendu 20)   .ctl : %NCTL% (attendu 4)   .m : %NM% (attendu 4)   dossier OCR : %NC% fichiers (attendu 7)
 if not exist "%DEST%\Binairo.lvproj" echo   ATTENTION : Binairo.lvproj manque
 if not exist "%DEST%\OCR.exe" echo   ATTENTION : OCR.exe manque
-if not exist "%DEST%\Documentation_projet.pdf" echo   A AJOUTER a la fin : Documentation_projet.pdf
+echo   A AJOUTER a la fin (fiche E2) : Documentation_projet.pdf et le dossier Transcripts_IA
 echo.
 echo Le sous-dossier Resultats recevra les fichiers generes des tests T1 a T7 et T19.
 exit /b 0
