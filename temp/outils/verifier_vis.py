@@ -60,6 +60,9 @@ ENLEVES = [
     ("LancerMatlab", "dossier exec vide OU contenant un guillemet"),
 ]
 
+# Fiche L11 : elements de la face avant de BinairoSolver qui ne sont pas demandes
+FACE_EN_TROP = ["Dossier Execution", "PDF attendu", "Script genere", "Taille Grille", "bitmap", "error in (no error)"]
+
 # Fiche L7 : (VI, ancienne etiquette)
 ETIQUETTES = [
     ("CommandeOCR", "COmmande"), ("LireCase", "seuils oCR"), ("LireCase", "Diagnostic "),
@@ -246,6 +249,12 @@ def main():
     doubles = [g for g in groupes.values() if len(g) > 1]
     note("L10", not doubles, "17 icones differentes" if not doubles else
          "icones identiques : " + " ; ".join(", ".join(g) for g in doubles))
+
+    # L11 : face avant de BinairoSolver
+    if b:
+        restes = [t for t in FACE_EN_TROP
+                  if re.search(re.escape(bytes([len(t)]) + t.encode("latin1")) + rb"(?![ -~])", b.face)]
+        note("L11", not restes, "face avant sans elements en trop" if not restes else "encore sur la face avant : " + ", ".join(restes))
 
     note("L12", None, "valeurs par defaut 88/90/90 et chemins vides : a verifier avec le test T15")
 

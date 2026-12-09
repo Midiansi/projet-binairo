@@ -56,5 +56,5 @@ if not exist "%DEST%\Binairo.lvproj" echo   ATTENTION : Binairo.lvproj manque
 if not exist "%DEST%\OCR.exe" echo   ATTENTION : OCR.exe manque
 echo   A AJOUTER a la fin (fiche E2) : Documentation_projet.pdf et le dossier Transcripts_IA
 echo.
-echo Le sous-dossier Resultats recevra les fichiers generes des tests T1 a T7 et T19.
+echo Le sous-dossier Resultats recevra les fichiers generes des tests T1, T2, T4 a T7 et T19.
 exit /b 0

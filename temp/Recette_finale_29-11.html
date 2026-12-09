@@ -388,7 +388,7 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><td><b>L8</b></td><td>Description + auteurs dans les 17 VIs</td><td>20 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L9</b></td><td>Commentaires sur les diagrammes</td><td>20 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L10</b></td><td>Une icône différente pour chaque VI</td><td>25 min</td><td class="ck">☐</td></tr>
-    <tr><td><b>L11</b></td><td>Agrandir l'image de la face avant</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L11</b></td><td>Face avant : enlever 6 éléments en trop, agrandir l'image</td><td>15 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L12</b></td><td>Valeurs par défaut</td><td>5 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L14</b></td><td><b>Obligatoire</b> : un <code>solve.m</code> simple</td><td>15 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L15</b></td><td><b>Nouveau</b> : MATLAB pas lancé si « Solve with Matlab » est décoché (<b>avant</b> L13)</td><td>20 min</td><td class="ck">☐</td></tr>
@@ -692,11 +692,22 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
   </table>
 
   <div class="task">
-    <h2><span class="id">L11</span> Agrandir l'image sur la face avant</h2>
-    <div class="meta"><span><b>Fichier :</b> BinairoSolver.vi</span><span><b>Durée :</b> 5 min</span></div>
+    <h2><span class="id">L11</span> Face avant : enlever ce qui n'est pas demandé, agrandir l'image</h2>
+    <div class="meta"><span><b>Fichier :</b> BinairoSolver.vi</span><span><b>Durée :</b> 15 min</span><span><b>Source :</b> donnée, slides 24-25</span></div>
+    <p class="why"><b>Pourquoi :</b> la donnée demande le chemin du Binairo, l'image, les options, les seuils et l'affichage des erreurs. Six éléments de la face avant ne servaient qu'à déboguer.</p>
+    <p><b>Partie 1 — enlever 6 éléments</b></p>
     <ol class="steps">
-      <li>Ouvre <b>BinairoSolver.vi</b>, face avant.</li>
-      <li>Clique une fois sur la zone d'image <code>Image Originale</code>. Tire son coin en bas à droite pour l'agrandir.</li>
+      <li>Ouvre <b>BinairoSolver.vi</b>, diagramme (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>E</kbd>). Appuie sur <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>H</kbd> : en survolant un terminal, la fenêtre d'aide donne son nom.</li>
+      <li>Trouve les terminaux de ces 5 indicateurs : <code>Dossier Execution</code>, <code>PDF attendu</code>, <code>Script genere</code>, <code>Taille Grille</code>, <code>bitmap</code> (tableau 2D de booléens, étiquette cachée, relié à la sortie Bitmap de LireImage).</li>
+      <li>Pour chacun : clic droit sur le terminal. Si le menu propose <span class="ui">Change to Control</span>, c'est bien un indicateur : clic sur le terminal → <kbd>Suppr</kbd>. S'il propose <span class="ui">Change to Indicator</span>, n'y touche pas et préviens la personne C / MATLAB.</li>
+      <li>Trouve le terminal <code>error in (no error)</code> → clic droit → <span class="ui">Change to Constant</span>. Le fil d'erreur reste branché, le contrôle disparaît de la face avant.</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>. Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Sur la face avant, seulement : <code>Image PNG</code>, <code>Executable MATLAB</code>, <code>Seuils</code>, <code>Options</code>, <code>Image Originale</code>, <code>Matrice reconnue</code>, <code>Diagnostic</code>, <code>error out</code>.</div>
+    <div class="box info"><b>💡 ON GARDE</b><code>Matrice reconnue</code> (les tests la comparent), <code>Diagnostic</code> (messages d'OCR et de MATLAB : affichage des erreurs) et <code>Executable MATLAB</code> (si MATLAB n'est pas trouvé sur la VM ; addendum : « Matlab … pas dans le bon chemin »).</div>
+    <p><b>Partie 2 — l'image</b></p>
+    <ol class="steps" start="6" style="counter-reset: s 5">
+      <li>Face avant : clique une fois sur la zone d'image <code>Image Originale</code>. Tire son coin en bas à droite pour l'agrandir.</li>
       <li>Lance le VI avec <code>Binaro_5x6_Bad.png</code> (la plus grande image : 862 × 676 pixels). Une erreur est normale ; regarde seulement l'image.</li>
       <li>Si des barres de défilement apparaissent, agrandis encore. Recommence jusqu'à ce qu'il n'y en ait plus.</li>
       <li>Range la face avant pour que tout tienne sur l'écran de la VM. Enregistre.</li>
@@ -813,7 +824,7 @@ DisplayBinairo(B, S, fichierSource, ok);
       <li>Ouvre <code>temp\docs\Documentation_projet.docx</code> dans Word et remplace les six <code>……</code> : versions de Windows, Visual Studio, MATLAB et LabVIEW (fiche A2), code d'erreur du test T7, noms des outils IA utilisés.</li>
       <li><span class="ui">File › Save As</span> → type <b>PDF</b> → nom <code>Documentation_projet.pdf</code>, dans le dossier de rendu.</li>
       <li>Exporte en PDF <b>toutes</b> les conversations avec l'IA (ChatGPT, Claude, Codex…) et mets-les dans un sous-dossier <code>Transcripts_IA</code> du dossier de rendu.</li>
-      <li>Vérifie que <code>Resultats</code> contient un sous-dossier par image testée (T1 à T7, T19).</li>
+      <li>Vérifie que <code>Resultats</code> contient un sous-dossier par image de Moodle (T1, T2, T4 à T7, T19).</li>
       <li>Clic droit sur le dossier <code>Pedelaborde_MugnierDeAlmeida_Pical</code> → <span class="ui">Send to › Compressed (zipped) folder</span>.</li>
       <li>Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).</li>
       <li>Dépose le zip sur Moodle (seule la dernière soumission compte).</li>
@@ -837,8 +848,8 @@ DisplayBinairo(B, S, fichierSource, ok);
   <table>
     <tr><th class="ck">✓</th><th style="width:6%">#</th><th style="width:36%">Entrée / manipulation</th><th>Tu dois voir</th></tr>
     <tr><td class="ck">☐</td><td>T1</td><td><code>Binairo_6x6.png</code>, deux options cochées</td><td>« Matrice reconnue » = <b>matrice A</b> (page suivante). Le PDF <code>Binairo_6x6.pdf</code> s'ouvre, résolu, même solution que Moodle. error out vide.</td></tr>
-    <tr><td class="ck">☐</td><td>T2</td><td><code>Binairo_6x6_rect.v2.png</code></td><td>Taille grille = <b>6</b>. Matrice A. PDF résolu.</td></tr>
-    <tr><td class="ck">☐</td><td>T3</td><td><code>Binairo_8x8.png</code></td><td><b>Matrice B</b>. PDF résolu, même solution que <code>Binairo_8x8.pdf</code> de Moodle.</td></tr>
+    <tr><td class="ck">☐</td><td>T2</td><td><code>Binairo_6x6_rect.v2.png</code></td><td>Matrice A (6 lignes). PDF résolu.</td></tr>
+    <tr><td class="ck">☐</td><td>T3</td><td><code>Binairo_8x8.png</code> (plus sur Moodle : test seulement, pas de résultats à garder)</td><td><b>Matrice B</b>. PDF résolu, même solution que <code>Binairo_8x8.pdf</code> de Moodle.</td></tr>
     <tr><td class="ck">☐</td><td>T4</td><td><code>Binairo_8x8b.png</code> (nouvelle image du 25.11)</td><td>Matrice B. PDF résolu.</td></tr>
     <tr><td class="ck">☐</td><td>T5</td><td><code>Binairo_4x4_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>PDF avec quatre <code>0</code> et <b>== Error ==</b>. error out <b>vide</b> (c'est un bon résultat).</td></tr>
     <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>error out = <b>-8002</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
@@ -877,7 +888,7 @@ NaN NaN NaN NaN 1 NaN 1 NaN;
 NaN NaN 0 NaN NaN NaN NaN NaN;
 NaN 0 NaN NaN NaN NaN 0 0;</pre>
   </div>
-  <div class="box att"><b>⚠️ GARDER LES RÉSULTATS (demandé dans le zip)</b>Après <b>chacun</b> des tests T1 à T7 et T19, et <b>avant</b> le suivant : copie ceux qui existent parmi <code>Cell.bin</code>, <code>CellValue.txt</code>, <code>solve.m</code> et le PDF dans <code>Resultats\&lt;nom de l'image&gt;\</code> (une image en erreur n'a ni <code>solve.m</code> ni PDF : c'est normal).</div>
+  <div class="box att"><b>⚠️ GARDER LES RÉSULTATS (demandé dans le zip)</b>Après <b>chacun</b> des tests T1, T2, T4 à T7 et T19 (les 7 images de Moodle), et <b>avant</b> le suivant : copie ceux qui existent parmi <code>Cell.bin</code>, <code>CellValue.txt</code>, <code>solve.m</code> et le PDF dans <code>Resultats\&lt;nom de l'image&gt;\</code> (une image en erreur n'a ni <code>solve.m</code> ni PDF : c'est normal).</div>
 </section>
 
 <!-- ===================================================== PARTIE G -->
@@ -893,7 +904,7 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
     <tr><td><b>error out = -8007 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 2 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
     <tr><td><b>error out = -8005 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
-    <tr><td><b>Taille grille ≠ 6 avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
+    <tr><td><b>« Matrice reconnue » n'a pas 6 lignes avec <code>Binairo_6x6_rect.v2.png</code></b></td><td>Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (<code>temp/Recette_LabVIEW_Binairo_audit-16-11</code>).</td></tr>
     <tr><td><b>Le PDF ne s'ouvre pas tout seul</b></td><td>Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : <code>cmd /c start "" "&lt;chemin du pdf&gt;"</code>.</td></tr>
   </table>
   <div class="box stop big"><b>🛑 DANS TOUS LES CAS</b>Fais une capture d'écran de la face avant <b>avec error out et Diagnostic visibles</b>, note le numéro de la fiche ou du test, et envoie-les à la personne C / MATLAB. Ne modifie pas le code C ou MATLAB : c'est elle qui s'en occupe.</div>
@@ -911,6 +922,7 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -8004 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12, test T15)</td></tr>
     <tr><td class="ck">☐</td><td>étiquettes (L7) et commentaires (L9)</td><td class="ck">☐</td><td>MATLAB pas lancé si décoché (L15, test T12)</td></tr>
     <tr><td class="ck">☐</td><td><code>solve.m</code> simple (L14)</td><td class="ck">☐</td><td><code>TexteCheminValide.vi</code> retiré (L6)</td></tr>
+    <tr><td class="ck">☐</td><td>face avant sans les 6 éléments en trop (L11)</td><td class="ck">☐</td><td></td></tr>
   </table>
 </section>
 

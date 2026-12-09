@@ -291,7 +291,7 @@ Si une flèche est cassée : voir la partie G (problèmes).
 | **L8** | Description + auteurs dans les 17 VIs | 20 min | ☐ |
 | **L9** | Commentaires sur les diagrammes | 20 min | ☐ |
 | **L10** | Une icône différente pour chaque VI | 25 min | ☐ |
-| **L11** | Agrandir l'image de la face avant | 5 min | ☐ |
+| **L11** | Face avant : enlever 6 éléments en trop, agrandir l'image | 15 min | ☐ |
 | **L12** | Valeurs par défaut | 5 min | ☐ |
 | **L14** | **Obligatoire** : un `solve.m` simple | 15 min | ☐ |
 | **L15** | **Nouveau** : MATLAB pas lancé si « Solve with Matlab » est décoché (**avant** L13) | 20 min | ☐ |
@@ -614,15 +614,32 @@ Ctrl/⌘+H, puis la souris sur l'icône du VI dans BinairoSolver : la descriptio
 | ☐ | ErreurSi | `ERREUR` | `SI` | erreurs |
 
 
-## L11 Agrandir l'image sur la face avant
+## L11 Face avant : enlever ce qui n'est pas demandé, agrandir l'image
 
-**Fichier :** BinairoSolver.vi · **Durée :** 5 min
+**Fichier :** BinairoSolver.vi · **Durée :** 15 min · **Source :** donnée, slides 24-25
 
-1.  Ouvre **BinairoSolver.vi**, face avant.
-2.  Clique une fois sur la zone d'image `Image Originale`. Tire son coin en bas à droite pour l'agrandir.
-3.  Lance le VI avec `Binaro_5x6_Bad.png` (la plus grande image : 862 × 676 pixels). Une erreur est normale ; regarde seulement l'image.
-4.  Si des barres de défilement apparaissent, agrandis encore. Recommence jusqu'à ce qu'il n'y en ait plus.
-5.  Range la face avant pour que tout tienne sur l'écran de la VM. Enregistre.
+**Pourquoi :** la donnée demande le chemin du Binairo, l'image, les options, les seuils et l'affichage des erreurs. Six éléments de la face avant ne servaient qu'à déboguer.
+
+**Partie 1 — enlever 6 éléments**
+
+1.  Ouvre **BinairoSolver.vi**, diagramme (Ctrl/⌘+E). Appuie sur Ctrl/⌘+H : en survolant un terminal, la fenêtre d'aide donne son nom.
+2.  Trouve les terminaux de ces 5 indicateurs : `Dossier Execution`, `PDF attendu`, `Script genere`, `Taille Grille`, `bitmap` (tableau 2D de booléens, étiquette cachée, relié à la sortie Bitmap de LireImage).
+3.  Pour chacun : clic droit sur le terminal. Si le menu propose **Change to Control**, c'est bien un indicateur : clic sur le terminal → Suppr. S'il propose **Change to Indicator**, n'y touche pas et préviens la personne C / MATLAB.
+4.  Trouve le terminal `error in (no error)` → clic droit → **Change to Constant**. Le fil d'erreur reste branché, le contrôle disparaît de la face avant.
+5.  Ctrl/⌘+B. Flèche Run entière ? Enregistre.
+
+**✅ TU DOIS VOIR**\
+Sur la face avant, seulement : `Image PNG`, `Executable MATLAB`, `Seuils`, `Options`, `Image Originale`, `Matrice reconnue`, `Diagnostic`, `error out`.
+
+**💡 ON GARDE**\
+`Matrice reconnue` (les tests la comparent), `Diagnostic` (messages d'OCR et de MATLAB : affichage des erreurs) et `Executable MATLAB` (si MATLAB n'est pas trouvé sur la VM ; addendum : « Matlab … pas dans le bon chemin »).
+
+**Partie 2 — l'image**
+
+6.  Face avant : clique une fois sur la zone d'image `Image Originale`. Tire son coin en bas à droite pour l'agrandir.
+7.  Lance le VI avec `Binaro_5x6_Bad.png` (la plus grande image : 862 × 676 pixels). Une erreur est normale ; regarde seulement l'image.
+8.  Si des barres de défilement apparaissent, agrandis encore. Recommence jusqu'à ce qu'il n'y en ait plus.
+9.  Range la face avant pour que tout tienne sur l'écran de la VM. Enregistre.
 
 ## L12 Valeurs par défaut
 
@@ -751,7 +768,7 @@ Les images PNG du cours, le dossier `temp`, les dossiers `.git`, `.vs`, `x64`.
 1.  Ouvre `temp\docs\Documentation_projet.docx` dans Word et remplace les six `……` : versions de Windows, Visual Studio, MATLAB et LabVIEW (fiche A2), code d'erreur du test T7, noms des outils IA utilisés.
 2.  **File › Save As** → type **PDF** → nom `Documentation_projet.pdf`, dans le dossier de rendu.
 3.  Exporte en PDF **toutes** les conversations avec l'IA (ChatGPT, Claude, Codex…) et mets-les dans un sous-dossier `Transcripts_IA` du dossier de rendu.
-4.  Vérifie que `Resultats` contient un sous-dossier par image testée (T1 à T7, T19).
+4.  Vérifie que `Resultats` contient un sous-dossier par image de Moodle (T1, T2, T4 à T7, T19).
 5.  Clic droit sur le dossier `Pedelaborde_MugnierDeAlmeida_Pical` → **Send to › Compressed (zipped) folder**.
 6.  Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).
 7.  Dépose le zip sur Moodle (seule la dernière soumission compte).
@@ -770,8 +787,8 @@ Tout le monde · sur la VM, dans le dossier de la partie E · 1 heure
 | ✓ | \# | Entrée / manipulation | Tu dois voir |
 |----|----|----|----|
 | ☐ | T1 | `Binairo_6x6.png`, deux options cochées | « Matrice reconnue » = **matrice A** (page suivante). Le PDF `Binairo_6x6.pdf` s'ouvre, résolu, même solution que Moodle. error out vide. |
-| ☐ | T2 | `Binairo_6x6_rect.v2.png` | Taille grille = **6**. Matrice A. PDF résolu. |
-| ☐ | T3 | `Binairo_8x8.png` | **Matrice B**. PDF résolu, même solution que `Binairo_8x8.pdf` de Moodle. |
+| ☐ | T2 | `Binairo_6x6_rect.v2.png` | Matrice A (6 lignes). PDF résolu. |
+| ☐ | T3 | `Binairo_8x8.png` (plus sur Moodle : test seulement, pas de résultats à garder) | **Matrice B**. PDF résolu, même solution que `Binairo_8x8.pdf` de Moodle. |
 | ☐ | T4 | `Binairo_8x8b.png` (nouvelle image du 25.11) | Matrice B. PDF résolu. |
 | ☐ | T5 | `Binairo_4x4_Bad_cropped.png` (image recadrée du 1.12) | PDF avec quatre `0` et **== Error ==**. error out **vide** (c'est un bon résultat). |
 | ☐ | T6 | `Binaro_5x6_Bad_cropped.png` (image recadrée du 1.12) | error out = **-8002**. MATLAB ne se lance pas. Pas de PDF. |
@@ -810,7 +827,7 @@ NaN NaN 0 NaN NaN NaN NaN NaN;\
 NaN 0 NaN NaN NaN NaN 0 0;
 
 **⚠️ GARDER LES RÉSULTATS (demandé dans le zip)**\
-Après **chacun** des tests T1 à T7 et T19, et **avant** le suivant : copie ceux qui existent parmi `Cell.bin`, `CellValue.txt`, `solve.m` et le PDF dans `Resultats\<nom de l'image>\` (une image en erreur n'a ni `solve.m` ni PDF : c'est normal).
+Après **chacun** des tests T1, T2, T4 à T7 et T19 (les 7 images de Moodle), et **avant** le suivant : copie ceux qui existent parmi `Cell.bin`, `CellValue.txt`, `solve.m` et le PDF dans `Resultats\<nom de l'image>\` (une image en erreur n'a ni `solve.m` ni PDF : c'est normal).
 
 # G. Si quelque chose ne marche pas
 
@@ -826,7 +843,7 @@ Les problèmes les plus probables et quoi faire
 | **« Le fichier est d'une version plus récente »** | La VM a une version plus ancienne de LabVIEW : fais la fiche L13. |
 | **error out = -8007 (MATLAB)** | Lis l'indicateur **Diagnostic** : il contient le message de MATLAB. Vérifie que les 2 fichiers `.m` sont dans le dossier du VI et que `where matlab` trouve MATLAB (fiche A2). |
 | **error out = -8005 (OCR)** | Lis **Diagnostic** : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB. |
-| **Taille grille ≠ 6 avec `Binairo_6x6_rect.v2.png`** | Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (`temp/Recette_LabVIEW_Binairo_audit-16-11`). |
+| **« Matrice reconnue » n'a pas 6 lignes avec `Binairo_6x6_rect.v2.png`** | Les traits gris fins de cette image ne sont pas vus. Envoie une capture à la personne C / MATLAB : la correction est décrite au §7.6 de l'ancienne recette (`temp/Recette_LabVIEW_Binairo_audit-16-11`). |
 | **Le PDF ne s'ouvre pas tout seul** | Le PDF existe quand même (error out vide) ? Alors note-le ; la solution de secours est de l'ouvrir depuis LabVIEW avec System Exec : `cmd /c start "" "<chemin du pdf>"`. |
 
 **🛑 DANS TOUS LES CAS**\
@@ -847,3 +864,4 @@ Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHu
 | ☐ | vérification d'OCR.exe, code -8004 (L4) | ☐ | valeurs par défaut 88 / 90 / 90 (L12, test T15) |
 | ☐ | étiquettes (L7) et commentaires (L9) | ☐ | MATLAB pas lancé si décoché (L15, test T12) |
 | ☐ | `solve.m` simple (L14) | ☐ | `TexteCheminValide.vi` retiré (L6) |
+| ☐ | face avant sans les 6 éléments en trop (L11) |  |  |
