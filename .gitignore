@@ -6,3 +6,4 @@ build/
 *.ilk
 *.idb
 *.vcxproj.user
+x64/

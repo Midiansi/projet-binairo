@@ -65,6 +65,9 @@
   .R .done li { font-size: 10pt; line-height: 1.35; padding: 2px 0 2px 26px; } .R .done li::before { font-size: 13pt; }
   .c9 td:nth-child(2) code, .c9 td:nth-child(4) code { white-space: nowrap; } .c9 td { padding: 3px 5px; }
   .fill { display: inline-block; min-width: 190px; border-bottom: 1px solid #555; }
+  .flow.compact { gap: 2px; margin: 6px 0 10px; } .flow.compact div { font-size: 11pt; padding: 5px 12px; } .flow.compact .arrow { font-size: 10pt; }
+  .R .done li { font-size: 9.4pt; line-height: 1.3; }
+  .R .task { padding: 5px 12px 1px; margin: 0 0 6px; }
 </style>
 </head>
 <body>
@@ -72,7 +75,7 @@
 <!-- ===================================================== COUVERTURE -->
 <section class="cover A">
   <h1>Binairo 2026</h1>
-  <p class="sub">Ce qu'il reste à faire sur le code — recette pas à pas<br>Version du 29 novembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Raphaël Pical</p>
+  <p class="sub">Ce qu'il reste à faire sur le code — recette pas à pas<br>Version du 29 novembre 2026, mise à jour le 9 décembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Raphaël Pical</p>
 
   <div class="box info big"><b>💡 COMMENT UTILISER CE DOCUMENT</b>
     <ol>
@@ -103,18 +106,18 @@
 <section class="part A">
   <div class="band"><h1>Vue d'ensemble</h1><p>Qui fait quoi, où, dans quel ordre</p></div>
 
-  <div class="flow">
+  <div class="flow compact">
     <div style="background:#1d8a4e"><b>0. Déjà fait par la personne C / MATLAB</b> — audit complet, code C et MATLAB, tests, cette recette ✔</div>
     <div class="arrow">↓</div>
     <div style="background:var(--a)"><b>A. Préparer</b> — récupérer les fichiers, noter les versions de la VM (15 min)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--c)"><b>B. C</b> — personne C — projet Visual Studio + OCR.exe + tests, sur la VM (30 min)</div>
+    <div style="background:var(--c)"><b>B. C</b> — personne C — compiler OCR.exe (projet fourni) + tests, sur la VM (20 min)</div>
     <div class="arrow">↓</div>
     <div style="background:var(--m)"><b>C. MATLAB</b> — personne MATLAB — lancer les tests, sur la VM (15 min)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--l)"><b>D. LabVIEW</b> — personne LabVIEW — 14 corrections dans les VIs (3 à 4 h)</div>
+    <div style="background:var(--l)"><b>D. LabVIEW</b> — personne LabVIEW — 15 corrections dans les VIs (3 à 4 h)</div>
     <div class="arrow">↓</div>
-    <div style="background:var(--t)"><b>E. Assembler</b> le dossier, puis <b>F. Tests finaux</b> sur la VM (1 h)</div>
+    <div style="background:var(--t)"><b>E. Assembler</b> le dossier (script), puis <b>F. Tests finaux</b> sur la VM (1 h)</div>
   </div>
 
   <table>
@@ -123,12 +126,20 @@
     <tr><td><b>A. Préparer</b></td><td>tout le monde</td><td>VM + ordinateur perso</td><td>A1, A2, A3</td></tr>
     <tr><td><b>B. C</b></td><td>personne C</td><td>VM Windows</td><td>C8, C9</td></tr>
     <tr><td><b>C. MATLAB</b></td><td>personne MATLAB</td><td>VM Windows</td><td>M5, M6</td></tr>
-    <tr><td><b>D. LabVIEW</b></td><td>personne LabVIEW</td><td>Mac (LabVIEW 2026), puis VM</td><td>L1 à L14</td></tr>
-    <tr><td><b>E. Assembler</b></td><td>tout le monde</td><td>VM</td><td>E1</td></tr>
-    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T18</td></tr>
+    <tr><td><b>D. LabVIEW</b></td><td>personne LabVIEW</td><td>Mac (LabVIEW 2026), puis VM</td><td>L1 à L15</td></tr>
+    <tr><td><b>E. Assembler</b></td><td>tout le monde</td><td>VM</td><td>E1, E2</td></tr>
+    <tr><td><b>F. Tests finaux</b></td><td>tout le monde</td><td>VM</td><td>T1 à T20</td></tr>
   </table>
 
-  <div class="box voir"><b>✅ DÉJÀ FAIT PAR LA PERSONNE C / MATLAB</b>Tout le code C et MATLAB est terminé, simplifié et testé. Le détail est à la partie 0, juste après cette page.</div>
+  <div class="box voir" style="font-size:9.6pt"><b>🆕 CE QUI A CHANGÉ LE 9 DÉCEMBRE</b>
+    <ul style="margin:2px 0 0">
+      <li><b>C8</b> : le projet Visual Studio est fourni (<code>c\OCR.sln</code>) : on l'ouvre et on compile.</li>
+      <li><b>M6 + nouvelle fiche L15</b> : le professeur a tranché (Ed #70) : « Solve with Matlab » décoché = MATLAB <b>pas lancé</b>.</li>
+      <li><b>E1</b> : le dossier de rendu est créé par le script <code>temp\outils\assembler_rendu.bat</code>. <b>E2</b> : remise du zip.</li>
+      <li><b>Tests</b> : T5 et T6 avec les images recadrées du 1.12 ; T12 modifié ; nouveaux T19 (smiley, 3.12) et T20.</li>
+      <li><b>Documentation</b> rédigée (<code>temp/docs/Documentation_projet.md</code>) ; <b>partie H</b> faite par un script.</li>
+    </ul>
+  </div>
 
   <div class="box att"><b>⚠️ LES DEUX FICHES LES PLUS IMPORTANTES</b>
     <ul>
@@ -175,9 +186,10 @@
   </div>
 
   <div class="task">
-    <h2><span class="id">0.4</span> Documents</h2>
+    <h2><span class="id">0.4</span> Documents et outils</h2>
     <ul class="done">
       <li>Brouillon de documentation mis à jour, et rédaction de cette recette (codes d'erreur, descriptions de VIs, commentaires, icônes, tests finaux).</li>
+      <li><b>9.12</b> : projet Visual Studio prêt (<code>c/OCR.sln</code>) ; documentation rédigée ; scripts <code>temp/outils</code> (partie H, fiche E1) ; les 3 nouvelles images de Moodle simulées (voir T5, T6, T19) ; Ed #70 → fiche <b>L15</b>.</li>
     </ul>
   </div>
 </section>
@@ -266,36 +278,27 @@
 
 <!-- ===================================================== PARTIE B : C -->
 <section class="part C">
-  <div class="band"><h1>B. Le programme C</h1><p>Personne C · sur la VM Windows · 30 minutes</p></div>
+  <div class="band"><h1>B. Le programme C</h1><p>Personne C · sur la VM Windows · 20 minutes</p></div>
 
   <div class="task">
-    <h2><span class="id">C8</span> Fabriquer OCR.exe avec Visual Studio</h2>
-    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 20 min</span><span><b>Fichiers :</b> dossier <code>c</code></span></div>
-    <p class="why"><b>Pourquoi :</b> le professeur veut l'exécutable Windows <b>et</b> les fichiers du projet Visual Studio.</p>
+    <h2><span class="id">C8</span> Compiler OCR.exe avec Visual Studio</h2>
+    <div class="meta"><span><b>Où :</b> VM Windows</span><span><b>Durée :</b> 10 min</span><span><b>Fichiers :</b> dossier <code>c</code></span></div>
+    <p class="why"><b>Pourquoi :</b> le professeur veut l'exécutable Windows <b>et</b> les fichiers du projet Visual Studio. Le projet est déjà prêt dans le dossier <code>c</code>, avec tous les réglages (Release x64, Warning Level 4, Compile as C, Console).</p>
     <ol class="steps">
-      <li>Crée un dossier <code>OCR</code> (par exemple dans Documents).</li>
-      <li>Copie dedans les <b>4 fichiers</b> du dossier <code>c</code> : <code>main.c</code>, <code>reconnaissance.c</code>, <code>reconnaissance.h</code>, <code>FontRasterized_0_1.h</code>.</li>
-      <li>Ouvre Visual Studio → <span class="ui">Create a new project</span>.</li>
-      <li>Choisis <span class="ui">Empty Project</span> (celui avec le logo C++) → <span class="ui">Next</span>.</li>
-      <li>Project name : <span class="copy" style="display:inline-block">OCR</span>. Location : le dossier <b>qui contient</b> ton dossier <code>OCR</code>. Coche <span class="ui">Place solution and project in the same directory</span> → <span class="ui">Create</span>.</li>
-      <li>À droite, dans <span class="ui">Solution Explorer</span> : clic droit sur <span class="ui">Source Files</span> → <span class="ui">Add › Existing Item…</span> → choisis <code>main.c</code> et <code>reconnaissance.c</code> → <span class="ui">Add</span>.</li>
-      <li>Clic droit sur <span class="ui">Header Files</span> → <span class="ui">Add › Existing Item…</span> → choisis les <b>2 fichiers</b> <code>.h</code> → <span class="ui">Add</span>.</li>
-      <li>En haut, dans les deux listes déroulantes : choisis <span class="ui">Release</span> et <span class="ui">x64</span>.</li>
-      <li>Menu <span class="ui">Project › Properties</span>. En haut de la fenêtre : Configuration = <span class="ui">Release</span>, Platform = <span class="ui">x64</span>.</li>
-      <li><span class="ui">C/C++ › General › Warning Level</span> = <span class="ui">Level4 (/W4)</span>.</li>
-      <li><span class="ui">C/C++ › Advanced › Compile As</span> = <span class="ui">Compile as C Code (/TC)</span>.</li>
-      <li><span class="ui">Linker › System › SubSystem</span> = <span class="ui">Console</span> → <span class="ui">OK</span>.</li>
+      <li>Copie tout le dossier <code>c</code> du projet sur la VM (par exemple dans Documents).</li>
+      <li>Double-clique sur <code>c\OCR.sln</code> : Visual Studio s'ouvre avec le projet <b>OCR</b>.</li>
+      <li>En haut, les deux listes déroulantes affichent <span class="ui">Release</span> et <span class="ui">x64</span> (ce sont les seules).</li>
       <li>Menu <span class="ui">Build › Build Solution</span>.</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>En bas, dans la fenêtre Output : <code>1 succeeded, 0 failed</code> et <b>aucun warning</b>. Le fichier <code>OCR.exe</code> est dans <code>OCR\x64\Release\</code>.</div>
-    <div class="box stop"><b>🛑 SI UN WARNING OU UNE ERREUR APPARAÎT</b>Note la ligne exacte (fichier et numéro de ligne) avant de corriger quoi que ce soit.</div>
-    <ol class="steps" start="14" style="counter-reset: s 13">
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>En bas, dans la fenêtre Output : <code>1 succeeded, 0 failed</code> et <b>aucun warning</b>. Le fichier <code>OCR.exe</code> est dans <code>c\x64\Release\</code>.</div>
+    <div class="box stop"><b>🛑 SI VISUAL STUDIO PROPOSE « RETARGET PROJECTS » OU AFFICHE MSB8020</b>Clique <span class="ui">OK</span> (ou menu <span class="ui">Project › Retarget solution</span> → <span class="ui">OK</span>), puis refais <span class="ui">Build › Build Solution</span>.<br><b>Un warning ou une erreur :</b> note la ligne exacte (fichier et numéro de ligne) et envoie-la à la personne C / MATLAB.</div>
+    <ol class="steps" start="5" style="counter-reset: s 4">
       <li>Petit test : copie <code>OCR.exe</code> et le fichier Moodle <code>Cell0.bin</code> dans un même dossier.</li>
       <li>Dans l'Explorateur, clique dans la barre d'adresse de ce dossier, tape <code>cmd</code>, <kbd>Entrée</kbd>.</li>
       <li>Tape <span class="copy" style="display:inline-block">OCR.exe Cell0.bin 88 90 90</span> puis <kbd>Entrée</kbd>, puis <span class="copy" style="display:inline-block">type CellValue.txt</span> puis <kbd>Entrée</kbd>.</li>
     </ol>
     <div class="box voir"><b>✅ TU DOIS VOIR</b><code>d:'0', 97.167969%</code></div>
-    <div class="box att"><b>⚠️ À GARDER POUR LE RENDU</b><code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code>, les 4 fichiers C et <code>OCR.exe</code>.<br><b>Ne pas</b> garder les dossiers <code>x64</code> et <code>.vs</code>.</div>
+    <div class="box info"><b>💡 POUR LE RENDU</b>Le script de la fiche E1 prend lui-même <code>OCR.exe</code>, les 3 fichiers du projet et les 4 fichiers C. Laisse <code>OCR.exe</code> dans <code>c\x64\Release\</code>.</div>
   </div>
 
   <div class="task">
@@ -351,10 +354,11 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     </ol>
   </div>
 
- Décider : « Solve with Matlab » décoché</h2>
-    <div class="meta"><span><b>Qui :</b> toute l'équipe</span><span><b>Durée :</b> 2 min</span></div>
-    <p class="why">Aujourd'hui, si on décoche « Solve with Matlab », MATLAB est quand même lancé et fabrique un PDF de la grille <b>non résolue</b> (seulement les chiffres de départ).</p>
-    <div class="box info"><b>💡 RECOMMANDATION</b>Garder ce comportement (la donnée, slide 26, dit que le script dépend de cette option) et l'écrire tel quel dans la documentation.<br><br>Décision de l'équipe : <span class="fill" style="min-width:330px"></span></div>
+  <div class="task">
+    <h2><span class="id">M6</span> « Solve with Matlab » décoché : décidé par le professeur</h2>
+    <div class="meta"><span><b>Qui :</b> rien à faire ici</span><span><b>Source :</b> forum Ed #70 (3.12)</span></div>
+    <p class="why">Le professeur a répondu : selon le choix de l'utilisateur, MATLAB est appelé <b>ou non</b>. Décoché → MATLAB n'est <b>pas lancé</b> : ni <code>solve.m</code> ni PDF, seule la matrice reconnue s'affiche.</p>
+    <div class="box info"><b>💡 CE QUI CHANGE</b>Aujourd'hui MATLAB est lancé même quand l'option est décochée. La correction est la nouvelle fiche <b>L15</b> (personne LabVIEW). La documentation décrit déjà le nouveau comportement.</div>
   </div>
 </section>
 
@@ -385,6 +389,7 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
     <tr><td><b>L10</b></td><td>Une icône différente pour chaque VI</td><td>30 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L11</b></td><td>Agrandir l'image de la face avant</td><td>5 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L12</b></td><td>Valeurs par défaut</td><td>5 min</td><td class="ck">☐</td></tr>
+    <tr><td><b>L15</b></td><td><b>Nouveau</b> : MATLAB pas lancé si « Solve with Matlab » est décoché (<b>avant</b> L13)</td><td>20 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L13</b></td><td><b>En dernier</b> : convertir pour LabVIEW 2025 (si fiche A3)</td><td>10 min</td><td class="ck">☐</td></tr>
     <tr><td><b>L14</b></td><td>Facultatif : un <code>solve.m</code> plus propre</td><td>15 min</td><td class="ck">☐</td></tr>
   </table>
@@ -705,10 +710,35 @@ DisplayBinairo(B, S, 'Binairo_4x4_Bad.png', ok)</pre>
   </div>
 
   <div class="task">
+    <h2><span class="id">L15</span> MATLAB pas lancé si « Solve with Matlab » est décoché</h2>
+    <div class="meta"><span><b>Fichier :</b> BinairoSolver.vi</span><span><b>Durée :</b> 20 min</span><span><b>Source :</b> forum Ed #70 (3.12)</span><span><b>Quand :</b> après L12, <b>avant</b> L13</span></div>
+    <p class="why"><b>Pourquoi :</b> le professeur veut que MATLAB ne soit pas appelé quand l'option est décochée. Aujourd'hui il est toujours appelé.</p>
+    <ol class="steps">
+      <li>Ouvre <b>BinairoSolver.vi</b>, diagramme. Repère les trois icônes <b>GenererScript</b>, <b>LancerMatlab</b> et <b>VerifierPDF</b> : elles se suivent sur le fil d'erreur.</li>
+      <li>Si elles sont serrées contre d'autres icônes, déplace-les un peu pour faire de la place autour (les fils suivent).</li>
+      <li>Clic droit dans le blanc → loupe <span class="ui">Search</span> → tape <span class="copy" style="display:inline-block">Case Structure</span> → double-clic sur le résultat.</li>
+      <li>Clique-glisse un rectangle qui entoure <b>les trois icônes, et rien d'autre</b>. LabVIEW les met dans le cas <b>True</b> du nouveau cadre.</li>
+    </ol>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b>Un cadre autour des trois icônes, avec « True ▼ » en haut. Là où les fils traversent le bord du cadre, il y a des petits carrés (tunnels).</div>
+    <ol class="steps" start="5" style="counter-reset: s 4">
+      <li>Pose un <b>Unbundle By Name</b> (loupe, tape <span class="copy" style="display:inline-block">Unbundle By Name</span>) à gauche du cadre.</li>
+      <li>Relie le fil <b>Options</b> (le fil du cluster d'options qui entre dans GenererScript) à l'entrée de l'Unbundle By Name.</li>
+      <li>Clique sur le nom affiché par l'Unbundle By Name et choisis <code>resoudre</code>.</li>
+      <li>Relie sa sortie au petit sélecteur <b>?</b> sur le bord gauche du cadre.</li>
+      <li>Clique sur les flèches du sélecteur pour afficher le cas <b>False</b> (il est vide).</li>
+      <li>Dans False : relie le tunnel d'<b>erreur</b> de gauche au tunnel d'erreur de droite.</li>
+      <li>Chaque autre tunnel de droite resté <b>blanc</b> (creux) : clic droit dessus → <span class="ui">Use Default If Unwired</span>.</li>
+      <li><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>B</kbd>. Flèche Run entière ? Enregistre.</li>
+    </ol>
+    <div class="box att"><b>⚠️ NE PAS</b>mettre les deux <b>SupprimerResultat</b> dans le cadre : l'ancien <code>solve.m</code> et l'ancien PDF doivent toujours être supprimés.</div>
+    <div class="box voir"><b>✅ TEST</b>Décoche « Solve with Matlab », lance avec <code>Binairo_6x6.png</code> : la matrice reconnue s'affiche, error out vide, MATLAB ne se lance pas, aucun <code>solve.m</code> ni PDF dans le dossier. <b>Recoche ensuite l'option</b> (fiche L12).</div>
+  </div>
+
+  <div class="task">
     <h2><span class="id">L13</span> Convertir pour LabVIEW 2025 — <span style="color:#c62828">TOUT À LA FIN</span></h2>
     <div class="meta"><span><b>Seulement si</b> la fiche A3 dit « LabVIEW 2025 »</span><span><b>Où :</b> Mac</span><span><b>Durée :</b> 10 min</span></div>
     <ol class="steps">
-      <li>Vérifie que les fiches L1 à L12 sont toutes cochées.</li>
+      <li>Vérifie que les fiches L1 à L12 et L15 sont toutes cochées.</li>
       <li>Ouvre <code>Binairo.lvproj</code>.</li>
       <li>Dans la fenêtre du <b>projet</b> : menu <span class="ui">File › Save for Previous Version…</span>.</li>
       <li>Choisis la version notée à la fiche A2 (par ex. <b>2025 Q3</b>) → <span class="ui">Save</span>.</li>
@@ -743,7 +773,7 @@ else
 end</pre>
     <ol class="steps" start="3" style="counter-reset: s 2">
       <li>Trouve les deux <b>Select</b> qui sortent aujourd'hui <code>true</code> / <code>false</code>.</li>
-      <li>Select de <b>resoudre</b> : constante du haut (True) = <code>[S, ok] = SolveBinairo(B);</code> ; constante du bas (False) = <code>S = B;</code> puis <kbd>Entrée</kbd> puis <code>ok = GrilleBinairoValide(B);</code></li>
+      <li>Select de <b>resoudre</b> : les deux constantes (True et False) = <code>[S, ok] = SolveBinairo(B);</code> (depuis L15, <code>solve.m</code> n'est écrit que si l'option est cochée).</li>
       <li>Select de <b>afficherPDF</b> : True = <code>uiopen(CheminPdfBinairo(fichierSource), 1);</code> ; False = rien (texte vide).</li>
       <li>Enregistre. Lance BinairoSolver.vi avec <code>Binairo_6x6.png</code>, puis ouvre <code>solve.m</code> avec le Bloc-notes.</li>
     </ol>
@@ -755,22 +785,33 @@ end</pre>
 <section class="part T">
   <div class="band"><h1>E. Assembler le dossier</h1><p>Tout le monde · sur la VM · 10 minutes</p></div>
   <div class="task">
-    <h2><span class="id">E1</span> Tout mettre dans UN seul dossier</h2>
-    <p class="why"><b>Pourquoi :</b> BinairoSolver.vi cherche OCR.exe et les fichiers <code>.m</code> <b>dans son propre dossier</b>. S'ils sont ailleurs, rien ne marche.</p>
+    <h2><span class="id">E1</span> Créer le dossier de rendu avec le script</h2>
+    <p class="why"><b>Pourquoi :</b> BinairoSolver.vi cherche OCR.exe et les fichiers <code>.m</code> <b>dans son propre dossier</b>. S'ils sont ailleurs, rien ne marche. Le script copie tout au bon endroit.</p>
     <ol class="steps">
-      <li>Crée un dossier <span class="copy" style="display:inline-block">Pedelaborde_MugnierDeAlmeida_Pical</span></li>
-      <li>Mets dedans <b>tous</b> les VIs (20), les 4 fichiers <code>.ctl</code> et <code>Binairo.lvproj</code> (version convertie si fiche L13).</li>
-      <li>Mets dedans <code>OCR.exe</code> (fiche C8).</li>
-      <li>Mets dedans les <b>4 fichiers</b> <code>.m</code> du dossier <code>matlab</code>.</li>
-      <li>Crée un sous-dossier <code>OCR</code> avec <code>OCR.sln</code>, <code>OCR.vcxproj</code>, <code>OCR.vcxproj.filters</code> et les 4 fichiers C.</li>
+      <li>Sur la VM, dans le projet dézippé, ouvre le dossier <code>temp\outils</code> dans l'Explorateur.</li>
+      <li>Clique dans la barre d'adresse, tape <code>cmd</code>, <kbd>Entrée</kbd>.</li>
+      <li>Tape <span class="copy" style="display:inline-block">assembler_rendu.bat</span> puis <kbd>Entrée</kbd>. <b>Si fiche L13</b> : tape plutôt <code>assembler_rendu.bat "</code><i>chemin du dossier converti</i><code>"</code> (par ex. <code>"C:\Users\…\Binairo_LV2025"</code>).</li>
     </ol>
-    <div class="box voir"><b>✅ TU DOIS VOIR</b>
+    <div class="box voir"><b>✅ TU DOIS VOIR</b><code>Dossier cree</code>, puis <code>VIs : 20</code>, <code>.ctl : 4</code>, <code>.m : 4</code>, <code>dossier OCR : 7 fichiers</code>. À la racine du projet :
 <pre style="margin:4px 0 0">Pedelaborde_MugnierDeAlmeida_Pical\
    BinairoSolver.vi   + 19 autres .vi   + 4 .ctl   + Binairo.lvproj
    OCR.exe
    SolveBinairo.m   GrilleBinairoValide.m   DisplayBinairo.m   CheminPdfBinairo.m
-   OCR\   (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)</pre></div>
+   OCR\         (OCR.sln, OCR.vcxproj, OCR.vcxproj.filters, 4 fichiers C)
+   Resultats\   (vide : rempli pendant la partie F)</pre></div>
+    <div class="box stop"><b>🛑 SI LE SCRIPT ÉCRIT « ERREUR »</b><code>OCR.exe introuvable</code> → fais la fiche C8. <code>BinairoSolver.vi introuvable</code> → vérifie le chemin du dossier converti. <code>le dossier existe deja</code> → renomme l'ancien dossier.<br>Si le script ne se lance pas du tout : crée le dossier à la main, comme dans le cadre vert.</div>
     <div class="box att"><b>⚠️ NE PAS METTRE</b>Les images PNG du cours, le dossier <code>temp</code>, les dossiers <code>.git</code>, <code>.vs</code>, <code>x64</code>.</div>
+  </div>
+
+  <div class="task">
+    <h2><span class="id">E2</span> Remettre le projet — après la partie F</h2>
+    <ol class="steps">
+      <li>Exporte la documentation en PDF (<code>temp/docs/Documentation_projet.md</code>, cases « À COMPLÉTER » remplies) et mets <code>Documentation_projet.pdf</code> dans le dossier de rendu.</li>
+      <li>Vérifie que <code>Resultats</code> contient un sous-dossier par image testée (T1 à T7, T19).</li>
+      <li>Clic droit sur le dossier <code>Pedelaborde_MugnierDeAlmeida_Pical</code> → <span class="ui">Send to › Compressed (zipped) folder</span>.</li>
+      <li>Dézippe ce zip dans un autre dossier et refais le test T1 depuis là (addendum : « testez que votre archive fonctionne »).</li>
+      <li>Dépose le zip sur Moodle (seule la dernière soumission compte).</li>
+    </ol>
   </div>
 </section>
 
@@ -793,20 +834,22 @@ end</pre>
     <tr><td class="ck">☐</td><td>T2</td><td><code>Binairo_6x6_rect.v2.png</code></td><td>Taille grille = <b>6</b>. Matrice A. PDF résolu.</td></tr>
     <tr><td class="ck">☐</td><td>T3</td><td><code>Binairo_8x8.png</code></td><td><b>Matrice B</b>. PDF résolu, même solution que <code>Binairo_8x8.pdf</code> de Moodle.</td></tr>
     <tr><td class="ck">☐</td><td>T4</td><td><code>Binairo_8x8b.png</code> (nouvelle image du 25.11)</td><td>Matrice B. PDF résolu.</td></tr>
-    <tr><td class="ck">☐</td><td>T5</td><td><code>Binairo_4x4_Bad.png</code></td><td>PDF avec quatre <code>0</code> et <b>== Error ==</b>. error out <b>vide</b> (c'est un bon résultat).</td></tr>
-    <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad.png</code></td><td>error out = <b>-6105</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
-    <tr><td class="ck">☐</td><td>T7</td><td><code>BadBinairo.png</code> (fichier Word renommé)</td><td>Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas.</td></tr>
+    <tr><td class="ck">☐</td><td>T5</td><td><code>Binairo_4x4_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>PDF avec quatre <code>0</code> et <b>== Error ==</b>. error out <b>vide</b> (c'est un bon résultat).</td></tr>
+    <tr><td class="ck">☐</td><td>T6</td><td><code>Binaro_5x6_Bad_cropped.png</code> (image recadrée du 1.12)</td><td>error out = <b>-6105</b>. MATLAB ne se lance pas. Pas de PDF.</td></tr>
+    <tr><td class="ck">☐</td><td>T7</td><td><code>BadBinairo.png</code> (fichier Word renommé)</td><td>Une erreur de « Read PNG File » dans error out. MATLAB ne se lance pas. <b>Note le code</b> : il va dans la documentation.</td></tr>
     <tr><td class="ck">☐</td><td>T8</td><td>Renomme <code>OCR.exe</code> en <code>OCR_.exe</code>, lance T1</td><td>error out = <b>-7011</b>. <b>Puis remets le nom <code>OCR.exe</code>.</b></td></tr>
     <tr><td class="ck">☐</td><td>T9</td><td>Champ « Executable MATLAB » = un <code>matlab.exe</code> qui n'existe pas</td><td>error out = <b>-7008</b> ou <b>-7009</b>, message clair. <b>Puis vide le champ.</b></td></tr>
     <tr><td class="ck">☐</td><td>T10</td><td>Renomme <code>DisplayBinairo.m</code> en <code>DisplayBinairo_.m</code>, lance T1</td><td>error out = <b>-7008</b>, le message de MATLAB est dans Diagnostic. <b>Puis remets le nom.</b></td></tr>
     <tr><td class="ck">☐</td><td>T11</td><td>Seuil vide = <b>0</b>, lance T1</td><td>error out = <b>-7004</b>. OCR ne se lance pas. <b>Puis remets 88.</b></td></tr>
-    <tr><td class="ck">☐</td><td>T12</td><td>Options : ☑☐, puis ☐☑, puis ☐☐</td><td>☑☐ : PDF résolu, pas ouvert. ☐☑ : PDF non résolu, ouvert. ☐☐ : PDF non résolu, pas ouvert.</td></tr>
+    <tr><td class="ck">☐</td><td>T12</td><td>Options : ☑☐, puis ☐☑, puis ☐☐</td><td>☑☐ : PDF résolu, pas ouvert. ☐☑ et ☐☐ : MATLAB <b>ne se lance pas</b> (fiche L15), ni <code>solve.m</code> ni PDF, matrice A affichée, error out vide.</td></tr>
     <tr><td class="ck">☐</td><td>T13</td><td>Copie tout le dossier dans un chemin <b>avec un espace</b> (ex. <code>Test Binairo</code>), refais T1</td><td>Pareil que T1.</td></tr>
     <tr><td class="ck">☐</td><td>T14</td><td>Refais T1 avec le PDF <b>encore ouvert</b></td><td>Ça marche, <b>ou</b> une erreur claire (fichier verrouillé). Dans ce cas, écrire dans la documentation : « fermer le PDF avant de relancer ».</td></tr>
     <tr><td class="ck">☐</td><td>T15</td><td>Ferme LabVIEW, rouvre BinairoSolver.vi</td><td>Valeurs de la fiche L12, aucune flèche cassée.</td></tr>
     <tr><td class="ck">☐</td><td>T16</td><td>Seuils <b>1 / 1 / 1</b> (vide, zero, un), <code>Binairo_6x6.png</code> — <b>vérifie la fiche L5</b></td><td>LabVIEW <b>ne s'arrête pas</b> : pas d'erreur -7006, des lignes <code>OCR avertissement</code> dans Diagnostic, MATLAB lancé, PDF avec <b>== Error ==</b> (toutes les cases sont lues comme des chiffres). <b>Puis remets 88 / 90 / 90.</b></td></tr>
     <tr><td class="ck">☐</td><td>T17</td><td>Seuils <b>99 / 99 / 99</b>, <code>Binairo_6x6.png</code></td><td>error out = <b>-7006</b> à la <b>ligne 0, colonne 1</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas. <b>Puis remets 88 / 90 / 90.</b></td></tr>
     <tr><td class="ck">☐</td><td>T18</td><td>Crée un <b>dossier</b> nommé <code>solve.m</code> dans le dossier du VI, lance T1</td><td>error out = <b>-7002</b> (le script ne peut pas être créé), MATLAB ne se lance pas. <b>Puis supprime ce dossier.</b></td></tr>
+    <tr><td class="ck">☐</td><td>T19</td><td><code>Binairo_6x6_smiley.png</code> (3.12, un 0 remplacé par un smiley)</td><td>error out = <b>-7006</b> à la <b>ligne 1, colonne 2</b> ; Diagnostic contient <code>OCR : ni 0, ni 1, ni case vide</code>. MATLAB ne se lance pas.</td></tr>
+    <tr><td class="ck">☐</td><td>T20</td><td>Facultatif : <code>Binairo_4x4_Bad.png</code> puis <code>Binaro_5x6_Bad.png</code> (anciennes images, grandes marges blanches)</td><td>Mêmes résultats que T5 et T6.</td></tr>
   </table>
 
   <div class="avoid">
@@ -829,7 +872,7 @@ NaN NaN NaN NaN 1 NaN 1 NaN;
 NaN NaN 0 NaN NaN NaN NaN NaN;
 NaN 0 NaN NaN NaN NaN 0 0;</pre>
   </div>
-  <div class="box att"><b>⚠️ GARDER LES RÉSULTATS (demandé dans le zip)</b>Après <b>chacun</b> des tests T1 à T5, et <b>avant</b> le suivant : copie <code>Cell.bin</code>, <code>CellValue.txt</code>, <code>solve.m</code> et le PDF dans un dossier <code>Resultats\&lt;nom de l'image&gt;\</code>.</div>
+  <div class="box att"><b>⚠️ GARDER LES RÉSULTATS (demandé dans le zip)</b>Après <b>chacun</b> des tests T1 à T7 et T19, et <b>avant</b> le suivant : copie ceux qui existent parmi <code>Cell.bin</code>, <code>CellValue.txt</code>, <code>solve.m</code> et le PDF dans <code>Resultats\&lt;nom de l'image&gt;\</code> (une image en erreur n'a ni <code>solve.m</code> ni PDF : c'est normal).</div>
 </section>
 
 <!-- ===================================================== PARTIE G -->
@@ -841,6 +884,7 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
     <tr><td><b>Un nœud « Unbundle By Name » ou « Bundle By Name » est noir</b></td><td>Un nom a changé. Clique sur chaque ligne du nœud et choisis le bon nom dans la liste.</td></tr>
     <tr><td><b>LabVIEW demande « Where is … .vi ? »</b></td><td>Un VI n'est pas dans le même dossier. Remets tous les VIs et <code>.ctl</code> dans le même dossier (partie E), puis rouvre.</td></tr>
     <tr><td><b>Un message affiche « Ã© » ou « Ã¨ »</b></td><td>Il contient un accent tapé sur Mac. Retape-le sans accent.</td></tr>
+    <tr><td><b>Visual Studio : « Retarget Projects » ou erreur MSB8020</b></td><td>Clique OK (ou <span class="ui">Project › Retarget solution</span>), puis <span class="ui">Build › Build Solution</span>.</td></tr>
     <tr><td><b>« Le fichier est d'une version plus récente »</b></td><td>La VM a une version plus ancienne de LabVIEW : fais la fiche L13.</td></tr>
     <tr><td><b>error out = -7008 (MATLAB)</b></td><td>Lis l'indicateur <b>Diagnostic</b> : il contient le message de MATLAB. Vérifie que les 4 fichiers <code>.m</code> sont dans le dossier du VI et que <code>where matlab</code> trouve MATLAB (fiche A2).</td></tr>
     <tr><td><b>error out = -7006 (OCR)</b></td><td>Lis <b>Diagnostic</b> : il dit quelle case (ligne, colonne) et le message d'OCR. Envoie une capture à la personne C / MATLAB.</td></tr>
@@ -853,13 +897,14 @@ NaN 0 NaN NaN NaN NaN 0 0;</pre>
 <!-- ===================================================== PARTIE H -->
 <section class="A avoid" style="margin-top:14px">
   <div class="band" style="padding:9px 16px"><h1 style="font-size:18pt">H. Après vos modifications</h1><p>Vérification des VIs par la personne C / MATLAB</p></div>
-  <p>Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle contrôlera les fichiers VI, même sans LabVIEW :</p>
+  <p>Quand la partie D est finie, la personne LabVIEW met les VIs modifiés sur GitHub (version convertie si L13) et prévient la personne C / MATLAB. Elle lance <code>python3 temp/outils/verifier_vis.py labview</code> (avec <code>--version 25</code> si fiche L13) : le script lit les VIs sans LabVIEW et dit ce qui manque. L5, L12 et L15 se voient seulement en testant (T16, T15, T12).</p>
   <table style="font-size:9.6pt">
-    <tr><td class="ck">☐</td><td>version d'enregistrement (L13)</td><td class="ck">☐</td><td>condition d'erreur de LireCase (L5)</td></tr>
+    <tr><td class="ck">☐</td><td>version d'enregistrement (L13)</td><td class="ck">☐</td><td>condition d'erreur de LireCase (L5, test T16)</td></tr>
     <tr><td class="ck">☐</td><td>« Lanceur fourni » supprimé (L1)</td><td class="ck">☐</td><td>les 22 codes et messages (L6)</td></tr>
     <tr><td class="ck">☐</td><td>seuils <code>vide</code>, <code>zero</code>, <code>un</code> (L2)</td><td class="ck">☐</td><td>une description dans les 20 VIs (L8)</td></tr>
     <tr><td class="ck">☐</td><td>aucun texte accentué (L3)</td><td class="ck">☐</td><td>des icônes toutes différentes (L10)</td></tr>
-    <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -7011 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12)</td></tr>
+    <tr><td class="ck">☐</td><td>vérification d'OCR.exe, code -7011 (L4)</td><td class="ck">☐</td><td>valeurs par défaut 88 / 90 / 90 (L12, test T15)</td></tr>
+    <tr><td class="ck">☐</td><td>étiquettes (L7) et commentaires (L9)</td><td class="ck">☐</td><td>MATLAB pas lancé si décoché (L15, test T12)</td></tr>
   </table>
 </section>
 
