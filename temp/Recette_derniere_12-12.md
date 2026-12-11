@@ -7,11 +7,12 @@ Version du 11 décembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Ra
 
 Même règles que la recette finale (`temp/Recette_finale_29-11.md`) : une case ☐ = une action, compare avec **✅ TU DOIS VOIR**, si ce n'est pas pareil fais une capture d'écran et envoie-la à Romeo.
 
-**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points R1 à R4. Le premier test sur la VM a trouvé R0b (bloquant).
+**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points R1 à R4. Le premier test sur la VM a trouvé R0b et R0c (bloquants).
 
 | Fiche | Qui | Quoi | Durée | ✓ |
 |----|----|----|----|----|
 | **R0b** | LabVIEW | **Obligatoire** : LireCase lit CellValue.txt avec le chemin complet | 5 min | ☐ |
+| **R0c** | LabVIEW | **Obligatoire** : LancerMatlab construit une commande MATLAB correcte | 15 min | ☐ |
 | **R1** | LabVIEW | 3 messages d'erreur à remplacer | 5 min | ☐ |
 | **R2** | LabVIEW | Noms des seuils sans retour à la ligne | 3 min | ☐ |
 | **R3** | LabVIEW | Toute la face avant visible sur l'écran de la VM | 15 min | ☐ |
@@ -52,6 +53,36 @@ Triple-clic sur le fil qui entre dans Lire Texte : il part de la **sortie du Bui
 
 **🛑 SI À L'ÉTAPE 2 LE FIL PART DU BUILD PATH**\
 Ne supprime rien : fais une capture d'écran et envoie-la à Romeo.
+
+## R0c LancerMatlab construit une commande MATLAB correcte (OBLIGATOIRE)
+
+**Fichier :** LancerMatlab.vi · **Durée :** 15 min · **Trouvé le :** 11.12, test T1 sur la VM (après R0b)
+
+**Pourquoi :** T1 lit bien les 36 cases, puis s'arrête sur l'erreur **5** de **System Exec.vi**. La commande envoyée était :
+
+    "C:\...\Pedelaborde_MugnierDeAlmeida_Pical" -wait -sd "" -batch "run('solve.m')"
+
+Windows essaie donc de lancer **le dossier** au lieu de MATLAB. Deux problèmes, apparus avec la fiche L6 (comparaison avec la version GitHub d'avant) :
+
+- les deux entrées du **Format Into String** sont **inversées** : le dossier arrive dans le 1er `%s` (place de MATLAB) et le chemin de MATLAB dans le 2e (place du dossier) ;
+- le cas « champ Executable MATLAB **vide** → lancer `matlab` » a été supprimé avec les deux contrôles enlevés.
+
+1. Ouvre **LancerMatlab.vi**, diagramme. Ctrl+F → **Text** → `-wait -sd` → **Find** : c'est la constante du **Format Into String** `"%s" -wait -sd "%s" -batch "run('solve.m')"`.
+2. Ctrl+H, puis survole les deux fils qui entrent dans ce Format Into String (sous la constante) : l'entrée **1** doit recevoir MATLAB, l'entrée **2** le dossier. Aujourd'hui c'est l'inverse.
+3. Supprime ces deux fils (un clic sur chacun → Suppr), puis Ctrl+B.
+4. Relie le fil du **dossier** à l'entrée **2**.
+5. Pour l'entrée **1**, pose (loupe de la palette) un **Empty String/Path?** et un **Select**.
+   - Relie le fil du chemin **Executable MATLAB** à l'entrée de **Empty String/Path?**, et sa sortie à l'entrée **s** (milieu) du Select.
+   - Clic droit sur l'entrée **t** (haut) du Select → **Create › Constant** → tape `matlab`.
+   - Relie la sortie du **Path To String** (le texte du chemin de MATLAB) à l'entrée **f** (bas) du Select.
+   - Relie la sortie du Select à l'entrée **1** du Format Into String.
+6. Ctrl+B. Flèche Run entière ? Enregistre.
+
+**✅ TEST**\
+Champ « Executable MATLAB » **vide**, T1 : MATLAB se lance, le PDF est créé, error out vide. Puis T9 (un `matlab.exe` qui n'existe pas) : une erreur dans error out, pas de PDF.
+
+**🛑 SI CE N'EST PAS CLAIR**\
+Fais une capture du diagramme de LancerMatlab (plusieurs captures en faisant défiler) et envoie-la à Romeo.
 
 ## R1 Remplacer 3 messages d'erreur
 
