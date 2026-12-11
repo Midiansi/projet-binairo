@@ -7,12 +7,13 @@ Version du 11 décembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Ra
 
 Même règles que la recette finale (`temp/Recette_finale_29-11.md`) : une case ☐ = une action, compare avec **✅ TU DOIS VOIR**, si ce n'est pas pareil fais une capture d'écran et envoie-la à Romeo.
 
-**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points R1 à R4. Le premier test sur la VM a trouvé R0b et R0c (bloquants).
+**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points R1 à R4. Le premier test sur la VM a trouvé R0b, R0c et R0d (bloquants).
 
 | Fiche | Qui | Quoi | Durée | ✓ |
 |----|----|----|----|----|
 | **R0b** | LabVIEW | **Obligatoire** : LireCase lit CellValue.txt avec le chemin complet | 5 min | ☐ |
 | **R0c** | LabVIEW | **Obligatoire** : LancerMatlab construit une commande MATLAB correcte | 15 min | ☐ |
+| **R0d** | LabVIEW | **Obligatoire** : une espace entre les valeurs de la matrice | 3 min | ☐ |
 | **R1** | LabVIEW | 3 messages d'erreur à remplacer | 5 min | ☐ |
 | **R2** | LabVIEW | Noms des seuils sans retour à la ligne | 3 min | ☐ |
 | **R3** | LabVIEW | Toute la face avant visible sur l'écran de la VM | 15 min | ☐ |
@@ -83,6 +84,19 @@ Champ « Executable MATLAB » **vide**, T1 : MATLAB se lance, le PDF est créé,
 
 **🛑 SI CE N'EST PAS CLAIR**\
 Fais une capture du diagramme de LancerMatlab (plusieurs captures en faisant défiler) et envoie-la à Romeo.
+
+## R0d Une espace entre les valeurs de la matrice (OBLIGATOIRE)
+
+**Fichier :** AnalyserResultatOCR.vi · **Durée :** 3 min · **Trouvé le :** 11.12, `solve.m` du test T1
+
+**Pourquoi :** `solve.m` contient `NaN0NaNNaNNaNNaN;` : les valeurs sont collées. MATLAB lit ça comme un seul nom inconnu et s'arrête. BinairoSolver met les textes des cases bout à bout sans séparateur (déjà le cas avant la recette). Le plus simple : chaque valeur se termine par une espace.
+
+1. Ouvre **AnalyserResultatOCR.vi**, diagramme. Les trois constantes roses `0`, `1` et `NaN` sont dans les cas d'une Case Structure (flèches du sélecteur en haut du cadre pour passer d'un cas à l'autre).
+2. Pour chacune : double-clic dans la constante → touche Fin → tape **une espace** → clic à côté.
+3. Enregistre.
+
+**✅ TEST**\
+T1 : « Matrice reconnue » affiche `NaN 0 NaN NaN NaN NaN ;` (valeurs séparées), et `solve.m` aussi.
 
 ## R1 Remplacer 3 messages d'erreur
 
