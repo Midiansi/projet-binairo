@@ -7,10 +7,11 @@ Version du 11 décembre 2026 · Louis Pédelaborde, Romeo Mugnier de Almeida, Ra
 
 Même règles que la recette finale (`temp/Recette_finale_29-11.md`) : une case ☐ = une action, compare avec **✅ TU DOIS VOIR**, si ce n'est pas pareil fais une capture d'écran et envoie-la à Romeo.
 
-**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points ci-dessous. Tout le reste est OK.
+**État au 11.12 au soir :** les VIs sont sur GitHub, enregistrés pour LabVIEW 2025 (fiche L13 faite), et ils tournent sur la VM. Le contrôle automatique (partie H) ne trouve plus que les 4 points R1 à R4. Le premier test sur la VM a trouvé R0b (bloquant).
 
 | Fiche | Qui | Quoi | Durée | ✓ |
 |----|----|----|----|----|
+| **R0b** | LabVIEW | **Obligatoire** : LireCase lit CellValue.txt avec le chemin complet | 5 min | ☐ |
 | **R1** | LabVIEW | 3 messages d'erreur à remplacer | 5 min | ☐ |
 | **R2** | LabVIEW | Noms des seuils sans retour à la ligne | 3 min | ☐ |
 | **R3** | LabVIEW | Toute la face avant visible sur l'écran de la VM | 15 min | ☐ |
@@ -33,6 +34,24 @@ La flèche Run est entière.
 
 **🛑 SI LA FLÈCHE EST CASSÉE AVEC « untrusted location »**\
 Le dossier n'est pas encore de confiance : refais l'étape 3, puis **ferme complètement LabVIEW** (Don't Save) et rouvre.
+
+## R0b LireCase lit CellValue.txt avec le chemin complet (OBLIGATOIRE)
+
+**Fichier :** LireCase.vi · **Durée :** 5 min · **Trouvé le :** 11.12, premier test T1 sur la VM
+
+**Pourquoi :** T1 s'arrête à la première case avec l'erreur **1430** (« The path is empty or relative ») dans `LireTexte.vi -> LireCase.vi`. Le chemin complet de `CellValue.txt` est bien construit (Build Path avec `Dossier`), mais il ne va qu'à **SupprimerResultat**. **Lire Texte** reçoit directement la constante `CellValue.txt`, sans dossier : LabVIEW refuse. Sans cette fiche, aucun Binairo n'est lu.
+
+1. Ouvre **LireCase.vi**, diagramme (Ctrl+E). Fais défiler pour voir à la fois la constante `CellValue.txt` (à gauche) et l'icône **Lire Texte** (à droite).
+2. **Vérifie d'abord :** triple-clic sur le fil bleu-vert qui entre dans **Lire Texte** par la gauche (il remonte du bas du diagramme). Tout le fil s'allume : il doit partir de la constante `CellValue.txt`.
+3. Touche Suppr, puis Ctrl+B.
+4. Approche la souris du **bord droit** du **Build Path** relié à `CellValue.txt` (sa sortie, d'où part le fil vers SupprimerResultat) jusqu'à voir la bobine → clic → va sur l'entrée de **Lire Texte** où arrivait le fil supprimé → clic.
+5. Flèche Run entière ? Enregistre.
+
+**✅ TU DOIS VOIR**\
+Triple-clic sur le fil qui entre dans Lire Texte : il part de la **sortie du Build Path**, et non plus de la constante. Test T1 : plus d'erreur 1430.
+
+**🛑 SI À L'ÉTAPE 2 LE FIL PART DU BUILD PATH**\
+Ne supprime rien : fais une capture d'écran et envoie-la à Romeo.
 
 ## R1 Remplacer 3 messages d'erreur
 
