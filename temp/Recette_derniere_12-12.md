@@ -19,7 +19,7 @@ Même règles que la recette finale (`temp/Recette_finale_29-11.md`) : une case 
 | **R3** | LabVIEW | Toute la face avant visible sur l'écran de la VM | 15 min | ☐ |
 | **R4** | LabVIEW | *Facultatif* : espaces en trop dans 4 étiquettes | 3 min | ☐ |
 | **R5** | LabVIEW | Enregistrer pour LabVIEW 2025 et envoyer le zip à Romeo | 5 min | ☐ |
-| **R6** | Romeo | Contrôle, GitHub, puis tests et remise sur la VM | 45 min | ☐ |
+| **R6** | Romeo | Contrôle, GitHub, puis VM de zéro, tests T1 à T19 et remise | 1 h 30 | ☐ |
 
 **⚠️ OÙ TRAVAILLER : SUR LA VM**\
 Faites R1 à R5 **sur la VM** (vdi.epfl.ch marche depuis n'importe quel ordinateur). R3 dépend de la taille de l'écran de la VM : sur le Mac, on ne la voit pas.
@@ -183,36 +183,37 @@ Dans `Binairo_LV2025_v2` : 17 `.vi`, 4 `.ctl` et `Binairo.lvproj`.
 
 ## R6 Romeo : contrôle, tests et remise
 
-**Durée :** 45 min
+**Durée :** 1 h 30 · **Où :** VM, en partant de zéro (les fichiers de la VM du 11.12 sont perdus à la fermeture)
+
+**Ce qui a été fait le 11.12 au soir :** T1 complet (OCR → MATLAB → PDF) sur la VM, avec R0b, R0d et une rustine provisoire pour R0c. Ces modifications étaient seulement sur la VM : elles sont à refaire proprement dans R0b, R0c, R0d. Rien à récupérer de cette soirée.
 
 **Contrôle et GitHub**
 
-1. ☐ Passer le zip à Claude : contrôle `verifier_vis.py --version 25` (seuls L5, L12, L15 restent « A TESTER »), puis mise sur GitHub.
+1. ☐ Passer le zip `Binairo_LV2025_v2` à Claude : contrôle `verifier_vis.py --version 25`, puis mise sur GitHub.
 
-**Mettre les nouveaux VIs dans le dossier de rendu (sur la VM)**
+**Préparer la VM (comme le 11.12)**
 
-2. ☐ Dans `Pedelaborde_MugnierDeAlmeida_Pical` : supprime les 17 `.vi`, les 4 `.ctl` et `Binairo.lvproj`. **Garde** `OCR.exe`, les 2 `.m`, `OCR\` et surtout `Resultats\` (les tests du 11.12).
-3. ☐ Copie à la place les fichiers de `Binairo_LV2025_v2`.
-4. ☐ LabVIEW : **View › Manage Trusted Files** → le dossier du rendu doit y être (sinon l'ajouter).
+2. ☐ GitHub → **Code** → **Download ZIP** → **Extract All** (supprimer d'abord l'ancien dossier `projet-binairo-main` s'il existe).
+3. ☐ Ouvrir `projet-binairo-main\projet-binairo-main\c\OCR.sln` → **Release**, **x64** → **Build › Build Solution**.
+4. ☐ Dans `projet-binairo-main\projet-binairo-main\temp\outils` : barre d'adresse → `cmd` → `assembler_rendu.bat`. Attendu : `VIs : 17`, `.ctl : 4`, `.m : 2`, `dossier OCR : 7`.
+5. ☐ LabVIEW : **View › Manage Trusted Files** → ajouter `projet-binairo-main`.
 
-**Tests à refaire** (seuls les messages, les noms et la face avant ont changé) — fermer chaque fois avec **Don't Save**
+**Tests : toute la partie F de la recette finale (T1 à T19)** — dans `Pedelaborde_MugnierDeAlmeida_Pical`, fermer chaque VI avec **Don't Save**
 
-| ✓ | Test | Tu dois voir |
-|----|----|----|
-| ☐ | Ouvrir BinairoSolver.vi, fenêtre agrandie | Tout visible sans défiler, error out compris (R3). Valeurs 88 / 90 / 90, options cochées, chemins vides (T15). |
-| ☐ | Image PNG **vide** | error out = **-8003**, `Choisir un fichier .png.` |
-| ☐ | T1 `Binairo_6x6.png` | Matrice A, PDF résolu, error out vide. |
-| ☐ | T6 `Binaro_5x6_Bad_cropped.png` | error out = **-8002**, `Pas un Binairo : lignes et colonnes differentes ou impaires.` |
+6. ☐ Ouvrir `BinairoSolver.vi`, fenêtre agrandie : tout visible sans défiler, error out compris (R3).
+7. ☐ Image PNG **vide** : error out = **-8003**, `Choisir un fichier .png.`
+8. ☐ T1 à T19 (recette finale, partie F). Après T1, T2, T4 à T7 et T19 : copier `Cell.bin`, `CellValue.txt`, `solve.m` et le PDF (ceux qui existent) dans `Pedelaborde_MugnierDeAlmeida_Pical\Resultats\<nom de l'image>\`.
+9. ☐ Noter le code d'erreur de T7 pour la documentation.
 
 **Remise (fiche E2 de la recette finale)**
 
-5. ☐ Remplir les 2 derniers `……` de `temp/docs/Documentation_projet.docx` : code d'erreur du test T7, noms des outils IA (Claude le fait et le met sur GitHub).
-6. ☐ Exporter la documentation en PDF : `Documentation_projet.pdf`, dans le dossier de rendu.
-7. ☐ Exporter **toutes** les conversations IA en PDF dans `Transcripts_IA`, dans le dossier de rendu.
-8. ☐ `Resultats` contient un sous-dossier par image de Moodle (T1, T2, T4 à T7, T19).
-9. ☐ Clic droit sur le dossier de rendu → **Send to › Compressed (zipped) folder**.
-10. ☐ Dézipper ce zip dans un autre dossier, l'ajouter dans **Manage Trusted Files**, refaire T1 depuis là.
-11. ☐ Déposer le zip sur Moodle (seule la dernière soumission compte).
+10. ☐ Remplir les 2 derniers `……` de `temp/docs/Documentation_projet.docx` : code d'erreur du test T7, noms des outils IA (Claude le fait et le met sur GitHub).
+11. ☐ Exporter la documentation en PDF : `Documentation_projet.pdf`, dans `Pedelaborde_MugnierDeAlmeida_Pical`.
+12. ☐ Exporter **toutes** les conversations IA en PDF dans `Transcripts_IA`, dans `Pedelaborde_MugnierDeAlmeida_Pical`.
+13. ☐ `Resultats` contient un sous-dossier par image de Moodle (T1, T2, T4 à T7, T19).
+14. ☐ Clic droit sur `Pedelaborde_MugnierDeAlmeida_Pical` → **Send to › Compressed (zipped) folder**.
+15. ☐ Dézipper ce zip dans un autre dossier, l'ajouter dans **Manage Trusted Files**, refaire T1 depuis là.
+16. ☐ Déposer le zip sur Moodle (seule la dernière soumission compte).
 
-**⚠️ DANS LE DOSSIER DE RENDU : TOUJOURS « DON'T SAVE »**\
+**⚠️ DANS `Pedelaborde_MugnierDeAlmeida_Pical` : TOUJOURS « DON'T SAVE »**\
 En fermant un VI sur la VM, LabVIEW propose d'enregistrer. Enregistrer le passerait en LabVIEW 2026 Q1, et LabVIEW 2025 ne pourrait plus l'ouvrir.
